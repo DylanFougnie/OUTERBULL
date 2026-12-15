@@ -47,7 +47,7 @@ const PRODUCTS = [
   {id:'flights60',cat:'acc',price:12.99, ship:'ali', model:'flights60', hidden:true},
   {id:'flights_int',cat:'acc',price:13.99, ship:'ali', opt:FLIGHT, optL:'flights_c', oph:'fl-{o}', model:'flights'}, // WEDARTER LT06 2BA, lot de 3 (4,99 €)
   {id:'shafts',cat:'acc', price:9.99, ship:'ali', model:'shafts', hidden:true},
-  {id:'tips',  cat:'acc', price:9.99, ship:'ali', model:'tips', ph:['tips-1']},
+  {id:'tips',  cat:'acc', price:9.99, ship:'ali', model:'tips', ph:['tips-1'], hidden:true},
   {id:'tips_ti',cat:'acc',price:24.99, ship:'ali', model:'tipsti', hidden:true},
   {id:'stone', cat:'acc', price:6.99, ship:'ali', model:'stone', hidden:true},
   {id:'orings100',cat:'acc',price:6.99, ship:'ali', model:'orings', ph:['orings-1']},
