@@ -7,7 +7,7 @@ const POCKET = [{id:'black',hex:'#1c1c1f'},{id:'white',hex:'#eeeeea'},{id:'purpl
 // Tapis : 5 coloris chez le fournisseur. Libellés c_mat1…c_mat5 dans TXT, photos dans img/mat-1…5.webp.
 // ph = photos (img/<nom>.webp) ; oph = photo selon l'option choisie ({o} = id de l'option)
 const MAT = [{id:'mat1',hex:'#1d1d1f'},{id:'mat2',hex:'#4a4a4e'},{id:'mat3',hex:'#1e3570'},{id:'mat4',hex:'#c8202a'},{id:'mat5',hex:'#8a1218'}];
-// Ailettes CyeeLife : 4 coloris chez le fournisseur, noms à confirmer par Dylan.
+// Ailettes CyeeLife (lot de 6, 2BA, 1005008096563597) : noir, rouge, bleu, vert, validés par Dylan.
 const FLIGHT = [{id:'black',hex:'#1c1c1f'},{id:'red',hex:'#c8202a'},{id:'blue',hex:'#1546c4'},{id:'green',hex:'#3fae5a'}];
 const FINISH = [{id:'silver',hex:'#c9cdd2'},{id:'gold',hex:'#d4a640'}];
 
