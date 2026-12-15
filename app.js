@@ -17,7 +17,14 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- thumbnails (filled once 3D is ready) ---------- */
 let thumb=()=>null;
-const imgHTML=(p,opt)=>{const u=thumb(p.model,opt||(p.opt&&p.opt[0].id));return u?`<img src="${u}" alt="" loading="lazy">`:`<div class="shimmer" data-th="${p.id}"></div>`};
+const IMGDIR='img/';
+const phs=(p,o)=>{const a=[];if(p.oph)a.push(p.oph.replace('{o}',o||p.opt[0].id));(p.ph||[]).forEach(x=>{if(!a.includes(x))a.push(x)});return a};
+const hasPh=p=>phs(p).length>0;
+const phURL=n=>IMGDIR+n+'.webp';
+const imgHTML=(p,opt,isCard)=>{
+  const L=isCard&&p.ph&&p.ph.length?p.ph:phs(p,opt);
+  if(L.length)return `<img class="ph a" src="${phURL(L[0])}" alt="${esc(pn(p.id))}" loading="lazy" decoding="async">`+(L[1]?`<img class="ph b" src="${phURL(L[1])}" alt="" loading="lazy" decoding="async">`:'');
+  const u=thumb(p.model,opt||(p.opt&&p.opt[0].id));return u?`<img src="${u}" alt="" loading="lazy">`:`<div class="shimmer" data-th="${p.id}"></div>`};
 
 /* ---------- static UI ---------- */
 const CAPS=[['s1',.09,.19],['s2',.21,.34],['s3',.36,.47],['s4',.5,.6],['s5',.63,.74],['s6',.77,.87],['s7',.9,1.01]];
@@ -28,7 +35,7 @@ function card(p){
   else if(p.was)tags.push(`<span class="tag">${esc(t('save').replace('{x}',fmt(p.was-p.price)))}</span>`);
   if(p.ship==='mix')tags.push(`<span class="tag dark r">${esc(t('two'))}</span>`);
   const dots=p.opt?`<div class="dots">${p.opt.map(o=>`<i style="background:${o.hex}"></i>`).join('')}</div>`:'';
-  return `<article class="card"><div class="img">${imgHTML(p)}${tags.join('')}</div><div class="body"><h3>${esc(pn(p.id))}</h3><p class="d">${esc(pdsc(p.id))}</p>${dots}<div class="pr"><b>${esc(fmt(p.price))}</b>${p.was?`<s>${esc(fmt(p.was))}</s>`:''}</div></div><button class="open" type="button" data-open="${p.id}" aria-label="${esc(pn(p.id))}"></button></article>`;
+  return `<article class="card rv"><div class="img${hasPh(p)?' photo':''}${p.ph&&p.ph.length>1?' duo':''}">${imgHTML(p,null,true)}${tags.join('')}</div><div class="body"><h3>${esc(pn(p.id))}</h3><p class="d">${esc(pdsc(p.id))}</p>${dots}<div class="pr"><b>${esc(fmt(p.price))}</b>${p.was?`<s>${esc(fmt(p.was))}</s>`:''}</div></div><button class="open" type="button" data-open="${p.id}" aria-label="${esc(pn(p.id))}"></button></article>`;
 }
 function renderAll(){
   document.documentElement.lang=lang;$('#lang').value=lang;
@@ -42,11 +49,12 @@ function renderAll(){
   // hero pack
   const A=P('pack_all');
   $('#heroPack').innerHTML=`<div class="img">${imgHTML(A)}</div><div><span class="tag">★ ${esc(t('star'))}</span><h2 style="margin-top:14px">${esc(pn(A.id))}</h2><p style="margin-top:12px;color:#d9d3c7">${esc(pdsc(A.id))}</p><ul>${A.items.map(i=>`<li>${esc(pn(i))}</li>`).join('')}<li class="gift">${esc(t('gift'))}</li></ul><div class="bigprice"><b>${esc(fmt(A.price))}</b><s>${esc(fmt(A.was))}</s><span class="tag">${esc(t('save').replace('{x}',fmt(A.was-A.price)))}</span></div><p class="ship2"><strong>${esc(t('two'))}</strong> · ${esc(t('sh_mix'))}</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button class="btn" type="button" data-open="pack_all">${esc(t('see'))}</button></div></div>`;
+  renderGal();
   $('#packGrid').innerHTML=LIVE.filter(p=>p.cat==='packs'&&p.id!=='pack_all').map(card).join('');
   // premium
   const G=P('pegasus');
-  $('#premBox').innerHTML=`<div class="img">${imgHTML(G)}</div><div><div class="kick">${esc(t('prem_k'))}</div><h2>${esc(pn(G.id))}</h2><p style="margin-top:14px;font-size:18px;color:#e3ddd1">${esc(t('prem_t'))}</p><p style="margin-top:12px;color:#d9d3c7">${esc(pdsc(G.id))}</p><div class="bigprice"><b>${esc(fmt(G.price))}</b><span class="tag gold">★ ${esc(t('premium'))}</span></div><p class="ship2">${esc(t('sh_premium'))}</p><div style="margin-top:20px"><button class="btn" type="button" data-open="pegasus">${esc(t('details'))}</button></div></div>`;
-  renderShop();
+  $('#premBox').innerHTML=`<div class="img photo tilt" id="premImg">${imgHTML(G)}</div><div><div class="kick">${esc(t('prem_k'))}</div><h2>${esc(pn(G.id))}</h2><p style="margin-top:14px;font-size:18px;color:#e3ddd1">${esc(t('prem_t'))}</p><p style="margin-top:12px;color:#d9d3c7">${esc(pdsc(G.id))}</p><div class="bigprice"><b>${esc(fmt(G.price))}</b><span class="tag gold">★ ${esc(t('premium'))}</span></div><p class="ship2">${esc(t('sh_premium'))}</p><div style="margin-top:20px"><button class="btn" type="button" data-open="pegasus">${esc(t('details'))}</button></div></div>`;
+  renderShop();reveal();
   // shipping
   $('#shipFree').textContent=t('ship_free').replace('{y}',fmt0(FREE)).replace('{s}',fmt(SHIP));
   $('#shipRows').innerHTML=Object.entries(SHIPDAYS).map(([k,[a,b]])=>`<div class="shiprow"><div><b>${esc(t('shl_'+k))}</b><small>${esc(t('sh_'+k))}</small></div><div class="bar"><i style="left:${a/20*100}%;width:${(b-a)/20*100}%"></i></div></div>`).join('');
@@ -59,16 +67,39 @@ function renderShop(){
   $('#tabs').innerHTML=CATS.map(c=>`<button type="button" role="tab" data-tab="${c}" aria-selected="${c===tab}">${esc(t('cat_'+c))}</button>`).join('');
   const list=LIVE.filter(p=>p.cat===tab).sort((a,b)=>(b.premium?1:0)-(a.premium?1:0));
   $('#shopGrid').innerHTML=list.map(card).join('');
+  reveal();
+}
+/* scroll reveal */
+const io='IntersectionObserver' in window&&!reduce?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+function reveal(){document.querySelectorAll('.rv:not(.seen)').forEach((el,i)=>{if(!io){el.classList.add('seen');return}el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
+/* real-photo gallery (stop-motion prints) */
+const GAL=[['d22-2','d22'],['d20-2','d20'],['set6-3','set6'],['led-2','led'],['d22-3','d22'],['d20-3','d20'],['set6-2','set6']];
+const GPOS=[[-6,-4,-3],[5,3,4],[-3,6,-6],[7,-5,2],[-7,2,5],[2,-6,-2],[0,1,1.5]];
+function renderGal(){
+  const T=$('#galT');if(!T)return;
+  T.innerHTML=GAL.map(([n,id],i)=>{const [x,y,r]=GPOS[i];return `<button class="print" type="button" data-open="${id}" style="--x:${x}%;--y:${y}%;--r:${r}deg;z-index:${i+1}" aria-label="${esc(pn(id))}"><img src="${phURL(n)}" alt="${esc(pn(id))}" loading="lazy" decoding="async"><span>${esc(pn(id))}</span></button>`}).join('');
+  galStep=-1;galUI();
+}
+let galStep=-1;
+function galUI(){
+  const g=$('#gal');if(!g)return;
+  const r=g.getBoundingClientRect();const pr=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight)));
+  const k=reduce?GAL.length-1:Math.min(GAL.length-1,Math.floor(pr*GAL.length*1.02));
+  if(k===galStep)return;
+  const up=k>galStep;galStep=k;
+  document.querySelectorAll('#galT .print').forEach((el,i)=>el.classList.toggle('in',i<=k));
+  $('#galN').innerHTML=`<b>${String(k+1).padStart(2,'0')}</b> / ${String(GAL.length).padStart(2,'0')}`;
+  if(up&&!reduce){const f=$('#galF');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.tab;renderShop()});
 $('#lang').addEventListener('change',e=>{lang=e.target.value;store.set('ob_lang',lang);renderAll()});
 
 /* ---------- product dialog ---------- */
-let cur=null,opt=null,qty=1;
+let cur=null,opt=null,qty=1,gi=0,G=[];
 const pd=$('#pd');
 function openP(id){
   const p=P(id);if(!p)return;
-  cur=p;opt=p.opt?p.opt[0].id:null;qty=1;$('#qv').textContent=1;$('#pdText').value='';$('#pdText').classList.remove('err');
+  cur=p;opt=p.opt?p.opt[0].id:null;qty=1;gi=0;$('#qv').textContent=1;$('#pdText').value='';$('#pdText').classList.remove('err');
   fillDialog();
   pd.classList.add('on');pd.setAttribute('aria-hidden','false');lenis&&lenis.stop();
   setTimeout(()=>$('#pdX').focus(),50);
@@ -94,12 +125,32 @@ function fillDialog(){
   const up=['board','pack_all','pack_start','pack_stand','d24','d20','d22','d26','set6'].includes(p.id);
   $('#pdUp').hidden=!up;
   if(up)$('#pdUpT').textContent=t('upsell').replace('{x}',fmt(P(RECHARGE).price));
-  const u=thumb(p.model,opt,p.text?$('#pdText').value.trim():undefined);$('#pdImg').src=u||'';$('#pdImg').alt=pn(p.id);
+  buildGal();
 }
+function buildGal(){
+  const p=cur;G=phs(p,opt).map(n=>({u:phURL(n),ph:1}));
+  if(!G.length||p.text){const u=thumb(p.model,opt,p.text?$('#pdText').value.trim():undefined);if(u)G.push({u,ph:0})}
+  if(gi>=G.length)gi=0;
+  $('#pdTh').innerHTML=G.length>1?G.map((g,i)=>`<button type="button" data-g="${i}" aria-pressed="${i===gi}" aria-label="${i+1}"><img src="${g.u}" alt=""></button>`).join(''):'';
+  showG();
+}
+function showG(){
+  const g=G[gi];const im=$('#pdImg');const box=$('#pdBox');
+  box.classList.toggle('photo',!!(g&&g.ph));
+  $('#pdCap').textContent=g?t(g.ph?'photo':'render'):'';
+  if(!g){im.removeAttribute('src');return}
+  if(im.getAttribute('src')!==g.u){im.classList.remove('sw');void im.offsetWidth;im.classList.add('sw');im.src=g.u}
+  im.alt=pn(cur.id);
+  document.querySelectorAll('#pdTh button').forEach((b,i)=>b.setAttribute('aria-pressed',i===gi));
+}
+$('#pdTh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gi=+b.dataset.g;showG()});
+{const box=$('#pdBox'),im=$('#pdImg');
+ box.addEventListener('pointermove',e=>{if(!box.classList.contains('photo')||e.pointerType!=='mouse')return;const r=box.getBoundingClientRect();im.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;box.classList.add('zm')});
+ box.addEventListener('pointerleave',()=>box.classList.remove('zm'));}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();openP(b.dataset.open)}});
 $('#pdX').addEventListener('click',closeP);$('#pdSh').addEventListener('click',closeP);
-$('#pdSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt=b.dataset.o;fillDialog()});
-let txT;$('#pdText').addEventListener('input',()=>{$('#pdText').classList.remove('err');clearTimeout(txT);txT=setTimeout(()=>{if(cur&&cur.text){const u=thumb(cur.model,opt,$('#pdText').value.trim());if(u)$('#pdImg').src=u}},180)});
+$('#pdSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt=b.dataset.o;gi=0;fillDialog()});
+let txT;$('#pdText').addEventListener('input',()=>{$('#pdText').classList.remove('err');clearTimeout(txT);txT=setTimeout(()=>{if(cur&&cur.text){buildGal();gi=G.length-1;showG()}},180)});
 $('#qm').addEventListener('click',()=>{qty=Math.max(1,qty-1);$('#qv').textContent=qty});
 $('#qp').addEventListener('click',()=>{qty=Math.min(20,qty+1);$('#qv').textContent=qty});
 $('#pdAdd').addEventListener('click',()=>{
@@ -119,7 +170,7 @@ function addCart(id,o,x,n){const k=key(id,o,x);cart[k]=(cart[k]||0)+n;renderCart
 function renderCart(){
   const ks=Object.keys(cart).filter(k=>cart[k]>0&&P(parse(k).id)&&!P(parse(k).id).hidden);
   let n=0,sum=0;
-  $('#lines').innerHTML=ks.length?ks.map(k=>{const {id,o,x}=parse(k);const p=P(id);n+=cart[k];sum+=cart[k]*p.price;const u=thumb(p.model,o||(p.opt&&p.opt[0].id),x||undefined);
+  $('#lines').innerHTML=ks.length?ks.map(k=>{const {id,o,x}=parse(k);const p=P(id);n+=cart[k];sum+=cart[k]*p.price;const L=phs(p,o);const u=L.length&&!x?phURL(L[0]):thumb(p.model,o||(p.opt&&p.opt[0].id),x||undefined);
     return `<div class="ln">${u?`<img src="${u}" alt="">`:'<img alt="">'}<div><b>${esc(pn(id))}</b><small>${o?esc(t('c_'+o))+' · ':''}${x?'« '+esc(x)+' » · ':''}${cart[k]} × ${esc(fmt(p.price))}</small>${p.ship==='mix'?`<small>${esc(t('two'))}</small>`:''}</div><button class="rm" type="button" data-rm="${esc(k)}">${esc(t('cart_rm'))}</button></div>`}).join(''):`<p class="mute">${esc(t('cart_empty'))}</p>`;
   const ship=n===0||sum>=FREE?0:SHIP;
   $('#cartN').textContent=n;$('#sub').textContent=fmt(sum);
@@ -185,6 +236,7 @@ $('#baR').addEventListener('input',e=>{$('#after').style.clipPath=`inset(0 0 0 $
 let lenis=null,storyP=0,mode='intro';
 const story=$('#story');
 let onScrollUI=()=>{
+  galUI();
   const r=story.getBoundingClientRect();
   storyP=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
   $('#gl').style.opacity=r.bottom<innerHeight*.35?0:1;
@@ -200,6 +252,8 @@ if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.08,smoothWheel:true,wheelMultip
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();if(lenis)lenis.scrollTo(el,{duration:1.4,offset:a.getAttribute('href')==='#story'?0:-100});else el.scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
 renderAll();drawBA();
+if(!reduce)document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('.tilt');if(!el||e.pointerType!=='mouse')return;const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--rx',(-y*7)+'deg');el.style.setProperty('--ry',(x*9)+'deg');el.style.setProperty('--gx',(x*100+50)+'%');el.style.setProperty('--gy',(y*100+50)+'%')});
+document.addEventListener('pointerout',e=>{const el=e.target.closest&&e.target.closest('.tilt');if(el&&!el.contains(e.relatedTarget)){el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')}});
 
 /* ---------- 3D ---------- */
 const hideLoader=()=>{const l=$('#loader');if(l){l.style.opacity=0;setTimeout(()=>l.remove(),450)}};

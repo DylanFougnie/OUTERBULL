@@ -3,9 +3,10 @@
    Set hidden:true to keep a product ready but off the site. */
 window.OB = (() => {
 const RING = [{id:'black',hex:'#1c1c1f'},{id:'red',hex:'#b8141c'},{id:'blue',hex:'#1546c4'}];
-const POCKET = [{id:'white',hex:'#eeeeea'},{id:'black',hex:'#1c1c1f'},{id:'red',hex:'#c41a22'},{id:'yellow',hex:'#f2c418'}];
-// Tapis : 5 coloris chez le fournisseur. Renomme les libellés (mat1…mat5 dans TXT) et les teintes ici.
-const MAT = [{id:'mat1',hex:'#1d1d1f'},{id:'mat2',hex:'#6b6b6f'},{id:'mat3',hex:'#a3171e'},{id:'mat4',hex:'#183f8f'},{id:'mat5',hex:'#1f6b3a'}];
+const POCKET = [{id:'black',hex:'#1c1c1f'},{id:'white',hex:'#eeeeea'},{id:'purple',hex:'#7b4fe0'},{id:'green',hex:'#62d27a'}];
+// Tapis : 5 coloris chez le fournisseur. Libellés c_mat1…c_mat5 dans TXT, photos dans img/mat-1…5.webp.
+// ph = photos (img/<nom>.webp) ; oph = photo selon l'option choisie ({o} = id de l'option)
+const MAT = [{id:'mat1',hex:'#1d1d1f'},{id:'mat2',hex:'#4a4a4e'},{id:'mat3',hex:'#1e3570'},{id:'mat4',hex:'#c8202a'},{id:'mat5',hex:'#8a1218'}];
 const FINISH = [{id:'silver',hex:'#c9cdd2'},{id:'gold',hex:'#d4a640'}];
 
 // ship: ali = 6–9 j, eu = 4–6 j (Kirstein, réexpédié), mix = 2 colis 7–12 j, premium = 10–20 j, perso = 8–15 j
@@ -24,33 +25,33 @@ const PRODUCTS = [
   // supports
   {id:'stand', cat:'stands', price:69.99, ship:'eu',  model:'stand'},
   {id:'plate', cat:'stands', price:39.99, ship:'ali', model:'plate'},
-  {id:'wallkit',cat:'stands',price:7.99,  ship:'ali', model:'wallkit'},
+  {id:'wallkit',cat:'stands',price:7.99,  ship:'ali', model:'wallkit', ph:['wallkit-1','wallkit-2']},
   // fléchettes
-  {id:'pegasus',cat:'darts', price:74.99, ship:'premium', model:'pegasus', premium:true},
-  {id:'set6',  cat:'darts', price:49.99, ship:'ali', model:'set6'},
-  {id:'d20',   cat:'darts', price:24.99, ship:'ali', model:'d20'}, // Huanqu 20 g pointe acier (1005010597792597)
-  {id:'d26',   cat:'darts', price:29.99, ship:'ali', model:'d26'},
+  {id:'pegasus',cat:'darts', price:74.99, ship:'premium', model:'pegasus', ph:['pegasus-1'], premium:true},
+  {id:'set6',  cat:'darts', price:49.99, ship:'ali', model:'set6', ph:['set6-1','set6-2','set6-3']},
+  {id:'d20',   cat:'darts', price:24.99, ship:'ali', model:'d20', ph:['d20-1','d20-2','d20-3']}, // Huanqu 20 g pointe acier (1005010597792597)
+  {id:'d26',   cat:'darts', price:29.99, ship:'ali', model:'d26', ph:['d26-1']},
   {id:'cyee25',cat:'darts', price:29.99, ship:'ali', model:'d25', hidden:true}, // en attente de décision
-  {id:'d22',   cat:'darts', price:24.99, ship:'ali', model:'d22'},
+  {id:'d22',   cat:'darts', price:24.99, ship:'ali', model:'d22', ph:['d22-1','d22-2','d22-3']},
   {id:'d24',   cat:'darts', price:19.99, ship:'ali', model:'d24'},
   // accessoires
-  {id:'mat',   cat:'acc', price:34.99, ship:'ali', opt:MAT, model:'mat'},
-  {id:'keyperso',cat:'acc',price:12.99, ship:'perso', opt:FINISH, text:true, model:'keyperso'},
+  {id:'mat',   cat:'acc', price:34.99, ship:'ali', opt:MAT, model:'mat', ph:['mat-0'], oph:'{o}'},
+  {id:'keyperso',cat:'acc',price:12.99, ship:'perso', opt:FINISH, text:true, model:'keyperso', ph:[], oph:'keyperso-{o}'},
   {id:'hardcase',cat:'acc',price:24.99, ship:'ali', model:'hardcase'},
   {id:'score', cat:'acc', price:16.99, ship:'ali', model:'score'},
   {id:'box',   cat:'acc', price:14.99, ship:'ali', model:'box'},
-  {id:'pocket',cat:'acc', price:12.99, ship:'ali', opt:POCKET, model:'pocket'},
+  {id:'pocket',cat:'acc', price:12.99, ship:'ali', opt:POCKET, model:'pocket', ph:[], oph:'pocket-{o}'},
   {id:'flights60',cat:'acc',price:12.99, ship:'ali', model:'flights60'},
-  {id:'flights_int',cat:'acc',price:9.99, ship:'ali', model:'flights'},
+  {id:'flights_int',cat:'acc',price:9.99, ship:'ali', model:'flights', ph:['flights-1','flights-2','flights-3']},
   {id:'shafts',cat:'acc', price:9.99, ship:'ali', model:'shafts'},
-  {id:'tips',  cat:'acc', price:9.99, ship:'ali', model:'tips'},
+  {id:'tips',  cat:'acc', price:9.99, ship:'ali', model:'tips', ph:['tips-1']},
   {id:'tips_ti',cat:'acc',price:24.99, ship:'ali', model:'tipsti'},
-  {id:'stone', cat:'acc', price:6.99, ship:'ali', model:'stone'},
-  {id:'orings100',cat:'acc',price:6.99, ship:'ali', model:'orings'},
+  {id:'stone', cat:'acc', price:6.99, ship:'ali', model:'stone', ph:['stone-1']},
+  {id:'orings100',cat:'acc',price:6.99, ship:'ali', model:'orings', ph:['orings-1']},
   {id:'orings_kit',cat:'acc',price:5.99, ship:'ali', model:'oringskit'},
   {id:'key',   cat:'acc', price:5.99, ship:'ali', model:'key'},
   // éclairage
-  {id:'led',   cat:'light', price:69.99, ship:'ali', model:'led'},
+  {id:'led',   cat:'light', price:69.99, ship:'ali', model:'led', ph:['led-1','led-2']},
 ];
 const CATS = ['packs','boards','stands','darts','acc','light'];
 const FREE = 50, SHIP = 4.99, RECHARGE = 'pack_refill';
@@ -81,7 +82,7 @@ fr:{ui:{
  upsell:"Ajoute le Pack Recharge (ailettes, tiges, affûteur) pour {x}",upsell_btn:"Ajouter",
  faq_t:"Questions fréquentes",cta_t:"Ta première partie commence ici.",foot:"© 2026 OUTERBULL. Site de démonstration.",foot2:"Livraison dans toute l'Union européenne",
  cart_t:"Ton panier",cart_empty:"Ton panier est vide.",sub:"Sous-total",ship_line:"Livraison",free:"Offerte",cart_total:"Total",cart_go:"Passer commande",cart_rm:"Retirer",cart_note:"Démo : le paiement sera branché sur Shopify.",more:"Plus que {x} pour la livraison gratuite",got:"La livraison est offerte !",bar:"Livraison offerte dès {y} d'achat",added:"Ajouté au panier",close:"Fermer",render:"Rendu 3D",load:"Chargement",vat:"TVA incluse",from:"dès",
- c_black:"Noir",c_red:"Rouge",c_blue:"Bleu",c_white:"Blanc",c_yellow:"Jaune",c_silver:"Argent",c_gold:"Or",c_mat1:"Coloris 1",c_mat2:"Coloris 2",c_mat3:"Coloris 3",c_mat4:"Coloris 4",c_mat5:"Coloris 5"},
+ c_purple:"Violet",c_green:"Vert",photo:"Photo produit",gal_k:"Photos réelles",gal_t:"Sur le pas de tir.",gal_p:"Les produits tels que tu les reçois. Fais défiler.",zoom:"Agrandir",c_black:"Noir",c_red:"Rouge",c_blue:"Bleu",c_white:"Blanc",c_yellow:"Jaune",c_silver:"Argent",c_gold:"Or",c_mat1:"Cible",c_mat2:"Finishes",c_mat3:"Let's Play",c_mat4:"CyeeLife",c_mat5:"Flamme"},
 faq:[["Je débute, je prends quoi ?","Le Pack Débutant « Prêt à jouer » (cible, anneau, 6 fléchettes, kit mural) suffit pour commencer. Si tu ne veux pas percer, prends le Pack Tout-en-un avec le trépied."],
 ["Combien de temps pour la livraison ?","6 à 9 jours ouvrés pour les accessoires, 4 à 6 jours pour la cible et le trépied. Les packs avec cible ou trépied arrivent en 2 colis, en 7 à 12 jours ouvrés. Livraison offerte dès 50 € d'achat, sinon 4,99 €."],
 ["L'anneau va sur ma cible ?","Oui, sur toutes les cibles standard de 45 cm (18 pouces), le format de compétition."],
@@ -148,7 +149,7 @@ en:{ui:{
  upsell:"Add the Refill Pack (flights, shafts, sharpener) for {x}",upsell_btn:"Add",
  faq_t:"Questions",cta_t:"Your first game starts here.",foot:"© 2026 OUTERBULL. Demo site.",foot2:"Shipping across the European Union",
  cart_t:"Your cart",cart_empty:"Your cart is empty.",sub:"Subtotal",ship_line:"Shipping",free:"Free",cart_total:"Total",cart_go:"Checkout",cart_rm:"Remove",cart_note:"Demo: payment will be connected to Shopify.",more:"{x} away from free shipping",got:"Shipping is free!",bar:"Free shipping on orders from {y}",added:"Added to cart",close:"Close",render:"3D render",load:"Loading",vat:"VAT included",from:"from",
- c_black:"Black",c_red:"Red",c_blue:"Blue",c_white:"White",c_yellow:"Yellow",c_silver:"Silver",c_gold:"Gold",c_mat1:"Colour 1",c_mat2:"Colour 2",c_mat3:"Colour 3",c_mat4:"Colour 4",c_mat5:"Colour 5"},
+ c_purple:"Purple",c_green:"Green",photo:"Product photo",gal_k:"Real photos",gal_t:"On the oche.",gal_p:"The products exactly as you get them. Keep scrolling.",zoom:"Zoom",c_black:"Black",c_red:"Red",c_blue:"Blue",c_white:"White",c_yellow:"Yellow",c_silver:"Silver",c_gold:"Gold",c_mat1:"Dartboard",c_mat2:"Finishes",c_mat3:"Let's Play",c_mat4:"CyeeLife",c_mat5:"Flame"},
 faq:[["I'm a beginner, what should I get?","The Ready-to-play Starter Pack (board, ring, 6 darts, wall kit) is enough to start. If you don't want to drill, take the All-in-one Pack with the stand."],
 ["How long is delivery?","6 to 9 working days for accessories, 4 to 6 for the board and stand. Packs with a board or stand arrive in 2 parcels within 7 to 12 working days. Free shipping from €50, otherwise €4.99."],
 ["Will the ring fit my board?","Yes, on any standard 45 cm (18 in) board, the competition size."],
@@ -215,7 +216,7 @@ de:{ui:{
  upsell:"Nimm das Nachfüll-Paket (Flights, Schäfte, Schärfer) für {x} dazu",upsell_btn:"Hinzufügen",
  faq_t:"Häufige Fragen",cta_t:"Dein erstes Spiel beginnt hier.",foot:"© 2026 OUTERBULL. Demo-Seite.",foot2:"Versand in die gesamte EU",
  cart_t:"Dein Warenkorb",cart_empty:"Dein Warenkorb ist leer.",sub:"Zwischensumme",ship_line:"Versand",free:"Kostenlos",cart_total:"Summe",cart_go:"Zur Kasse",cart_rm:"Entfernen",cart_note:"Demo: Die Zahlung wird über Shopify angebunden.",more:"Noch {x} bis zum kostenlosen Versand",got:"Der Versand ist kostenlos!",bar:"Kostenloser Versand ab {y}",added:"Zum Warenkorb hinzugefügt",close:"Schließen",render:"3D-Rendering",load:"Lädt",vat:"inkl. MwSt.",from:"ab",
- c_black:"Schwarz",c_red:"Rot",c_blue:"Blau",c_white:"Weiß",c_yellow:"Gelb",c_silver:"Silber",c_gold:"Gold",c_mat1:"Farbe 1",c_mat2:"Farbe 2",c_mat3:"Farbe 3",c_mat4:"Farbe 4",c_mat5:"Farbe 5"},
+ c_purple:"Lila",c_green:"Grün",photo:"Produktfoto",gal_k:"Echte Fotos",gal_t:"Am Oche.",gal_p:"Die Produkte so, wie du sie bekommst. Scroll weiter.",zoom:"Vergrößern",c_black:"Schwarz",c_red:"Rot",c_blue:"Blau",c_white:"Weiß",c_yellow:"Gelb",c_silver:"Silber",c_gold:"Gold",c_mat1:"Dartscheibe",c_mat2:"Finishes",c_mat3:"Let's Play",c_mat4:"CyeeLife",c_mat5:"Flamme"},
 faq:[["Ich fange an, was brauche ich?","Das Einsteigerpaket „Spielbereit“ (Scheibe, Ring, 6 Pfeile, Wandset) reicht zum Start. Wenn du nicht bohren willst, nimm das All-in-one-Paket mit Ständer."],
 ["Wie lange dauert der Versand?","6 bis 9 Werktage für Zubehör, 4 bis 6 für Scheibe und Ständer. Pakete mit Scheibe oder Ständer kommen in 2 Paketen innerhalb von 7 bis 12 Werktagen. Kostenloser Versand ab 50 €, sonst 4,99 €."],
 ["Passt der Ring auf meine Scheibe?","Ja, auf jede Standardscheibe mit 45 cm (18 Zoll), das Turnierformat."],
@@ -282,7 +283,7 @@ es:{ui:{
  upsell:"Añade el Pack Recarga (plumas, cañas, afilador) por {x}",upsell_btn:"Añadir",
  faq_t:"Preguntas frecuentes",cta_t:"Tu primera partida empieza aquí.",foot:"© 2026 OUTERBULL. Sitio de demostración.",foot2:"Envíos a toda la Unión Europea",
  cart_t:"Tu carrito",cart_empty:"Tu carrito está vacío.",sub:"Subtotal",ship_line:"Envío",free:"Gratis",cart_total:"Total",cart_go:"Finalizar compra",cart_rm:"Quitar",cart_note:"Demo: el pago se conectará a Shopify.",more:"Te faltan {x} para el envío gratis",got:"¡El envío es gratis!",bar:"Envío gratis a partir de {y}",added:"Añadido al carrito",close:"Cerrar",render:"Render 3D",load:"Cargando",vat:"IVA incluido",from:"desde",
- c_black:"Negro",c_red:"Rojo",c_blue:"Azul",c_white:"Blanco",c_yellow:"Amarillo",c_silver:"Plata",c_gold:"Oro",c_mat1:"Color 1",c_mat2:"Color 2",c_mat3:"Color 3",c_mat4:"Color 4",c_mat5:"Color 5"},
+ c_purple:"Morado",c_green:"Verde",photo:"Foto del producto",gal_k:"Fotos reales",gal_t:"En la línea de tiro.",gal_p:"Los productos tal como los recibes. Sigue bajando.",zoom:"Ampliar",c_black:"Negro",c_red:"Rojo",c_blue:"Azul",c_white:"Blanco",c_yellow:"Amarillo",c_silver:"Plata",c_gold:"Oro",c_mat1:"Diana",c_mat2:"Finishes",c_mat3:"Let's Play",c_mat4:"CyeeLife",c_mat5:"Llama"},
 faq:[["Empiezo, ¿qué compro?","El Pack Principiante «Listo para jugar» (diana, anillo, 6 dardos, kit de pared) basta para empezar. Si no quieres taladrar, el Pack Todo en uno con trípode."],
 ["¿Cuánto tarda el envío?","De 6 a 9 días laborables para los accesorios y de 4 a 6 para la diana y el trípode. Los packs con diana o trípode llegan en 2 paquetes en 7 a 12 días laborables. Envío gratis a partir de 50 €; si no, 4,99 €."],
 ["¿El anillo sirve para mi diana?","Sí, para cualquier diana estándar de 45 cm (18 pulgadas), el formato de competición."],
@@ -349,7 +350,7 @@ it:{ui:{
  upsell:"Aggiungi il Pack Ricarica (alette, aste, affilatore) a {x}",upsell_btn:"Aggiungi",
  faq_t:"Domande frequenti",cta_t:"La tua prima partita inizia qui.",foot:"© 2026 OUTERBULL. Sito dimostrativo.",foot2:"Spedizioni in tutta l'Unione europea",
  cart_t:"Il tuo carrello",cart_empty:"Il carrello è vuoto.",sub:"Subtotale",ship_line:"Spedizione",free:"Gratuita",cart_total:"Totale",cart_go:"Vai al pagamento",cart_rm:"Rimuovi",cart_note:"Demo: il pagamento sarà collegato a Shopify.",more:"Ti mancano {x} per la spedizione gratuita",got:"La spedizione è gratuita!",bar:"Spedizione gratuita da {y}",added:"Aggiunto al carrello",close:"Chiudi",render:"Render 3D",load:"Caricamento",vat:"IVA inclusa",from:"da",
- c_black:"Nero",c_red:"Rosso",c_blue:"Blu",c_white:"Bianco",c_yellow:"Giallo",c_silver:"Argento",c_gold:"Oro",c_mat1:"Colore 1",c_mat2:"Colore 2",c_mat3:"Colore 3",c_mat4:"Colore 4",c_mat5:"Colore 5"},
+ c_purple:"Viola",c_green:"Verde",photo:"Foto del prodotto",gal_k:"Foto reali",gal_t:"Sulla linea di tiro.",gal_p:"I prodotti così come li ricevi. Continua a scorrere.",zoom:"Ingrandisci",c_black:"Nero",c_red:"Rosso",c_blue:"Blu",c_white:"Bianco",c_yellow:"Giallo",c_silver:"Argento",c_gold:"Oro",c_mat1:"Bersaglio",c_mat2:"Finishes",c_mat3:"Let's Play",c_mat4:"CyeeLife",c_mat5:"Fiamma"},
 faq:[["Inizio ora, cosa prendo?","Il Pack Principiante «Pronto a giocare» (bersaglio, anello, 6 freccette, kit da muro) basta per iniziare. Se non vuoi forare, prendi il Pack Tutto in uno con il treppiede."],
 ["Quanto ci mette la spedizione?","6–9 giorni lavorativi per gli accessori, 4–6 per bersaglio e treppiede. I pack con bersaglio o treppiede arrivano in 2 pacchi in 7–12 giorni lavorativi. Spedizione gratuita da 50 €, altrimenti 4,99 €."],
 ["L'anello va bene per il mio bersaglio?","Sì, per ogni bersaglio standard da 45 cm (18 pollici), il formato da gara."],
@@ -416,7 +417,7 @@ nl:{ui:{
  upsell:"Voeg het Navulpakket (flights, shafts, slijper) toe voor {x}",upsell_btn:"Toevoegen",
  faq_t:"Veelgestelde vragen",cta_t:"Je eerste potje begint hier.",foot:"© 2026 OUTERBULL. Demosite.",foot2:"Verzending in de hele Europese Unie",
  cart_t:"Je winkelwagen",cart_empty:"Je winkelwagen is leeg.",sub:"Subtotaal",ship_line:"Verzending",free:"Gratis",cart_total:"Totaal",cart_go:"Afrekenen",cart_rm:"Verwijderen",cart_note:"Demo: betaling wordt via Shopify gekoppeld.",more:"Nog {x} tot gratis verzending",got:"Verzending is gratis!",bar:"Gratis verzending vanaf {y}",added:"Toegevoegd aan winkelwagen",close:"Sluiten",render:"3D-render",load:"Laden",vat:"Incl. btw",from:"vanaf",
- c_black:"Zwart",c_red:"Rood",c_blue:"Blauw",c_white:"Wit",c_yellow:"Geel",c_silver:"Zilver",c_gold:"Goud",c_mat1:"Kleur 1",c_mat2:"Kleur 2",c_mat3:"Kleur 3",c_mat4:"Kleur 4",c_mat5:"Kleur 5"},
+ c_purple:"Paars",c_green:"Groen",photo:"Productfoto",gal_k:"Echte foto's",gal_t:"Op de oche.",gal_p:"De producten precies zoals je ze krijgt. Blijf scrollen.",zoom:"Vergroten",c_black:"Zwart",c_red:"Rood",c_blue:"Blauw",c_white:"Wit",c_yellow:"Geel",c_silver:"Zilver",c_gold:"Goud",c_mat1:"Dartbord",c_mat2:"Finishes",c_mat3:"Let's Play",c_mat4:"CyeeLife",c_mat5:"Vlam"},
 faq:[["Ik begin net, wat neem ik?","Het Starterspakket „Klaar om te spelen“ (bord, ring, 6 pijlen, muurset) is genoeg om te beginnen. Wil je niet boren, neem dan het Alles-in-één-pakket met standaard."],
 ["Hoe lang duurt de levering?","6 tot 9 werkdagen voor accessoires, 4 tot 6 voor het bord en de standaard. Pakketten met bord of standaard komen in 2 pakketten binnen 7 tot 12 werkdagen. Gratis verzending vanaf € 50, anders € 4,99."],
 ["Past de ring op mijn bord?","Ja, op elk standaardbord van 45 cm (18 inch), het wedstrijdformaat."],

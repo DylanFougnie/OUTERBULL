@@ -8,3 +8,8 @@ Boutique de matériel de fléchettes pour jouer à la maison : cibles, anneau de
 
 Three.js, GSAP et Lenis sont chargés depuis jsDelivr. Pour le voir en local : `npx serve .` puis ouvrir l'adresse indiquée.
 Le paiement n'est pas branché : il est prévu de passer sur Shopify.
+
+## Photos
+Les photos produits sont dans `img/` (WebP 1000 × 1000, nettoyées et recadrées).
+Dans `data.js`, `ph` liste les photos d'un produit et `oph` donne la photo selon l'option choisie (`{o}` = id de l'option).
+Les produits sans photo gardent leur rendu 3D.

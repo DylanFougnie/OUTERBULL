@@ -242,6 +242,54 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 #toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#111;padding:12px 20px;border-radius:999px;font-weight:700;transition:.35s;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---- real photos ---- */
+.img.photo{background:radial-gradient(120% 90% at 50% 30%,#fbfaf6 0,#ecebe6 60%,#dedcd5 100%)!important}
+.img.photo img{mix-blend-mode:multiply}
+.card .img{overflow:hidden}
+.card .img.photo img{position:absolute;inset:0;transition:opacity .6s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.card .img.photo img.b{opacity:0}
+.card:hover .img.photo img{transform:scale(1.045)}
+.card:hover .img.duo img.b{opacity:1}
+.card:hover .img.duo img.a{opacity:0}
+.card .img.photo .tag{z-index:2}
+.rv{opacity:0;transform:translateY(34px);clip-path:inset(14% 0 0 0 round 20px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1),clip-path 1s cubic-bezier(.2,.8,.2,1),border-color .25s}
+.rv.seen{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 20px)}
+.rv.seen:hover{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;clip-path:none}}
+/* premium tilt */
+.prem .img.tilt{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px -30px #000,0 0 0 1px #d4a64055}
+.prem .img.tilt:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),#ffffff55,transparent 45%);mix-blend-mode:soft-light}
+/* dialog gallery */
+#pd .img{overflow:hidden}
+#pd .img img{transition:transform .35s ease}
+#pd .img.zm img{transform:scale(1.9)}
+#pd .img img.sw{animation:sw .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes sw{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+#pd .img.photo small{color:#6d6a63}
+#pd .pth{position:absolute;left:16px;right:16px;bottom:38px;display:flex;gap:8px;justify-content:center;z-index:2}
+#pd .pth button{width:54px;height:54px;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:#ecebe6;box-shadow:0 6px 16px -8px #0008;transition:border-color .2s,transform .2s}
+#pd .pth button[aria-pressed=true]{border-color:var(--red)}
+#pd .pth button:hover{transform:translateY(-2px)}
+#pd .pth img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transform:none!important}
+/* stop-motion gallery */
+.gal{position:relative;height:calc(100svh + 7 * 42svh)}
+.gstick{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(20px,4vw,60px);padding:90px clamp(18px,5vw,72px) 40px;overflow:hidden;max-width:1400px;margin:0 auto}
+.gtxt h2{font-size:clamp(40px,6vw,84px);line-height:.95;font-stretch:115%;font-weight:850;letter-spacing:-.02em}
+.gtxt p{margin-top:16px;color:var(--mute);font-size:18px;max-width:34ch}
+.gnum{margin-top:30px;font-weight:800;font-size:18px;color:var(--mute);font-variant-numeric:tabular-nums}
+.gnum b{font-size:clamp(46px,6vw,76px);color:var(--ink);font-stretch:120%;letter-spacing:-.03em}
+.gtable{position:relative;height:min(72svh,640px);aspect-ratio:1;justify-self:center;max-width:100%}
+.print{position:absolute;inset:0;margin:auto;width:78%;height:auto;aspect-ratio:1/1.12;padding:3.2% 3.2% 0;background:#f4f1ea;border:0;border-radius:3px;box-shadow:0 2px 3px #0006,0 30px 60px -20px #000c;display:flex;flex-direction:column;opacity:0;transform:translate(calc(var(--x) * 1 + 0%),-26%) rotate(calc(var(--r) * 3)) scale(1.12);pointer-events:none}
+.print img{width:100%;aspect-ratio:1;object-fit:cover;display:block;filter:contrast(1.04)}
+.print span{flex:1;display:flex;align-items:center;color:#2b2925;font-weight:700;font-size:clamp(12px,1.2vw,15px);padding:0 2px}
+.print.in{opacity:1;pointer-events:auto;transform:translate(var(--x),var(--y)) rotate(var(--r));animation:drop .42s steps(4,end)}
+@keyframes drop{0%{opacity:0;transform:translate(var(--x),-22%) rotate(calc(var(--r) * 3)) scale(1.1)}100%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
+.print.in:hover{transform:translate(var(--x),calc(var(--y) - 2%)) rotate(0deg) scale(1.02);transition:transform .3s}
+.gflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:overlay}
+.gflash.go{animation:fl .32s steps(3,end)}
+@keyframes fl{0%{opacity:.5}100%{opacity:0}}
+@media(max-width:860px){.gal{height:calc(100svh + 7 * 36svh)}.gstick{grid-template-columns:minmax(0,1fr);align-content:center;gap:14px;padding-top:80px}.gtxt h2{font-size:42px}.gtxt p{font-size:16px;margin-top:8px}.gnum{margin-top:8px}.gnum b{font-size:40px}.gtable{height:auto;width:min(84vw,52svh)}}
+@media(prefers-reduced-motion:reduce){.gal{height:auto}.gstick{position:relative;height:auto}.print{animation:none!important}}
 </style>
 </head>
 <body class="lock">
@@ -300,6 +348,14 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
     <div class="wrap prem" id="premBox"></div>
   </section>
 
+  <section class="gal" id="gal">
+    <div class="gstick">
+      <div class="gtxt"><div class="kick" data-i="gal_k">Photos réelles</div><h2 data-i="gal_t">Sur le pas de tir.</h2><p data-i="gal_p"></p><div class="gnum" id="galN"></div></div>
+      <div class="gtable" id="galT"></div>
+      <div class="gflash" id="galF"></div>
+    </div>
+  </section>
+
   <section class="band" id="shop">
     <div class="wrap">
       <div class="head"><h2 data-i="shop_t">La boutique</h2><p data-i="shop_p">Choisis une catégorie.</p></div>
@@ -347,7 +403,7 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
   <div class="sh" id="pdSh"></div>
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="pdName">
     <button class="x" id="pdX" type="button" aria-label="Fermer">✕</button>
-    <div class="img"><img id="pdImg" alt=""><span id="pdTag"></span><small data-i="render">Rendu 3D</small></div>
+    <div class="img" id="pdBox"><img id="pdImg" alt=""><span id="pdTag"></span><small id="pdCap"></small><div class="pth" id="pdTh"></div></div>
     <div class="inf">
       <h2 id="pdName"></h2>
       <div class="bigprice"><b id="pdPrice"></b><s id="pdWas"></s><span class="mute" data-i="vat">TVA incluse</span></div>
