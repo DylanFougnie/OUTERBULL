@@ -316,7 +316,7 @@ function mDart(o={}){
   for(let i=0;i<2;i++){const m=mesh(fGeoZ,fm);m.rotation.z=i*Math.PI/2;g.add(m)}
   return g;
 }
-const DARTS={d24:{barrel:M.black,f1:'#151515',f2:'#e3262f',logo:''},d22:{barrel:M.redm,f1:'#e3262f',f2:'#ffffff',logo:''},d26:{barrel:M.brass,f1:'#1c1c1f',f2:'#c9a24a',logo:''},d20:{barrel:M.alu,f1:'#1546c4',f2:'#f2ecdf',logo:''},d25:{barrel:M.copper,f1:'#111',f2:'#b86a3c',logo:''},pegasus:{barrel:M.black,f1:'#0e0e0e',f2:'#d4a640',logo:'',shaft:M.gold},set6:{barrel:M.tung,f1:'#1c1c1f',f2:'#e3262f',logo:''},board:{barrel:M.tung}};
+const DARTS={d24:{barrel:M.black,f1:'#151515',f2:'#e3262f',logo:''},d22:{barrel:M.black,shaft:M.redm,f1:'#b3121a',f2:'#2a0608',logo:''},d26:{barrel:M.brass,f1:'#1c1c1f',f2:'#c9a24a',logo:''},d20:{barrel:M.alu,f1:'#1546c4',f2:'#f2ecdf',logo:''},d25:{barrel:M.copper,f1:'#111',f2:'#b86a3c',logo:''},pegasus:{barrel:M.black,f1:'#0e0e0e',f2:'#d4a640',logo:'',shaft:M.gold},set6:{barrel:M.tung,f1:'#1c1c1f',f2:'#e3262f',logo:''},board:{barrel:M.tung}};
 function mDarts3(o,n=3){const g=new R3.Group();for(let i=0;i<n;i++){const d=mDart(o);d.position.set((i-(n-1)/2)*.32,0,(i%2)*.05);d.rotation.z=i*.7;g.add(d)}g.rotation.set(-.2,Math.PI/2,.55);const w=new R3.Group();w.add(g);return w}
 function mStand(){
   const s=new R3.Group();const Z=-.75,HUB=-12,FL=-17.3;
@@ -333,7 +333,7 @@ function mStand(){
 function matTex(hex){return texCanvas(256,1024,(g,w,h)=>{g.fillStyle=hex;g.fillRect(0,0,w,h);g.globalAlpha=.08;for(let i=0;i<3000;i++){g.fillStyle=Math.random()<.5?'#000':'#fff';g.fillRect(Math.random()*w,Math.random()*h,2,2)}g.globalAlpha=1;
   g.strokeStyle='#ffffffcc';g.lineWidth=6;g.strokeRect(10,10,w-20,h-20);g.fillStyle='#fff';g.fillRect(14,h*.79,w-28,14);g.font='700 26px Archivo, Arial';g.textAlign='center';g.fillStyle='#ffffffaa';g.fillText('OUTERBULL',w/2,h*.88);
   for(let i=1;i<6;i++){g.fillRect(14,h*.79-i*32,30,4)}})}
-function mMat(hex,len=30){const tx=matTex(hex||'#1d1d1f');const mats=[plastic(0x111111),plastic(0x111111),new R3.MeshStandardMaterial({map:tx,roughness:.85}),plastic(0x111111),plastic(0x111111),plastic(0x111111)];const m=new R3.Mesh(new R3.BoxGeometry(6,.06,len),mats);m.receiveShadow=true;return m}
+function mMat(hex,len=30,w=6,url){let tx;if(url){tx=new R3.TextureLoader().load(url);tx.encoding=R3.sRGBEncoding;tx.anisotropy=8}else tx=matTex(hex||'#1d1d1f');const mats=[plastic(0x111111),plastic(0x111111),new R3.MeshStandardMaterial({map:tx,roughness:.85}),plastic(0x111111),plastic(0x111111),plastic(0x111111)];const m=new R3.Mesh(new R3.BoxGeometry(w,.06,len),mats);m.receiveShadow=true;return m}
 function mLed(){const g=new R3.Group();const arc=Math.PI*.78;
   const t1=mesh(new R3.TorusGeometry(3.25,.16,14,80,arc),M.steelBk);t1.rotation.z=(Math.PI-arc)/2;g.add(t1);
   const t2=new R3.Mesh(new R3.TorusGeometry(3.12,.07,10,80,arc),M.led);t2.rotation.z=(Math.PI-arc)/2;t2.position.z=-.06;g.add(t2);
@@ -453,9 +453,10 @@ const BY=17.3;
 const rig=new R3.Group();rig.position.y=BY;S.add(rig);
 rig.add(mBoard());const ringG=mRing('#1c1c1f');rig.add(ringG);const standG=mStand();rig.add(standG);
 const led=mLed();rig.add(led);const ledLight=new R3.SpotLight(0xfff4e0,0,14,.9,.6,1);ledLight.position.set(0,2.6,2.2);ledLight.target.position.set(0,0,0);rig.add(ledLight);rig.add(ledLight.target);
-const mat=mMat('#1d1d1f',30);const matPivot=new R3.Group();matPivot.position.set(0,.03,1);S.add(matPivot);mat.position.set(0,0,15);matPivot.add(mat);
+const mat=mMat('#1d1d1f',27,3.1,'img/tex-mat.webp');const matPivot=new R3.Group();matPivot.position.set(0,.03,1);S.add(matPivot);mat.position.set(0,0,15);matPivot.add(mat);
 const DT=[[.04,.06,.3,-.25],[.02,1.03,.25,.3],[-.6,.45,.32,-.1]];
-const darts=DT.map(()=>{const d=mDart(DARTS.board);rig.add(d);return d});
+const SKULL={barrel:M.black,shaft:M.redm,f1:'#b3121a',f2:'#2a0608',logo:''};
+const darts=DT.map(()=>{const d=mDart(SKULL);rig.add(d);return d});
 const pov=mDart();pov.position.set(.1,-.16,-1.7);pov.rotation.set(-.06,.05,0);cam.add(pov);
 // exploded view: every part flies apart, then snaps back together
 const XP=[];const addXP=(o,off,rot)=>XP.push({o,p:o.position.clone(),r:o.rotation.clone(),off,rot,ph:XP.length*1.37});
