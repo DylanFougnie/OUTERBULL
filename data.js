@@ -23,7 +23,7 @@ const PRODUCTS = [
   {id:'board', cat:'boards', price:54.99, ship:'eu',  model:'board', ph:['board-1']},
   {id:'ring',  cat:'boards', price:39.99, ship:'ali', opt:RING, model:'ring'},
   // supports
-  {id:'stand', cat:'stands', price:69.99, ship:'eu',  model:'stand'},
+  {id:'stand', cat:'stands', price:69.99, ship:'eu',  model:'stand', ph:['stand-1','stand-2','stand-3']},
   {id:'plate', cat:'stands', price:39.99, ship:'ali', model:'plate', hidden:true},
   {id:'wallkit',cat:'stands',price:7.99,  ship:'ali', model:'wallkit', ph:['wallkit-1','wallkit-2']},
   // fléchettes

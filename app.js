@@ -340,7 +340,23 @@ function mStand(){
 function matTex(hex){return texCanvas(256,1024,(g,w,h)=>{g.fillStyle=hex;g.fillRect(0,0,w,h);g.globalAlpha=.08;for(let i=0;i<3000;i++){g.fillStyle=Math.random()<.5?'#000':'#fff';g.fillRect(Math.random()*w,Math.random()*h,2,2)}g.globalAlpha=1;
   g.strokeStyle='#ffffffcc';g.lineWidth=6;g.strokeRect(10,10,w-20,h-20);g.fillStyle='#fff';g.fillRect(14,h*.79,w-28,14);g.font='700 26px Archivo, Arial';g.textAlign='center';g.fillStyle='#ffffffaa';g.fillText('OUTERBULL',w/2,h*.88);
   for(let i=1;i<6;i++){g.fillRect(14,h*.79-i*32,30,4)}})}
-function mMat(hex,len=30,w=6,url){let tx;if(url){tx=new R3.TextureLoader().load(url);tx.encoding=R3.sRGBEncoding;tx.anisotropy=8}else tx=matTex(hex||'#1d1d1f');const mats=[plastic(0x111111),plastic(0x111111),new R3.MeshStandardMaterial({map:tx,roughness:.85}),plastic(0x111111),plastic(0x111111),plastic(0x111111)];const m=new R3.Mesh(new R3.BoxGeometry(w,.06,len),mats);m.receiveShadow=true;return m}
+// "Dart Mat" design, drawn in vector at high resolution so it stays sharp
+function dartMatTex(){return texCanvas(512,4096,(g,w,h)=>{
+  g.fillStyle='#0b0b0b';g.fillRect(0,0,w,h);
+  g.strokeStyle='#e9e9e9';g.lineWidth=5;g.strokeRect(6,6,w-12,h-12);
+  g.save();g.translate(w/2,250);g.transform(1,0,-.18,1,0,0);g.fillStyle='#f4f4f4';g.font='italic 900 96px Archivo, "Arial Black", Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('DART MAT',0,0);g.restore();
+  const cx=w/2,cy=h*.42,R=w*.47;
+  g.fillStyle='#f4f4f4';for(let i=0;i<40;i++){const a=i*Math.PI/20;g.save();g.translate(cx,cy);g.rotate(a);g.fillRect(-4,-R,8,i%2?R*.06:R*.1);g.restore()}
+  g.lineWidth=6;g.strokeStyle='#f4f4f4';g.beginPath();g.arc(cx,cy,R*.86,0,7);g.stroke();
+  for(let i=0;i<20;i++){const a0=(-99+i*18)*Math.PI/180,a1=a0+Math.PI/10;if(i%2)continue;
+    [[.16,.5],[.58,.8]].forEach(([r0,r1])=>{g.fillStyle='#f4f4f4';g.beginPath();g.arc(cx,cy,R*r1,a0,a1);g.arc(cx,cy,R*r0,a1,a0,true);g.closePath();g.fill()})}
+  g.lineWidth=5;[.5,.58,.8].forEach(r=>{g.beginPath();g.arc(cx,cy,R*r,0,7);g.stroke()});
+  g.fillStyle='#f4f4f4';g.beginPath();g.arc(cx,cy,R*.1,0,7);g.fill();g.fillStyle='#0b0b0b';g.beginPath();g.arc(cx,cy,R*.045,0,7);g.fill();
+  g.fillStyle='#f4f4f4';[.885,.915].forEach(y=>g.fillRect(16,h*y,w-32,14));
+  g.font='600 26px Archivo, Arial, sans-serif';g.textAlign='left';g.fillText('7\'9¼"',24,h*.875);g.textAlign='right';g.fillText('237cm',w-24,h*.875);
+  g.textAlign='left';g.fillText('8\'',24,h*.94);g.textAlign='right';g.fillText('244cm',w-24,h*.94);
+})}
+function mMat(hex,len=30,w=6,url){let tx;if(url==='dartmat'){tx=dartMatTex();tx.anisotropy=16}else if(url){tx=new R3.TextureLoader().load(url);tx.encoding=R3.sRGBEncoding;tx.anisotropy=8}else tx=matTex(hex||'#1d1d1f');const mats=[plastic(0x111111),plastic(0x111111),new R3.MeshStandardMaterial({map:tx,roughness:.85}),plastic(0x111111),plastic(0x111111),plastic(0x111111)];const m=new R3.Mesh(new R3.BoxGeometry(w,.06,len),mats);m.receiveShadow=true;return m}
 function mLed(){const g=new R3.Group();const arc=Math.PI*.78;
   const t1=mesh(new R3.TorusGeometry(3.25,.16,14,80,arc),M.steelBk);t1.rotation.z=(Math.PI-arc)/2;g.add(t1);
   const t2=new R3.Mesh(new R3.TorusGeometry(3.12,.07,10,80,arc),M.led);t2.rotation.z=(Math.PI-arc)/2;t2.position.z=-.06;g.add(t2);
@@ -460,7 +476,7 @@ const BY=17.3;
 const rig=new R3.Group();rig.position.y=BY;S.add(rig);
 rig.add(mBoard());const ringG=mRing('#1c1c1f');rig.add(ringG);const standG=mStand();rig.add(standG);
 const led=mLed();rig.add(led);const ledLight=new R3.SpotLight(0xfff4e0,0,14,.9,.6,1);ledLight.position.set(0,2.6,2.2);ledLight.target.position.set(0,0,0);rig.add(ledLight);rig.add(ledLight.target);
-const mat=mMat('#1d1d1f',27,3.1,'img/tex-mat.webp');const matPivot=new R3.Group();matPivot.position.set(0,.03,1);S.add(matPivot);mat.position.set(0,0,15);matPivot.add(mat);
+const mat=mMat('#1d1d1f',30,4.6,'dartmat');const matPivot=new R3.Group();matPivot.position.set(0,.03,1);S.add(matPivot);mat.position.set(0,0,15);matPivot.add(mat);
 const DT=[[.04,.06,.3,-.25],[.02,1.03,.25,.3],[-.6,.45,.32,-.1]];
 const SKULL={barrel:M.black,shaft:M.redm,f1:'#b3121a',f2:'#2a0608',logo:''};
 const darts=DT.map(()=>{const d=mDart(SKULL);rig.add(d);return d});
