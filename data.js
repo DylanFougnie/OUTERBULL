@@ -7,8 +7,8 @@ const POCKET = [{id:'black',hex:'#1c1c1f'},{id:'white',hex:'#eeeeea'},{id:'purpl
 // Tapis : 5 coloris chez le fournisseur. Libellés c_mat1…c_mat5 dans TXT, photos dans img/mat-1…5.webp.
 // ph = photos (img/<nom>.webp) ; oph = photo selon l'option choisie ({o} = id de l'option)
 const MAT = [{id:'mat1',hex:'#1d1d1f'},{id:'mat2',hex:'#4a4a4e'},{id:'mat3',hex:'#1e3570'},{id:'mat4',hex:'#c8202a'},{id:'mat5',hex:'#8a1218'}];
-// Ailettes CyeeLife (lot de 6, 2BA, 1005008096563597) : noir, rouge, bleu, vert, validés par Dylan.
-const FLIGHT = [{id:'black',hex:'#1c1c1f'},{id:'red',hex:'#c8202a'},{id:'blue',hex:'#1546c4'},{id:'green',hex:'#3fae5a'}];
+// Ailettes WEDARTER LT06, tiges-ailettes monobloc 2BA, lot de 3 (4,99 €), translucides. Choix de Dylan.
+const FLIGHT = [{id:'black',hex:'#2a2a2c'},{id:'white',hex:'#e8e8e4'},{id:'red',hex:'#ec6f78'},{id:'green',hex:'#b4e39a'},{id:'blue',hex:'#7fb3ee'}];
 const FINISH = [{id:'silver',hex:'#c9cdd2'},{id:'gold',hex:'#d4a640'}];
 
 // ship: ali = 6–9 j, eu = 4–6 j (Kirstein, réexpédié), mix = 2 colis 7–12 j, premium = 10–20 j, perso = 8–15 j
@@ -29,7 +29,7 @@ const PRODUCTS = [
   {id:'plate', cat:'stands', price:39.99, ship:'ali', model:'plate', hidden:true},
   {id:'wallkit',cat:'stands',price:7.99,  ship:'ali', model:'wallkit', ph:['wallkit-1','wallkit-2']},
   // fléchettes
-  {id:'cyee90', cat:'darts', price:59.99, ship:'premium', opt:FLIGHT, optL:'flights_c', model:'cyee90', premium:true}, // fûts 1005002870395252 + tiges-ailettes 2BA 1005008096563597 (poids à confirmer)
+  {id:'cyee90', cat:'darts', price:59.99, ship:'premium', opt:FLIGHT, optL:'flights_c', model:'cyee90', premium:true}, // fûts CyeeLife 1005002870395252 + tiges-ailettes WEDARTER LT06 2BA (poids à confirmer)
   {id:'pegasus',cat:'darts', price:74.99, ship:'premium', model:'pegasus', ph:['pegasus-1'], premium:true},
   {id:'set6',  cat:'darts', price:49.99, ship:'ali', model:'set6', ph:['set6-1','set6-2','set6-3']},
   {id:'d20',   cat:'darts', price:24.99, ship:'ali', model:'d20', ph:['d20-1','d20-2','d20-3']}, // Huanqu 20 g pointe acier (1005010597792597)
