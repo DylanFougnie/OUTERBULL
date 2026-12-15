@@ -46,9 +46,9 @@ const PRODUCTS = [
   {id:'shafts',cat:'acc', price:9.99, ship:'ali', model:'shafts', hidden:true},
   {id:'tips',  cat:'acc', price:9.99, ship:'ali', model:'tips', ph:['tips-1']},
   {id:'tips_ti',cat:'acc',price:24.99, ship:'ali', model:'tipsti', hidden:true},
-  {id:'stone', cat:'acc', price:6.99, ship:'ali', model:'stone', ph:['stone-1']},
+  {id:'stone', cat:'acc', price:6.99, ship:'ali', model:'stone', hidden:true},
   {id:'orings100',cat:'acc',price:6.99, ship:'ali', model:'orings', ph:['orings-1']},
-  {id:'orings_kit',cat:'acc',price:5.99, ship:'ali', model:'oringskit', hidden:true},
+  {id:'orings_kit',cat:'acc',price:5.99, ship:'ali', model:'oringskit', ph:['oringtool-1','orings-1']},
   {id:'key',   cat:'acc', price:5.99, ship:'ali', model:'key', hidden:true},
   // éclairage
   {id:'led',   cat:'light', price:69.99, ship:'ali', model:'led', ph:['led-1','led-2']},
