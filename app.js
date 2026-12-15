@@ -196,17 +196,24 @@ function boardCanvas(S){
   const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});
   const C=S/2,k=C/225.5,rad=d=>d*Math.PI/180;
   g.fillStyle='#0d0d0d';g.beginPath();g.arc(C,C,C,0,7);g.fill();
-  const BK='#141414',CR='#e8dcc0',RD='#c8202a',GR='#178048';
+  const BK='#0c0c0c',CR='#c4a77c',RD='#a8121a',GR='#0b6e2c';
   const ring=(r0,r1,a0,a1,col)=>{g.fillStyle=col;g.beginPath();g.arc(C,C,r1*k,a0,a1);g.arc(C,C,r0*k,a1,a0,true);g.closePath();g.fill()};
   for(let i=0;i<20;i++){const a0=rad(-99+i*18),a1=rad(-81+i*18),ev=i%2===0;ring(162,170,a0,a1,ev?RD:GR);ring(107,162,a0,a1,ev?BK:CR);ring(99,107,a0,a1,ev?RD:GR);ring(15.9,99,a0,a1,ev?BK:CR)}
   g.fillStyle=GR;g.beginPath();g.arc(C,C,15.9*k,0,7);g.fill();g.fillStyle=RD;g.beginPath();g.arc(C,C,6.35*k,0,7);g.fill();
-  const img=g.getImageData(0,0,S,S),d=img.data;for(let p=0;p<d.length;p+=4){const n=(Math.random()-.5)*34;d[p]+=n;d[p+1]+=n;d[p+2]+=n}g.putImageData(img,0,0);
-  g.strokeStyle='#cfcfcf';g.lineWidth=Math.max(1.5,S/900);
+  // pressed sisal fibres, like the Stagecaptain board
+  g.save();g.beginPath();g.arc(C,C,170*k,0,7);g.clip();
+  const nf=Math.round(S*S/90);for(let i=0;i<nf;i++){const x=Math.random()*S,y=Math.random()*S,a=Math.random()*Math.PI,l=(2+Math.random()*7)*k;
+    g.strokeStyle=Math.random()<.5?`rgba(255,240,210,${Math.random()*.22})`:`rgba(60,40,20,${Math.random()*.25})`;g.lineWidth=Math.max(.6,k*.45);
+    g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}
+  g.restore();
+  const img=g.getImageData(0,0,S,S),d=img.data;for(let p=0;p<d.length;p+=4){const n=(Math.random()-.5)*26;d[p]+=n;d[p+1]+=n;d[p+2]+=n}g.putImageData(img,0,0);
+  g.strokeStyle='#d6d6d6';g.lineWidth=Math.max(1.5,S/900);
   [6.35,15.9,99,107,162,170].forEach(r=>{g.beginPath();g.arc(C,C,r*k,0,7);g.stroke()});
   for(let i=0;i<20;i++){const a=rad(-99+i*18);g.beginPath();g.moveTo(C+Math.cos(a)*15.9*k,C+Math.sin(a)*15.9*k);g.lineTo(C+Math.cos(a)*170*k,C+Math.sin(a)*170*k);g.stroke()}
-  g.fillStyle='#f1ece0';g.textAlign='center';g.textBaseline='middle';g.font=`800 ${Math.round(26*k)}px Archivo, Arial, sans-serif`;
-  NUM.forEach((n,i)=>{const a=rad(-90+i*18);g.fillText(n,C+Math.cos(a)*196*k,C+Math.sin(a)*196*k)});
-  g.strokeStyle='#888';g.lineWidth=S/500;g.beginPath();g.arc(C,C,222*k,0,7);g.stroke();
+  // thin wire numbers + outer wire ring
+  g.textAlign='center';g.textBaseline='middle';g.font=`300 ${Math.round(30*k)}px "Helvetica Neue", Arial, sans-serif`;g.strokeStyle='#f4f1ea';g.lineWidth=Math.max(1,k*.5);g.lineJoin='round';
+  NUM.forEach((n,i)=>{const a=rad(-90+i*18);g.strokeText(n,C+Math.cos(a)*195*k,C+Math.sin(a)*195*k)});
+  g.strokeStyle='#eeeae2';g.lineWidth=Math.max(1.5,k*1.4);g.beginPath();g.arc(C,C,222*k,0,7);g.stroke();
   return c;
 }
 function noiseCanvas(S,base,amp){
@@ -267,7 +274,7 @@ const evaCache={};
 const evaMat=hex=>evaCache[hex]||(evaCache[hex]=new R3.MeshStandardMaterial({color:hex,roughness:.82,bumpMap:evaBump,bumpScale:.012,envMapIntensity:.6}));
 const boardTex=new R3.CanvasTexture(boardCanvas(2048));boardTex.encoding=R3.sRGBEncoding;boardTex.anisotropy=8;
 const M={
- board:new R3.MeshStandardMaterial({map:boardTex,roughness:.92,envMapIntensity:.3}),
+ board:new R3.MeshStandardMaterial({map:boardTex,color:0xa89a88,roughness:.95,envMapIntensity:.25}),
  side:new R3.MeshStandardMaterial({color:0x111111,roughness:.7,metalness:.2}),
  steel:new R3.MeshStandardMaterial({color:0xd9dde2,metalness:1,roughness:.18}),
  tung:new R3.MeshStandardMaterial({color:0x8d939b,metalness:1,roughness:.32}),
