@@ -122,7 +122,7 @@ function fillDialog(){
   $('#pdTxtBox').hidden=!p.text;
   $('#pdShip').innerHTML=(p.ship==='mix'?`<strong>${esc(t('two'))}</strong> · `:'')+esc(t('sh_'+p.ship));
   $('#pdNote').textContent=p.text?t('perso_note'):'';
-  const up=['board','pack_all','pack_start','pack_stand','d24','d20','d22','d26','set6'].includes(p.id);
+  const up=['board','pack_all','pack_start','pack_stand','d24','d20','d22','d26','set6'].includes(p.id)&&!P(RECHARGE).hidden;
   $('#pdUp').hidden=!up;
   if(up)$('#pdUpT').textContent=t('upsell').replace('{x}',fmt(P(RECHARGE).price));
   buildGal();
