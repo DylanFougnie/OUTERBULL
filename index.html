@@ -122,6 +122,21 @@ main{position:relative;z-index:2;background:var(--bg)}
 .perks li{display:flex;gap:12px;align-items:center;color:#d9d3c7}
 .perks li:before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
 
+
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.picks button{position:relative;text-align:left;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:#1b1b1d;min-height:84px;display:flex;flex-direction:column;gap:4px}
+.picks button b{font-weight:750;line-height:1.2}
+.picks button span{color:var(--mute);font-size:14px}
+.picks button[aria-pressed=true]{border-color:var(--ink);background:#222224}
+.picks button em{position:absolute;top:-10px;right:10px;font-style:normal;font-size:12px;font-weight:800;background:var(--red);color:#fff;padding:2px 8px;border-radius:999px}
+@media(max-width:480px){.picks{grid-template-columns:minmax(0,1fr)}.picks button{min-height:60px}}
+#pDesc{margin-top:14px;color:#d9d3c7;max-width:52ch}
+.price s{color:var(--mute);font-size:20px}
+.price s:empty{display:none}
+#colOpt[hidden]{display:none}
+.specs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+@media(max-width:600px){.specs2{grid-template-columns:minmax(0,1fr)}}
+.specs2 h3{margin-bottom:14px}
 #specs .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
 @media(max-width:860px){#specs .grid{grid-template-columns:minmax(0,1fr)}}
 dl{margin:0;border-top:1px solid var(--line)}
@@ -178,6 +193,7 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
   <nav>
     <a href="#story" data-i="nav_prod">Produit</a>
     <a href="#compare" data-i="nav_ba">Avant / après</a>
+    <a href="#buy" data-i="nav_shop">Boutique</a>
     <a href="#specs" data-i="nav_spec">Fiche technique</a>
     <a href="#faq" data-i="nav_faq">Questions</a>
   </nav>
@@ -227,15 +243,18 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
       <div class="stage"><canvas id="pv" aria-label="Aperçu 3D du produit"></canvas><small data-i="drag">Rendu 3D, tourne tout seul</small></div>
       <div>
         <div class="kick">OUTERBULL</div>
-        <h2 data-i="buy_t">L'anneau de protection.</h2>
-        <div class="price"><b>39,99 €</b><span data-i="vat">TVA incluse</span></div>
-        <div class="opt"><div><span data-i="buy_color">Couleur</span> : <span id="colName"></span></div><div class="sw" id="sw"></div></div>
+        <h2 id="pName">L'anneau</h2>
+        <p id="pDesc"></p>
+        <div class="picks" id="picks" role="group" aria-label="Formule"></div>
+        <div class="price"><b id="pPrice">39,99 €</b><s id="pWas"></s><span data-i="vat">TVA incluse</span></div>
+        <div class="opt" id="colOpt"><div><span data-i="buy_color">Couleur</span> : <span id="colName"></span></div><div class="sw" id="sw"></div></div>
         <div class="opt"><div data-i="buy_qty">Quantité</div>
           <div class="qty"><button type="button" id="qm" aria-label="-">−</button><output id="qv">1</output><button type="button" id="qp" aria-label="+">+</button></div>
         </div>
         <div class="buyrow"><button class="btn" type="button" id="add" data-i="buy_add">Ajouter au panier</button></div>
         <ul class="perks">
-          <li data-i="buy_ship">Livraison suivie offerte en Europe, 6 à 9 jours ouvrés</li>
+          <li id="pShip">Livraison suivie offerte en Europe, 6 à 9 jours ouvrés</li>
+          <li id="pWar" hidden data-i="war">Trépied garanti 3 ans</li>
           <li data-i="buy_ret">14 jours pour changer d'avis</li>
           <li data-i="buy_pay">Paiement sécurisé</li>
         </ul>
@@ -246,7 +265,7 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
   <section class="band" id="specs">
     <div class="wrap grid">
       <h2 data-i="spec_t">Fiche technique</h2>
-      <dl id="dl"></dl>
+      <div class="specs2"><div><h3 data-i="spec_ring">L'anneau</h3><dl id="dl"></dl></div><div><h3 data-i="spec_stand">Le trépied pro</h3><dl id="dl2"></dl></div></div>
     </div>
   </section>
 
@@ -369,6 +388,27 @@ faq:[["Past hij op mijn bord?","Ja, als het een standaard bord van 45 cm (18 inc
 cta_t:"Speel zoveel je wilt. Je muur vindt het prima.",foot:"© 2026 OUTERBULL. Demosite.",foot2:"Verzending in de hele Europese Unie",
 cart_t:"Je winkelwagen",cart_empty:"Je winkelwagen is leeg.",cart_total:"Totaal",cart_go:"Afrekenen",cart_rm:"Verwijderen",cart_note:"Demo: betaling wordt via Shopify gekoppeld.",added:"Toegevoegd aan winkelwagen",load:"Laden"}
 };
+const T2={
+fr:{nav_shop:"Boutique",p_ring:"L'anneau",p_stand:"Le trépied pro",p_pack:"Pack Pro Stand",d_ring:"L'anneau de protection en mousse EVA, pour cible de 45 cm.",d_stand:"Un trépied en acier réglable de 107 à 160 cm. Ta cible se pose où tu veux, sans percer, et se range dans son sac.",d_pack:"L'anneau, le trépied pro et le kit de fixation murale offert : tout pour jouer dès la livraison.",ship_fast:"Livraison suivie offerte, 4 à 6 jours ouvrés",war:"Trépied garanti 3 ans",save:"{x} d'économie + kit mural offert",spec_ring:"L'anneau",spec_stand:"Le trépied pro",
+specs2:[["Matière","Acier"],["Hauteur","Réglable de 107 à 160 cm"],["Plié","106 cm"],["Fourni avec","Sac de transport et adaptateur pour la cible"],["Garantie","3 ans"]],
+faqx:[["Le trépied, c'est pour qui ?","Pour jouer sans percer : en location, au garage, en terrasse ou en soirée. Il se règle de 107 à 160 cm et se plie à 106 cm."],["Que contient le Pack Pro Stand ?","L'anneau de protection, le trépied pro avec son sac, et un kit de fixation murale offert si tu préfères accrocher ta cible."]]},
+en:{nav_shop:"Shop",p_ring:"The ring",p_stand:"The pro stand",p_pack:"Pro Stand Pack",d_ring:"The EVA foam protection ring for 45 cm boards.",d_stand:"A steel stand, adjustable from 107 to 160 cm. Set your board up anywhere without drilling, then pack it in its bag.",d_pack:"The ring, the pro stand and a free wall-mount kit: everything you need to play on delivery day.",ship_fast:"Free tracked shipping, 4 to 6 working days",war:"3-year warranty on the stand",save:"Save {x} + free wall kit",spec_ring:"The ring",spec_stand:"The pro stand",
+specs2:[["Material","Steel"],["Height","Adjustable from 107 to 160 cm"],["Folded","106 cm"],["Includes","Carry bag and board adapter"],["Warranty","3 years"]],
+faqx:[["Who is the stand for?","For playing without drilling: in a rental, the garage, on the terrace or at a party. It adjusts from 107 to 160 cm and folds to 106 cm."],["What's in the Pro Stand Pack?","The protection ring, the pro stand with its bag, and a free wall-mount kit in case you'd rather hang your board."]]},
+de:{nav_shop:"Shop",p_ring:"Der Ring",p_stand:"Der Profi-Ständer",p_pack:"Pro-Stand-Paket",d_ring:"Der Schutzring aus EVA-Schaum für 45-cm-Scheiben.",d_stand:"Ein Stahlständer, verstellbar von 107 bis 160 cm. Stell deine Scheibe überall auf, ohne zu bohren, und verstau sie in der Tasche.",d_pack:"Der Ring, der Profi-Ständer und ein Wandmontage-Set gratis: alles, um ab Lieferung zu spielen.",ship_fast:"Kostenloser Versand mit Sendungsverfolgung, 4 bis 6 Werktage",war:"3 Jahre Garantie auf den Ständer",save:"{x} gespart + Wandset gratis",spec_ring:"Der Ring",spec_stand:"Der Profi-Ständer",
+specs2:[["Material","Stahl"],["Höhe","Verstellbar von 107 bis 160 cm"],["Zusammengeklappt","106 cm"],["Lieferumfang","Transporttasche und Scheibenadapter"],["Garantie","3 Jahre"]],
+faqx:[["Für wen ist der Ständer?","Zum Spielen ohne Bohren: in der Mietwohnung, in der Garage, auf der Terrasse oder auf der Party. Er lässt sich von 107 bis 160 cm verstellen und auf 106 cm zusammenklappen."],["Was ist im Pro-Stand-Paket?","Der Schutzring, der Profi-Ständer mit Tasche und ein kostenloses Wandmontage-Set, falls du die Scheibe lieber aufhängst."]]},
+es:{nav_shop:"Tienda",p_ring:"El anillo",p_stand:"El trípode pro",p_pack:"Pack Pro Stand",d_ring:"El anillo de protección de espuma EVA para dianas de 45 cm.",d_stand:"Un trípode de acero regulable de 107 a 160 cm. Monta tu diana donde quieras, sin taladrar, y guárdala en su bolsa.",d_pack:"El anillo, el trípode pro y un kit de montaje en pared de regalo: todo para jugar desde el primer día.",ship_fast:"Envío con seguimiento gratis, de 4 a 6 días laborables",war:"Trípode con 3 años de garantía",save:"Ahorras {x} + kit de pared de regalo",spec_ring:"El anillo",spec_stand:"El trípode pro",
+specs2:[["Material","Acero"],["Altura","Regulable de 107 a 160 cm"],["Plegado","106 cm"],["Incluye","Bolsa de transporte y adaptador para la diana"],["Garantía","3 años"]],
+faqx:[["¿Para quién es el trípode?","Para jugar sin taladrar: en un piso de alquiler, en el garaje, en la terraza o en una fiesta. Se regula de 107 a 160 cm y se pliega a 106 cm."],["¿Qué incluye el Pack Pro Stand?","El anillo de protección, el trípode pro con su bolsa y un kit de montaje en pared de regalo por si prefieres colgar la diana."]]},
+it:{nav_shop:"Negozio",p_ring:"L'anello",p_stand:"Il treppiede pro",p_pack:"Pack Pro Stand",d_ring:"L'anello di protezione in schiuma EVA per bersagli da 45 cm.",d_stand:"Un treppiede in acciaio regolabile da 107 a 160 cm. Monti il bersaglio dove vuoi, senza forare, e lo riponi nella sua borsa.",d_pack:"L'anello, il treppiede pro e un kit di fissaggio a muro in omaggio: tutto per giocare appena arriva.",ship_fast:"Spedizione tracciata gratuita, 4–6 giorni lavorativi",war:"Treppiede garantito 3 anni",save:"Risparmi {x} + kit da muro in omaggio",spec_ring:"L'anello",spec_stand:"Il treppiede pro",
+specs2:[["Materiale","Acciaio"],["Altezza","Regolabile da 107 a 160 cm"],["Piegato","106 cm"],["Incluso","Borsa da trasporto e adattatore per il bersaglio"],["Garanzia","3 anni"]],
+faqx:[["Per chi è il treppiede?","Per giocare senza forare: in affitto, in garage, in terrazza o a una festa. Si regola da 107 a 160 cm e si piega a 106 cm."],["Cosa contiene il Pack Pro Stand?","L'anello di protezione, il treppiede pro con la sua borsa e un kit di fissaggio a muro in omaggio, se preferisci appendere il bersaglio."]]},
+nl:{nav_shop:"Winkel",p_ring:"De ring",p_stand:"De pro-standaard",p_pack:"Pro Stand-pakket",d_ring:"De beschermring van EVA-schuim voor borden van 45 cm.",d_stand:"Een stalen standaard, verstelbaar van 107 tot 160 cm. Zet je bord overal neer zonder te boren en berg het op in de tas.",d_pack:"De ring, de pro-standaard en een gratis muurbevestigingsset: alles om meteen te spelen.",ship_fast:"Gratis verzending met track & trace, 4 tot 6 werkdagen",war:"3 jaar garantie op de standaard",save:"{x} voordeel + gratis muurset",spec_ring:"De ring",spec_stand:"De pro-standaard",
+specs2:[["Materiaal","Staal"],["Hoogte","Verstelbaar van 107 tot 160 cm"],["Ingeklapt","106 cm"],["Inclusief","Draagtas en bordadapter"],["Garantie","3 jaar"]],
+faqx:[["Voor wie is de standaard?","Om te spelen zonder te boren: in een huurhuis, de garage, op het terras of op een feestje. Verstelbaar van 107 tot 160 cm, ingeklapt 106 cm."],["Wat zit er in het Pro Stand-pakket?","De beschermring, de pro-standaard met tas en een gratis muurbevestigingsset als je je bord liever ophangt."]]}
+};
+for(const l in T2){const x=T2[l];T[l].faq=T[l].faq.concat(x.faqx);delete x.faqx;Object.assign(T[l],x)}
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get('ob_lang')||(navigator.language||'fr').slice(0,2);
 if(!T[lang])lang='fr';
@@ -376,6 +416,9 @@ const t=k=>T[lang][k]??T.fr[k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 const PRICE=39.99;
+const PRODUCTS=[{id:'ring',price:39.99,color:true,ship:'buy_ship'},{id:'stand',price:69.99,color:false,ship:'ship_fast'},{id:'pack',price:99.99,was:109.98,color:true,ship:'ship_fast'}];
+let prod='ring';
+const P_=id=>PRODUCTS.find(x=>x.id===id);
 const fmt=n=>new Intl.NumberFormat(lang==='en'?'en-IE':lang,{style:'currency',currency:'EUR'}).format(n);
 const COLORS=[{id:'black',hex:'#1c1c1f',sw:'#232326'},{id:'red',hex:'#b8141c',sw:'#c41a22'},{id:'blue',hex:'#1546c4',sw:'#1d56dc'}];
 let color='black';
@@ -383,26 +426,46 @@ let color='black';
 function applyLang(){
   document.documentElement.lang=lang;$('#lang').value=lang;
   document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(typeof v==='string')el.textContent=v});
-  document.querySelectorAll('.price b').forEach(b=>b.textContent=fmt(PRICE));
   document.querySelectorAll('a.btn[href="#buy"]').forEach(a=>{a.lastChild.textContent=' · '+fmt(PRICE)});
   $('#dl').innerHTML=t('specs').map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('');
   $('#qa').innerHTML=t('faq').map((r,i)=>`<details${i===0?' open':''}><summary>${esc(r[0])}</summary><p>${esc(r[1])}</p></details>`).join('');
   $('#sw').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${c.id===color}"><i style="background:${c.sw}"></i>${esc(t('c_'+c.id))}</button>`).join('');
   $('#colName').textContent=t('c_'+color);
+  $('#dl2').innerHTML=t('specs2').map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('');
+  renderProd();
   $('#ldTxt')&&($('#ldTxt').textContent=t('load')+'…');
   renderCart();
 }
 $('#lang').addEventListener('change',e=>{lang=e.target.value;store.set('ob_lang',lang);applyLang()});
 
+/* ---------- products ---------- */
+function renderProd(){
+  const p=P_(prod);
+  $('#pName').textContent=t('p_'+prod);
+  $('#pDesc').textContent=t('d_'+prod);
+  $('#picks').innerHTML=PRODUCTS.map(x=>`<button type="button" data-p="${x.id}" aria-pressed="${x.id===prod}">${x.was?`<em>−${esc(fmt(x.was-x.price))}</em>`:''}<b>${esc(t('p_'+x.id))}</b><span>${esc(fmt(x.price))}</span></button>`).join('');
+  $('#pPrice').textContent=fmt(p.price);
+  $('#pWas').textContent=p.was?fmt(p.was):'';
+  $('#colOpt').hidden=!p.color;
+  $('#pShip').textContent=t(p.ship);
+  $('#pWar').hidden=prod==='ring';
+  window.__pv&&window.__pv(prod);
+}
+function setProd(id){prod=id;renderProd()}
+$('#picks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setProd(b.dataset.p)});
+
 /* ---------- cart ---------- */
 let cart={};try{cart=JSON.parse(store.get('ob_cart')||'{}')||{}}catch(e){cart={}}
+for(const k of Object.keys(cart)){if(COLORS.some(c=>c.id===k)){cart['ring:'+k]=(cart['ring:'+k]||0)+cart[k];delete cart[k]}}
+const lineOk=k=>{const [id,c]=k.split(':');const p=P_(id);return p&&(p.color?COLORS.some(x=>x.id===c):!c)};
 let qty=1;
 function renderCart(){
-  const ids=Object.keys(cart).filter(k=>cart[k]>0&&COLORS.some(c=>c.id===k));
+  const ids=Object.keys(cart).filter(k=>cart[k]>0&&lineOk(k));
   const n=ids.reduce((s,k)=>s+cart[k],0);
+  const sum=ids.reduce((s,k)=>s+cart[k]*P_(k.split(':')[0]).price,0);
   $('#cartN').textContent=n;
-  $('#lines').innerHTML=ids.length?ids.map(k=>{const c=COLORS.find(x=>x.id===k);return `<div class="ln"><i style="color:${c.sw}"></i><div><b>OUTERBULL</b><small>${esc(t('c_'+k))} · ${cart[k]} × ${esc(fmt(PRICE))}</small></div><button class="rm" type="button" data-rm="${k}">${esc(t('cart_rm'))}</button></div>`}).join(''):`<p class="mute">${esc(t('cart_empty'))}</p>`;
-  $('#tot').textContent=fmt(n*PRICE);
+  $('#lines').innerHTML=ids.length?ids.map(k=>{const [id,ck]=k.split(':');const p=P_(id);const c=COLORS.find(x=>x.id===ck);return `<div class="ln"><i style="color:${c?c.sw:'#555'}"></i><div><b>${esc(t('p_'+id))}</b><small>${c?esc(t('c_'+ck))+' · ':''}${cart[k]} × ${esc(fmt(p.price))}</small></div><button class="rm" type="button" data-rm="${k}">${esc(t('cart_rm'))}</button></div>`}).join(''):`<p class="mute">${esc(t('cart_empty'))}</p>`;
+  $('#tot').textContent=fmt(sum);
   store.set('ob_cart',JSON.stringify(cart));
 }
 const cartEl=$('#cart');
@@ -417,8 +480,8 @@ $('#qm').addEventListener('click',()=>{qty=Math.max(1,qty-1);$('#qv').textConten
 $('#qp').addEventListener('click',()=>{qty=Math.min(20,qty+1);$('#qv').textContent=qty});
 let toastT;
 const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),1800)};
-$('#add').addEventListener('click',()=>{cart[color]=(cart[color]||0)+qty;renderCart();toast(t('added'));setTimeout(()=>openCart(true),350)});
-$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setColor(b.dataset.c)});
+$('#add').addEventListener('click',()=>{const k=P_(prod).color?prod+':'+color:prod;cart[k]=(cart[k]||0)+qty;renderCart();toast(t('added'));setTimeout(()=>openCart(true),350)});
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(window.__setColor)window.__setColor(b.dataset.c);else{color=b.dataset.c;applyLang()}});
 
 /* ---------- dartboard texture ---------- */
 const NUM=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
@@ -732,12 +795,49 @@ const pv=$('#pv');
 const R2=new R3.WebGLRenderer({canvas:pv,antialias:true,alpha:true});
 R2.setPixelRatio(Math.min(devicePixelRatio,1.5));R2.outputEncoding=R3.sRGBEncoding;R2.toneMapping=R3.ACESFilmicToneMapping;
 const S2=new R3.Scene();S2.environment=envFor(R2);
-const c2=new R3.PerspectiveCamera(32,1,.1,60);c2.position.set(0,0,15);
+const c2=new R3.PerspectiveCamera(32,1,.1,160);c2.position.set(0,0,15);
 S2.add(new R3.HemisphereLight(0xffffff,0x111111,.5));
 const k2=new R3.DirectionalLight(0xfff1e0,1.6);k2.position.set(-4,6,8);S2.add(k2);
 const r2=new R3.DirectionalLight(0xff6a55,.8);r2.position.set(6,-3,-2);S2.add(r2);
 const P2=buildProduct(false);S2.add(P2.root);
 const d2=dartGeo();d2.position.set(2.7,-1.75,-.06);d2.rotation.set(.55,.5,.6);P2.root.add(d2);
+// tripod (pro stand), board centre at origin, feet on the floor ~17.6 below
+const stand=new R3.Group();
+{
+  const steelBk=new R3.MeshStandardMaterial({color:0x1b1b1d,metalness:.75,roughness:.36,envMapIntensity:.9});
+  const chrome=new R3.MeshStandardMaterial({color:0xcfd3d8,metalness:1,roughness:.2});
+  const rubber=new R3.MeshStandardMaterial({color:0x0c0c0c,roughness:.9});
+  const Z=-.75,HUB=-12,FL=-17.6;
+  const rod=(a,b,r,mat)=>{const d=new R3.Vector3().subVectors(b,a);const m=new R3.Mesh(new R3.CylinderGeometry(r,r,d.length(),20),mat);m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new R3.Vector3(0,1,0),d.normalize());stand.add(m);return m};
+  const V=(x,y,z)=>new R3.Vector3(x,y,z);
+  rod(V(0,-.2,Z),V(0,-7,Z),.13,chrome);            // inner tube (adjustable)
+  rod(V(0,-6.6,Z),V(0,HUB-.6,Z),.19,steelBk);      // outer tube
+  const clamp=new R3.Mesh(new R3.CylinderGeometry(.27,.27,.55,24),steelBk);clamp.position.set(0,-6.8,Z);stand.add(clamp);
+  rod(V(0,-6.8,Z),V(.7,-6.8,Z+.25),.06,steelBk);
+  const knob=new R3.Mesh(new R3.SphereGeometry(.2,20,14),rubber);knob.position.set(.75,-6.8,Z+.27);stand.add(knob);
+  const hub=new R3.Mesh(new R3.CylinderGeometry(.3,.3,.6,24),steelBk);hub.position.set(0,HUB,Z);stand.add(hub);
+  const plate=new R3.Mesh(new R3.BoxGeometry(1.5,1.5,.12),steelBk);plate.position.set(0,0,-.44);stand.add(plate);
+  rod(V(0,0,-.44),V(0,-.4,Z),.12,steelBk);
+  for(let i=0;i<3;i++){
+    const a=Math.PI/2+i*Math.PI*2/3,fx=Math.cos(a)*4.2,fz=Z+Math.sin(a)*4.2;
+    const top=V(0,HUB,Z),foot=V(fx,FL+.15,fz);
+    rod(top,foot,.1,steelBk);
+    rod(V(0,HUB-2.6,Z),V(fx*.5,(HUB+FL)/2,Z+(fz-Z)*.5),.06,steelBk);
+    const f=new R3.Mesh(new R3.CylinderGeometry(.2,.24,.3,16),rubber);f.position.set(fx,FL+.15,fz);stand.add(f);
+  }
+  const sc=document.createElement('canvas');sc.width=sc.height=128;const sg=sc.getContext('2d');const gr=sg.createRadialGradient(64,64,4,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');sg.fillStyle=gr;sg.fillRect(0,0,128,128);
+  const sh=new R3.Mesh(new R3.PlaneGeometry(11,11),new R3.MeshBasicMaterial({map:new R3.CanvasTexture(sc),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set(0,FL+.01,Z);stand.add(sh);
+}
+P2.root.add(stand);
+const VIEW={ring:{ty:0,d:15,pitch:-.25,amp:.75},stand:{ty:-7,d:40,pitch:-.04,amp:.7},pack:{ty:-7,d:40,pitch:-.04,amp:.7}};
+const cv2={ty:0,d:15,pitch:-.25,amp:.75};
+function showProd(id){
+  const ring=id!=='stand',st=id!=='ring';
+  P2.segs.forEach(m=>m.visible=ring);d2.visible=ring;stand.visible=st;
+  curView=VIEW[id];
+}
+let curView=VIEW.ring;
+window.__pv=showProd;showProd(prod);
 let pvOn=false;
 const io=new IntersectionObserver(es=>{pvOn=es[0].isIntersecting},{rootMargin:'100px'});io.observe(pv);
 let drag=null,yaw=0,pitch=0,vy=.35;
@@ -752,7 +852,10 @@ function loop2(ms){
   const w=pv.clientWidth,h=pv.clientHeight;
   if(pv.width!==Math.round(w*R2.getPixelRatio())){R2.setSize(w,h,false);c2.aspect=w/h;c2.updateProjectionMatrix()}
   if(!reduce)yaw+=dt*vy*(drag?0:1);
-  P2.root.rotation.set(-.25+pitch,Math.sin(yaw)*.75,0);
+  const f=reduce?1:1-Math.exp(-dt*5);
+  for(const k in cv2)cv2[k]+=(curView[k]-cv2[k])*f;
+  c2.position.set(0,cv2.ty,cv2.d);c2.lookAt(0,cv2.ty,0);
+  P2.root.rotation.set(cv2.pitch+pitch*.5,Math.sin(yaw)*cv2.amp,0);
   R2.render(S2,c2);
 }
 requestAnimationFrame(loop2);
