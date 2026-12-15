@@ -61,7 +61,7 @@ const TXT = {
 fr:{ui:{
  intro_hint:"Tu es la fléchette. Vise le bull.",skip:"Passer l'intro",nav_packs:"Packs",nav_shop:"Boutique",nav_premium:"Premium",nav_ship:"Livraison",nav_faq:"Questions",
  hero_k:"Tout pour les fléchettes à la maison",hero_t:"Ton coin fléchettes, prêt à jouer.",hero_p:"Cibles, protection murale, trépied, fléchettes, tapis et éclairage. Des packs complets, livrés partout en Europe.",hero_cta:"Pack Tout-en-un",hero_cta2:"Voir la boutique",cue:"Fais défiler, on monte tout",
- s1k:"La cible",s1t:"Une cible sisal de 45 cm.",s1p:"Le format de compétition, avec 6 fléchettes pour commencer tout de suite.",
+ s1k:"La cible",s1t:"Une cible sisal de 45 cm.",s1p:"Le format de compétition, avec 6 fléchettes offertes pour commencer à mettre des bulls.",
  s2k:"La protection",s2t:"L'anneau EVA arrête les ratés.",s2p:"4 segments qui s'emboîtent sans outil. Ton mur reste intact.",
  s3k:"Le support",s3t:"Un trépied, zéro trou.",s3p:"Réglable de 107 à 160 cm, il se replie dans son sac.",
  s4k:"Le tapis",s4t:"La bonne distance, à chaque lancer.",s4p:"Antidérapant, avec la ligne de tir marquée au sol.",
@@ -128,7 +128,7 @@ led:["Éclairage LED pour cible","Arche LED qui se fixe par une pince en haut de
 en:{ui:{
  intro_hint:"You are the dart. Aim for the bull.",skip:"Skip intro",nav_packs:"Packs",nav_shop:"Shop",nav_premium:"Premium",nav_ship:"Shipping",nav_faq:"FAQ",
  hero_k:"Everything for darts at home",hero_t:"Your darts corner, ready to play.",hero_p:"Boards, wall protection, stand, darts, mat and lighting. Complete packs, shipped across Europe.",hero_cta:"All-in-one Pack",hero_cta2:"Browse the shop",cue:"Scroll, we'll build it all",
- s1k:"The board",s1t:"A 45 cm sisal board.",s1p:"Competition size, with 6 darts so you can start right away.",
+ s1k:"The board",s1t:"A 45 cm sisal board.",s1p:"Competition size, with 6 free darts to start hitting bulls.",
  s2k:"Protection",s2t:"The EVA ring stops the misses.",s2p:"4 segments that lock together without tools. Your wall stays clean.",
  s3k:"The stand",s3t:"A stand, zero holes.",s3p:"Adjustable from 107 to 160 cm, it folds into its bag.",
  s4k:"The mat",s4t:"The right distance, every throw.",s4p:"Non-slip, with the throw line marked on the floor.",
@@ -195,7 +195,7 @@ led:["LED dartboard light","LED arch that clamps onto the top of the board. 3 m 
 de:{ui:{
  intro_hint:"Du bist der Pfeil. Ziel auf das Bull.",skip:"Intro überspringen",nav_packs:"Pakete",nav_shop:"Shop",nav_premium:"Premium",nav_ship:"Versand",nav_faq:"Fragen",
  hero_k:"Alles für Darts zu Hause",hero_t:"Deine Dartecke, spielbereit.",hero_p:"Scheiben, Wandschutz, Ständer, Pfeile, Matte und Licht. Komplette Pakete, Versand in ganz Europa.",hero_cta:"All-in-one-Paket",hero_cta2:"Zum Shop",cue:"Scrollen, wir bauen alles auf",
- s1k:"Die Scheibe",s1t:"Eine Sisalscheibe mit 45 cm.",s1p:"Turnierformat, mit 6 Pfeilen, damit du sofort loslegen kannst.",
+ s1k:"Die Scheibe",s1t:"Eine Sisalscheibe mit 45 cm.",s1p:"Turnierformat, mit 6 Gratis-Pfeilen, damit du sofort Bulls triffst.",
  s2k:"Der Schutz",s2t:"Der EVA-Ring stoppt Fehlwürfe.",s2p:"4 Segmente, die ohne Werkzeug zusammenstecken. Deine Wand bleibt heil.",
  s3k:"Der Ständer",s3t:"Ein Ständer, null Löcher.",s3p:"Verstellbar von 107 bis 160 cm, zusammengeklappt in der Tasche.",
  s4k:"Die Matte",s4t:"Der richtige Abstand bei jedem Wurf.",s4p:"Rutschfest, mit markierter Abwurflinie.",
@@ -262,7 +262,7 @@ led:["LED-Dartscheibenbeleuchtung","LED-Bogen, der oben an der Scheibe festgekle
 es:{ui:{
  intro_hint:"Eres el dardo. Apunta al bull.",skip:"Saltar intro",nav_packs:"Packs",nav_shop:"Tienda",nav_premium:"Premium",nav_ship:"Envíos",nav_faq:"Preguntas",
  hero_k:"Todo para jugar a los dardos en casa",hero_t:"Tu rincón de dardos, listo para jugar.",hero_p:"Dianas, protección de pared, trípode, dardos, alfombra e iluminación. Packs completos con envío a toda Europa.",hero_cta:"Pack Todo en uno",hero_cta2:"Ver la tienda",cue:"Desplázate, lo montamos todo",
- s1k:"La diana",s1t:"Una diana de sisal de 45 cm.",s1p:"Formato de competición, con 6 dardos para empezar ya.",
+ s1k:"La diana",s1t:"Una diana de sisal de 45 cm.",s1p:"Formato de competición, con 6 dardos de regalo para empezar a clavar bulls.",
  s2k:"La protección",s2t:"El anillo EVA para los fallos.",s2p:"4 piezas que encajan sin herramientas. Tu pared queda intacta.",
  s3k:"El soporte",s3t:"Un trípode, cero agujeros.",s3p:"Regulable de 107 a 160 cm, se pliega en su bolsa.",
  s4k:"La alfombra",s4t:"La distancia justa en cada tiro.",s4p:"Antideslizante, con la línea de tiro marcada.",
@@ -329,7 +329,7 @@ led:["Iluminación LED para diana","Arco LED que se fija con una pinza arriba de
 it:{ui:{
  intro_hint:"Sei la freccetta. Mira al bull.",skip:"Salta intro",nav_packs:"Pack",nav_shop:"Negozio",nav_premium:"Premium",nav_ship:"Spedizione",nav_faq:"Domande",
  hero_k:"Tutto per le freccette a casa",hero_t:"Il tuo angolo freccette, pronto per giocare.",hero_p:"Bersagli, protezione murale, treppiede, freccette, tappeto e luce. Pack completi, spediti in tutta Europa.",hero_cta:"Pack Tutto in uno",hero_cta2:"Vai al negozio",cue:"Scorri, montiamo tutto",
- s1k:"Il bersaglio",s1t:"Un bersaglio in sisal da 45 cm.",s1p:"Formato da gara, con 6 freccette per iniziare subito.",
+ s1k:"Il bersaglio",s1t:"Un bersaglio in sisal da 45 cm.",s1p:"Formato da gara, con 6 freccette in omaggio per iniziare a fare bull.",
  s2k:"La protezione",s2t:"L'anello EVA ferma i tiri sbagliati.",s2p:"4 segmenti a incastro senza attrezzi. Il muro resta integro.",
  s3k:"Il supporto",s3t:"Un treppiede, zero fori.",s3p:"Regolabile da 107 a 160 cm, si ripiega nella sua borsa.",
  s4k:"Il tappeto",s4t:"La distanza giusta a ogni tiro.",s4p:"Antiscivolo, con la linea di tiro segnata.",
@@ -396,7 +396,7 @@ led:["Illuminazione LED per bersaglio","Arco LED che si fissa con una pinza sopr
 nl:{ui:{
  intro_hint:"Jij bent de pijl. Mik op de bull.",skip:"Intro overslaan",nav_packs:"Pakketten",nav_shop:"Winkel",nav_premium:"Premium",nav_ship:"Verzending",nav_faq:"Vragen",
  hero_k:"Alles voor darts thuis",hero_t:"Jouw darthoek, klaar om te spelen.",hero_p:"Borden, muurbescherming, standaard, pijlen, mat en verlichting. Complete pakketten, verzonden in heel Europa.",hero_cta:"Alles-in-één-pakket",hero_cta2:"Naar de winkel",cue:"Scroll, we bouwen alles op",
- s1k:"Het bord",s1t:"Een sisalbord van 45 cm.",s1p:"Wedstrijdformaat, met 6 pijlen om meteen te beginnen.",
+ s1k:"Het bord",s1t:"Een sisalbord van 45 cm.",s1p:"Wedstrijdformaat, met 6 gratis pijlen om meteen bulls te gooien.",
  s2k:"De bescherming",s2t:"De EVA-ring vangt de missers.",s2p:"4 delen die zonder gereedschap in elkaar klikken. Je muur blijft heel.",
  s3k:"De standaard",s3t:"Een standaard, nul gaten.",s3p:"Verstelbaar van 107 tot 160 cm, ingeklapt in de tas.",
  s4k:"De mat",s4t:"De juiste afstand bij elke worp.",s4p:"Antislip, met de werplijn op de vloer.",
