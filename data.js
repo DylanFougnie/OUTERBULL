@@ -28,7 +28,7 @@ const PRODUCTS = [
   // fléchettes
   {id:'pegasus',cat:'darts', price:74.99, ship:'premium', model:'pegasus', premium:true},
   {id:'set6',  cat:'darts', price:49.99, ship:'ali', model:'set6'},
-  {id:'d20',   cat:'darts', price:34.99, ship:'ali', model:'d20'},
+  {id:'d20',   cat:'darts', price:34.99, ship:'ali', model:'d20', hidden:true}, // pointe plastique : ne va pas sur une cible sisal
   {id:'d26',   cat:'darts', price:29.99, ship:'ali', model:'d26'},
   {id:'cyee25',cat:'darts', price:29.99, ship:'ali', model:'d25', hidden:true}, // en attente de décision
   {id:'d22',   cat:'darts', price:24.99, ship:'ali', model:'d22'},
