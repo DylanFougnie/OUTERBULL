@@ -11,6 +11,7 @@ const fmt0=n=>new Intl.NumberFormat(loc(),{style:'currency',currency:'EUR',minim
 const LIVE=PRODUCTS.filter(p=>!p.hidden);
 const P=id=>PRODUCTS.find(p=>p.id===id);
 const pn=id=>(TXT[lang].p[id]||TXT.fr.p[id])[0];
+const iname=it=>Array.isArray(it)?it.map(pn).join(' / '):pn(it);
 const pdsc=id=>(TXT[lang].p[id]||TXT.fr.p[id])[1];
 const SHIPDAYS={ali:[6,9],eu:[4,6],mix:[7,12],premium:[10,20],perso:[8,15]};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -48,7 +49,7 @@ function renderAll(){
   $('#steps').innerHTML=CAPS.map(()=>'<i><b></b></i>').join('');
   // hero pack
   const A=P('pack_all');
-  $('#heroPack').innerHTML=`<div class="img">${imgHTML(A)}</div><div><span class="tag">★ ${esc(t('star'))}</span><h2 style="margin-top:14px">${esc(pn(A.id))}</h2><p style="margin-top:12px;color:#d9d3c7">${esc(pdsc(A.id))}</p><ul>${A.items.map(i=>`<li>${esc(pn(i))}</li>`).join('')}<li class="gift">${esc(t('gift'))}</li></ul><div class="bigprice"><b>${esc(fmt(A.price))}</b><s>${esc(fmt(A.was))}</s><span class="tag">${esc(t('save').replace('{x}',fmt(A.was-A.price)))}</span></div><p class="ship2"><strong>${esc(t('two'))}</strong> · ${esc(t('sh_mix'))}</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button class="btn" type="button" data-open="pack_all">${esc(t('see'))}</button></div></div>`;
+  $('#heroPack').innerHTML=`<div class="img">${imgHTML(A)}</div><div><span class="tag">★ ${esc(t('star'))}</span><h2 style="margin-top:14px">${esc(pn(A.id))}</h2><p style="margin-top:12px;color:#d9d3c7">${esc(pdsc(A.id))}</p><ul>${A.items.map(i=>`<li>${esc(iname(i))}</li>`).join('')}<li class="gift">${esc(t('gift'))}</li></ul><div class="bigprice"><b>${esc(fmt(A.price))}</b><s>${esc(fmt(A.was))}</s><span class="tag">${esc(t('save').replace('{x}',fmt(A.was-A.price)))}</span></div><p class="ship2"><strong>${esc(t('two'))}</strong> · ${esc(t('sh_mix'))}</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button class="btn" type="button" data-open="pack_all">${esc(t('see'))}</button></div></div>`;
   renderGal();
   $('#packGrid').innerHTML=LIVE.filter(p=>p.cat==='packs'&&p.id!=='pack_all').map(card).join('');
   // premium
@@ -95,11 +96,18 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#lang').addEventListener('change',e=>{lang=e.target.value;store.set('ob_lang',lang);renderAll()});
 
 /* ---------- product dialog ---------- */
-let cur=null,opt=null,qty=1,gi=0,G=[];
+let cur=null,opt=null,qty=1,gi=0,G=[],pcfg=null;
+/* pack configurator: one row per item, colour / model chosen one by one */
+const cfgStr=()=>pcfg.map(c=>c.id+(c.o?'.'+c.o:'')).join('+');
+const cfgParse=s=>s&&s.includes('+')?s.split('+').map(x=>{const [id,o]=x.split('.');return{id,o:o||null}}):null;
+const cfgRing=c=>{const r=c&&c.find(x=>x.id==='ring');return r?r.o:null};
+
 const pd=$('#pd');
 function openP(id){
   const p=P(id);if(!p)return;
-  cur=p;opt=p.opt?p.opt[0].id:null;qty=1;gi=0;$('#qv').textContent=1;$('#pdText').value='';$('#pdText').classList.remove('err');
+  cur=p;opt=p.opt?p.opt[0].id:null;qty=1;gi=0;
+  pcfg=p.items?p.items.map(it=>{const id=Array.isArray(it)?it[0]:it;const q=P(id);return{id,o:q&&q.opt?q.opt[0].id:null,ch:Array.isArray(it)?it:null}}):null;
+  if(pcfg){const r=cfgRing(pcfg);if(r)opt=r}$('#qv').textContent=1;$('#pdText').value='';$('#pdText').classList.remove('err');
   fillDialog();
   pd.classList.add('on');pd.setAttribute('aria-hidden','false');lenis&&lenis.stop();
   setTimeout(()=>$('#pdX').focus(),50);
@@ -110,10 +118,13 @@ function fillDialog(){
   $('#pdName').textContent=pn(p.id);
   $('#pdPrice').textContent=fmt(p.price);$('#pdWas').textContent=p.was?fmt(p.was):'';$('#pdWas').hidden=!p.was;
   $('#pdDesc').textContent=pdsc(p.id);
-  $('#pdItems').innerHTML=p.items?p.items.map(i=>`<li>${esc(pn(i))}</li>`).join('')+(p.gift?`<li class="gift">${esc(t('gift'))}</li>`:''):'';
+  $('#pdItems').innerHTML=pcfg?`<li class="cfgh">${esc(t('cfg_t'))}</li>`+pcfg.map((c,i)=>{const q=P(c.id);const L=phs(q,c.o);const u=L.length?phURL(L[0]):thumb(q.model,c.o||(q.opt&&q.opt[0].id));
+    const ch=c.ch?`<div class="psw">${c.ch.map(id=>`<button type="button" data-ci="${i}" data-id="${id}" aria-pressed="${id===c.id}">${esc(pn(id))}</button>`).join('')}</div>`:'';
+    const sw=q.opt?`<div class="psw">${q.opt.map(o=>`<button type="button" class="dot" data-ci="${i}" data-o="${o.id}" aria-pressed="${o.id===c.o}" title="${esc(t('c_'+o.id))}" aria-label="${esc(t('c_'+o.id))}"><i style="background:${o.hex}"></i></button>`).join('')}<span>${esc(t('c_'+c.o))}</span></div>`:'';
+    return `<li class="pit"><span class="pth2">${u?`<img src="${u}" alt="">`:''}</span><div><b>${esc(pn(c.id))}</b>${ch}${sw}</div></li>`}).join('')+(p.gift?`<li class="gift">${esc(t('gift'))}</li>`:''):'';
   $('#pdItems').hidden=!p.items;
   $('#pdTag').innerHTML=p.premium?`<span class="tag gold">★ ${esc(t('premium'))}</span>`:p.was?`<span class="tag">${esc(t('save').replace('{x}',fmt(p.was-p.price)))}</span>`:'';
-  $('#pdOpt').hidden=!p.opt;
+  $('#pdOpt').hidden=!p.opt||!!pcfg;
   if(p.opt){
     const isFin=p.opt[0].id==='silver';
     $('#pdOptL').textContent=t(isFin?'finish':'color');$('#pdOptN').textContent=t('c_'+opt);
@@ -149,6 +160,9 @@ $('#pdTh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  box.addEventListener('pointerleave',()=>box.classList.remove('zm'));}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();openP(b.dataset.open)}});
 $('#pdX').addEventListener('click',closeP);$('#pdSh').addEventListener('click',closeP);
+$('#pdItems').addEventListener('click',e=>{const b=e.target.closest('button[data-ci]');if(!b||!pcfg)return;const c=pcfg[+b.dataset.ci];
+  if(b.dataset.id){c.id=b.dataset.id;const q=P(c.id);c.o=q.opt?q.opt[0].id:null}else c.o=b.dataset.o;
+  const r=cfgRing(pcfg);if(r)opt=r;fillDialog()});
 $('#pdSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt=b.dataset.o;gi=0;fillDialog()});
 let txT;$('#pdText').addEventListener('input',()=>{$('#pdText').classList.remove('err');clearTimeout(txT);txT=setTimeout(()=>{if(cur&&cur.text&&!hasPh(cur)){buildGal();gi=G.length-1;showG()}},180)});
 $('#qm').addEventListener('click',()=>{qty=Math.max(1,qty-1);$('#qv').textContent=qty});
@@ -156,7 +170,7 @@ $('#qp').addEventListener('click',()=>{qty=Math.min(20,qty+1);$('#qv').textConte
 $('#pdAdd').addEventListener('click',()=>{
   const p=cur;let txt='';
   if(p.text){txt=$('#pdText').value.trim();if(!txt){$('#pdText').classList.add('err');$('#pdText').focus();toast(t('text_req'));return}}
-  addCart(p.id,opt,txt,qty);closeP();setTimeout(()=>openCart(true),300);
+  addCart(p.id,pcfg?cfgStr():opt,txt,qty);closeP();setTimeout(()=>openCart(true),300);
 });
 $('#pdUpB').addEventListener('click',()=>{addCart(RECHARGE,null,'',1)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(cur)closeP();openCart(false)}});
@@ -170,8 +184,8 @@ function addCart(id,o,x,n){const k=key(id,o,x);cart[k]=(cart[k]||0)+n;renderCart
 function renderCart(){
   const ks=Object.keys(cart).filter(k=>cart[k]>0&&P(parse(k).id)&&!P(parse(k).id).hidden);
   let n=0,sum=0;
-  $('#lines').innerHTML=ks.length?ks.map(k=>{const {id,o,x}=parse(k);const p=P(id);n+=cart[k];sum+=cart[k]*p.price;const L=phs(p,o);const u=L.length?phURL(L[0]):thumb(p.model,o||(p.opt&&p.opt[0].id),x||undefined);
-    return `<div class="ln">${u?`<img src="${u}" alt="">`:'<img alt="">'}<div><b>${esc(pn(id))}</b><small>${o?esc(t('c_'+o))+' · ':''}${x?'« '+esc(x)+' » · ':''}${cart[k]} × ${esc(fmt(p.price))}</small>${p.ship==='mix'?`<small>${esc(t('two'))}</small>`:''}</div><button class="rm" type="button" data-rm="${esc(k)}">${esc(t('cart_rm'))}</button></div>`}).join(''):`<p class="mute">${esc(t('cart_empty'))}</p>`;
+  $('#lines').innerHTML=ks.length?ks.map(k=>{const {id,o,x}=parse(k);const p=P(id);n+=cart[k];sum+=cart[k]*p.price;const pc=cfgParse(o);const oo=pc?cfgRing(pc):o;const L=phs(p,oo);const u=L.length?phURL(L[0]):thumb(p.model,oo||(p.opt&&p.opt[0].id),x||undefined);
+    return `<div class="ln">${u?`<img src="${u}" alt="">`:'<img alt="">'}<div><b>${esc(pn(id))}</b><small>${pc?esc(pc.filter(c=>c.o||(p.items.some(it=>Array.isArray(it)&&it.includes(c.id)))).map(c=>c.o?pn(c.id)+' : '+t('c_'+c.o):pn(c.id)).join(' · '))+'<br>':o?esc(t('c_'+o))+' · ':''}${x?'« '+esc(x)+' » · ':''}${cart[k]} × ${esc(fmt(p.price))}</small>${p.ship==='mix'?`<small>${esc(t('two'))}</small>`:''}</div><button class="rm" type="button" data-rm="${esc(k)}">${esc(t('cart_rm'))}</button></div>`}).join(''):`<p class="mute">${esc(t('cart_empty'))}</p>`;
   const ship=n===0||sum>=FREE?0:SHIP;
   $('#cartN').textContent=n;$('#sub').textContent=fmt(sum);
   $('#shipV').textContent=n===0?'—':ship?fmt(ship):t('free');
