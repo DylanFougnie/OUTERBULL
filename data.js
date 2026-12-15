@@ -125,7 +125,7 @@ tips:["Pointes acier de rechange ×3","Pointes vissables 32/34 mm (2BA), pour fl
 tips_ti:["Pointes acier revêtement titane ×3","Pointes premium à revêtement titane, pour fléchettes à pointe vissable."],
 stone:["Pierre à affûter","Pour garder des pointes qui accrochent bien le sisal."],
 orings100:["100 joints toriques","Joints en nylon qui empêchent les tiges de se dévisser."],
-orings_kit:["Kit joints toriques + outil","Outil de pose et 30 joints pour tiges 2BA."],
+orings_kit:["30 joints toriques + outil de pose","Fini les tiges qui se dévissent en plein match. Le petit joint en caoutchouc se glisse sur le filetage de la tige, entre la tige et le fût : il bloque le vissage et absorbe les vibrations. L'outil en laiton les pose en 2 secondes, sans les abîmer. Le lot contient 30 joints, de quoi équiper 10 sets de fléchettes. Pour tiges 2BA."],
 key:["Porte-clés cible","Porte-clés en métal en forme de cible."],
 led:["Éclairage LED pour cible","Arche LED qui se fixe par une pince en haut de la cible. Câble de 3 m, prise européenne."]}},
 
@@ -193,7 +193,7 @@ tips:["Spare steel points ×3","Screw-in 32/34 mm points (2BA), for darts with s
 tips_ti:["Titanium-coated steel points ×3","Premium titanium-coated points, for darts with screw-in points."],
 stone:["Sharpening stone","Keeps your points gripping the sisal."],
 orings100:["100 O-rings","Nylon rings that stop shafts working loose."],
-orings_kit:["O-ring kit + tool","Fitting tool and 30 rings for 2BA shafts."],
+orings_kit:["30 O-rings + fitting tool","No more shafts working loose mid-match. The small rubber ring slides onto the shaft thread, between shaft and barrel: it locks the thread and absorbs vibration. The brass tool fits them in 2 seconds without damaging them. 30 rings, enough for 10 sets of darts. For 2BA shafts."],
 key:["Dartboard keyring","Metal dartboard keyring."],
 led:["LED dartboard light","LED arch that clamps onto the top of the board. 3 m cable, EU plug."]}},
 
@@ -261,7 +261,7 @@ tips:["Ersatz-Stahlspitzen ×3","Schraubspitzen 32/34 mm (2BA), für Pfeile mit 
 tips_ti:["Titanbeschichtete Stahlspitzen ×3","Premium-Spitzen mit Titanbeschichtung, für Pfeile mit Schraubspitze."],
 stone:["Schleifstein","Damit die Spitzen gut im Sisal halten."],
 orings100:["100 O-Ringe","Nylonringe, damit sich die Schäfte nicht lösen."],
-orings_kit:["O-Ring-Set + Werkzeug","Montagewerkzeug und 30 Ringe für 2BA-Schäfte."],
+orings_kit:["30 O-Ringe + Montagewerkzeug","Nie wieder Schäfte, die sich mitten im Spiel lösen. Der kleine Gummiring sitzt auf dem Schaftgewinde zwischen Schaft und Barrel: Er sichert das Gewinde und dämpft Vibrationen. Mit dem Messingwerkzeug in 2 Sekunden montiert, ohne den Ring zu beschädigen. 30 Ringe, genug für 10 Pfeilsätze. Für 2BA-Schäfte."],
 key:["Dart-Schlüsselanhänger","Metall-Anhänger in Dartscheibenform."],
 led:["LED-Dartscheibenbeleuchtung","LED-Bogen, der oben an der Scheibe festgeklemmt wird. 3 m Kabel, EU-Stecker."]}},
 
@@ -329,7 +329,7 @@ tips:["Puntas de acero de repuesto ×3","Puntas roscadas de 32/34 mm (2BA), para
 tips_ti:["Puntas de acero con titanio ×3","Puntas premium con revestimiento de titanio, para dardos con punta roscada."],
 stone:["Piedra de afilar","Para que las puntas agarren bien en el sisal."],
 orings100:["100 juntas tóricas","Juntas de nailon que evitan que las cañas se aflojen."],
-orings_kit:["Kit de juntas tóricas + herramienta","Herramienta de montaje y 30 juntas para cañas 2BA."],
+orings_kit:["30 juntas tóricas + herramienta","Se acabaron las cañas que se aflojan en plena partida. La pequeña junta de goma se coloca en la rosca de la caña, entre la caña y el barril: bloquea la rosca y absorbe las vibraciones. La herramienta de latón la coloca en 2 segundos sin dañarla. 30 juntas, suficientes para 10 juegos de dardos. Para cañas 2BA."],
 key:["Llavero diana","Llavero de metal en forma de diana."],
 led:["Iluminación LED para diana","Arco LED que se fija con una pinza arriba de la diana. Cable de 3 m, enchufe europeo."]}},
 
@@ -397,7 +397,7 @@ tips:["Punte in acciaio di ricambio ×3","Punte avvitabili 32/34 mm (2BA), per f
 tips_ti:["Punte in acciaio rivestite in titanio ×3","Punte premium con rivestimento in titanio, per freccette con punta avvitabile."],
 stone:["Pietra per affilare","Per punte che fanno presa sul sisal."],
 orings100:["100 o-ring","Anelli in nylon che impediscono alle aste di svitarsi."],
-orings_kit:["Kit o-ring + attrezzo","Attrezzo di montaggio e 30 anelli per aste 2BA."],
+orings_kit:["30 o-ring + attrezzo di montaggio","Basta aste che si svitano in piena partita. Il piccolo anello in gomma va sul filetto dell'asta, tra asta e fusto: blocca la filettatura e assorbe le vibrazioni. L'attrezzo in ottone lo monta in 2 secondi senza rovinarlo. 30 anelli, abbastanza per 10 set di freccette. Per aste 2BA."],
 key:["Portachiavi bersaglio","Portachiavi in metallo a forma di bersaglio."],
 led:["Illuminazione LED per bersaglio","Arco LED che si fissa con una pinza sopra il bersaglio. Cavo da 3 m, spina europea."]}},
 
@@ -465,7 +465,7 @@ tips:["Reserve-stalen punten ×3","Schroefpunten 32/34 mm (2BA), voor pijlen met
 tips_ti:["Stalen punten met titaancoating ×3","Premium punten met titaancoating, voor pijlen met schroefpunt."],
 stone:["Slijpsteen","Zodat je punten goed in het sisal blijven steken."],
 orings100:["100 O-ringen","Nylon ringen die voorkomen dat shafts loskomen."],
-orings_kit:["O-ringset + gereedschap","Montagegereedschap en 30 ringen voor 2BA-shafts."],
+orings_kit:["30 O-ringen + montagetool","Nooit meer shafts die midden in een potje losdraaien. Het rubberen ringetje zit op de schroefdraad van de shaft, tussen shaft en barrel: het zet de draad vast en dempt trillingen. Met het messing tooltje plaats je ze in 2 seconden zonder ze te beschadigen. 30 ringen, genoeg voor 10 sets pijlen. Voor 2BA-shafts."],
 key:["Dartbord-sleutelhanger","Metalen sleutelhanger in dartbordvorm."],
 led:["LED-dartbordverlichting","LED-boog die met een klem bovenop het bord vastzit. Kabel van 3 m, EU-stekker."]}}
 };
