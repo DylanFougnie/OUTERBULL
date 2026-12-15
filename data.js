@@ -29,7 +29,7 @@ const PRODUCTS = [
   {id:'plate', cat:'stands', price:39.99, ship:'ali', model:'plate', hidden:true},
   {id:'wallkit',cat:'stands',price:7.99,  ship:'ali', model:'wallkit', ph:['wallkit-1','wallkit-2']},
   // fléchettes
-  {id:'cyee90', cat:'darts', price:59.99, ship:'premium', opt:FLIGHT, optL:'flights_c', oph:'fl-{o}', w:[{g:21,add:0},{g:26,add:0},{g:28,add:2},{g:30,add:5}], model:'cyee90', premium:true}, // fûts CyeeLife 1005002870395252 + tiges-ailettes WEDARTER LT06 2BA (fûts argent : 21 g 25,59 · 26 g 25,59 · 28 g 26,99 · 30 g 31,19 ; ailettes 4,99)
+  {id:'cyee90', cat:'darts', price:59.99, ship:'premium', opt:FLIGHT, optL:'flights_c', oph:'fl-{o}', ph:['cyee-1','cyee-2'], w:[{g:21,add:0},{g:26,add:0},{g:28,add:2},{g:30,add:5}], model:'cyee90', premium:true}, // fûts CyeeLife 1005002870395252 + tiges-ailettes WEDARTER LT06 2BA (fûts argent : 21 g 25,59 · 26 g 25,59 · 28 g 26,99 · 30 g 31,19 ; ailettes 4,99)
   {id:'pegasus',cat:'darts', price:74.99, ship:'premium', model:'pegasus', ph:['pegasus-1'], premium:true},
   {id:'set6',  cat:'darts', price:49.99, ship:'ali', model:'set6', ph:['set6-1','set6-2','set6-3']},
   {id:'d20',   cat:'darts', price:24.99, ship:'ali', model:'d20', ph:['d20-1','d20-2','d20-3']}, // Huanqu 20 g pointe acier (1005010597792597)
