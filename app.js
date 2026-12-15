@@ -129,7 +129,7 @@ function fillDialog(){
 }
 function buildGal(){
   const p=cur;G=phs(p,opt).map(n=>({u:phURL(n),ph:1}));
-  if(!G.length||p.text){const u=thumb(p.model,opt,p.text?$('#pdText').value.trim():undefined);if(u)G.push({u,ph:0})}
+  if(!G.length){const u=thumb(p.model,opt,p.text?$('#pdText').value.trim():undefined);if(u)G.push({u,ph:0})}
   if(gi>=G.length)gi=0;
   $('#pdTh').innerHTML=G.length>1?G.map((g,i)=>`<button type="button" data-g="${i}" aria-pressed="${i===gi}" aria-label="${i+1}"><img src="${g.u}" alt=""></button>`).join(''):'';
   showG();
@@ -150,7 +150,7 @@ $('#pdTh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();openP(b.dataset.open)}});
 $('#pdX').addEventListener('click',closeP);$('#pdSh').addEventListener('click',closeP);
 $('#pdSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt=b.dataset.o;gi=0;fillDialog()});
-let txT;$('#pdText').addEventListener('input',()=>{$('#pdText').classList.remove('err');clearTimeout(txT);txT=setTimeout(()=>{if(cur&&cur.text){buildGal();gi=G.length-1;showG()}},180)});
+let txT;$('#pdText').addEventListener('input',()=>{$('#pdText').classList.remove('err');clearTimeout(txT);txT=setTimeout(()=>{if(cur&&cur.text&&!hasPh(cur)){buildGal();gi=G.length-1;showG()}},180)});
 $('#qm').addEventListener('click',()=>{qty=Math.max(1,qty-1);$('#qv').textContent=qty});
 $('#qp').addEventListener('click',()=>{qty=Math.min(20,qty+1);$('#qv').textContent=qty});
 $('#pdAdd').addEventListener('click',()=>{
@@ -170,7 +170,7 @@ function addCart(id,o,x,n){const k=key(id,o,x);cart[k]=(cart[k]||0)+n;renderCart
 function renderCart(){
   const ks=Object.keys(cart).filter(k=>cart[k]>0&&P(parse(k).id)&&!P(parse(k).id).hidden);
   let n=0,sum=0;
-  $('#lines').innerHTML=ks.length?ks.map(k=>{const {id,o,x}=parse(k);const p=P(id);n+=cart[k];sum+=cart[k]*p.price;const L=phs(p,o);const u=L.length&&!x?phURL(L[0]):thumb(p.model,o||(p.opt&&p.opt[0].id),x||undefined);
+  $('#lines').innerHTML=ks.length?ks.map(k=>{const {id,o,x}=parse(k);const p=P(id);n+=cart[k];sum+=cart[k]*p.price;const L=phs(p,o);const u=L.length?phURL(L[0]):thumb(p.model,o||(p.opt&&p.opt[0].id),x||undefined);
     return `<div class="ln">${u?`<img src="${u}" alt="">`:'<img alt="">'}<div><b>${esc(pn(id))}</b><small>${o?esc(t('c_'+o))+' · ':''}${x?'« '+esc(x)+' » · ':''}${cart[k]} × ${esc(fmt(p.price))}</small>${p.ship==='mix'?`<small>${esc(t('two'))}</small>`:''}</div><button class="rm" type="button" data-rm="${esc(k)}">${esc(t('cart_rm'))}</button></div>`}).join(''):`<p class="mute">${esc(t('cart_empty'))}</p>`;
   const ship=n===0||sum>=FREE?0:SHIP;
   $('#cartN').textContent=n;$('#sub').textContent=fmt(sum);
