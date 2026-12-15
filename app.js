@@ -28,7 +28,7 @@ const imgHTML=(p,opt,isCard)=>{
   const u=thumb(p.model,opt||(p.opt&&p.opt[0].id));return u?`<img src="${u}" alt="" loading="lazy">`:`<div class="shimmer" data-th="${p.id}"></div>`};
 
 /* ---------- static UI ---------- */
-const CAPS=[['s1',.09,.19],['s2',.21,.34],['s3',.36,.47],['s4',.5,.6],['s5',.63,.74],['s6',.77,.87],['s7',.9,1.01]];
+const CAPS=[['s1',.09,.19],['s5',.21,.34],['s2',.36,.47],['s3',.5,.6],['s4',.63,.74],['s6',.77,.87],['s7',.9,1.01]];
 let tab='boards';
 function card(p){
   const tags=[];
@@ -516,7 +516,7 @@ standG.children.forEach((c,i)=>{const b=new R3.Box3().setFromObject(c).getCenter
 addXP(led,V(0,4.2,2.2),V(.6,0,0));
 addXP(matPivot,V(0,3.2,3),V(.18,0,0));
 const XD=darts.map((d,j)=>({off:V((j-1)*2.6,1.5+j*.8,7+j),rot:V(.4,-.5,j*1.3)}));
-const expAt=p=>Math.max(bump(p,.012,.055,.075,.125),bump(p,.86,.905,.935,.98));
+const expAt=p=>sm(rng(p,.885,.95));
 const segPose=segGeo.map((s,i)=>({dir:V(Math.cos(s.mid),Math.sin(s.mid),0),rx:(i%2?1:-1)*(.35+i*.08),ry:(i<2?1:-1)*(.45-i*.06),rz:(i-1.5)*.35,z:1.4+i*.3}));
 
 let W=1,H=1;
@@ -531,10 +531,10 @@ const bump=(p,a,b,c,d)=>sm(rng(p,a,b))-sm(rng(p,c,d));
 const KEYS=[
  [0,  [9,12,31],[0,10.4,1]],
  [.13,[2.8,18,8.5],[0,17.3,0]],
- [.27,[-6.5,19.5,11.5],[0,17.3,0]],
- [.41,[10,7.5,15],[0,8.5,0]],
- [.55,[8,5.5,38],[0,.5,13]],
- [.69,[1.8,18.2,10],[0,17.3,0]],
+ [.27,[1.8,18.2,10],[0,17.3,0]],
+ [.41,[-6.5,19.5,11.5],[0,17.3,0]],
+ [.55,[10,7.5,15],[0,8.5,0]],
+ [.69,[8,5.5,38],[0,.5,13]],
  [.83,[-7,21,13],[0,17.8,0]],
  [.95,[10,12,32],[0,10.4,1]],
  [1,  [10,12,32],[0,10.4,1]]];
@@ -549,25 +549,25 @@ function camAt(p){
 function poseStory(p,time){
   camAt(p);{const e=expAt(p);if(e>0){ct.y-=1.5*e;cp.sub(ct).multiplyScalar(1+.75*e).add(ct)}}cam.position.copy(cp);cam.lookAt(ct);
   if(wide())cam.setViewOffset(W,H,-W*.18,0,W,H);else cam.setViewOffset(W,H,0,H*.16,W,H);
-  // ring: explode at board close-up, snap back during ring step
-  // ring: not on the board at first (board + darts shown alone), then each segment flies in and clicks on during the ring step
-  const early=p<.5;ringG.visible=!early||p>.17;
-  ringG.userData.segs.forEach((m,i)=>{const s=segPose[i],f=early?1-sm(rng(p,.19+i*.025,.27+i*.02)):expAt(p)*1.25,far=early?3.2:1;
+  // build-up, one piece per step: board, darts, ring, stand, mat, light. Exploded view at the very end.
+  const E=expAt(p),A=(a,b)=>sm(rng(p,a,b));
+  ringG.visible=p>.35;
+  ringG.userData.segs.forEach((m,i)=>{const s=segPose[i],a=1-A(.37+i*.02,.43+i*.015),f=Math.max(a,E*1.25),far=a>E*1.25?3.2:1;
     const bob=reduce?0:Math.sin(time*1.2+i*1.7)*.1*f;
     m.position.set(s.dir.x*1.6*f*far,s.dir.y*1.6*f*far+bob,s.z*f*far);m.rotation.set(s.rx*f,s.ry*f,s.rz*f)});
-  // mat: rolls up while travelling, unrolls on the mat step
-  const mu=bump(p,.43,.47,.5,.58);matPivot.scale.z=Math.max(.02,1-mu);
-  // darts: removed then thrown on the darts step
-  darts.forEach((d,j)=>{const off=sm(rng(p,.59,.62));const k=rng(p,.64+j*.03,.69+j*.03);const q=1-(1-k)**3;const g=off>0?q:1;const e2=1-g;
-    d.visible=g>.01;const [x,y,tx,ty]=DT[j];d.position.set(x+e2*(-1.2+j),y+e2,-.12+e2*12);d.rotation.set(tx+e2*.3,ty-e2*.2,j*.9+e2*5)});
-  // global exploded view
-  const E=expAt(p);
-  XP.forEach(x=>{const bob=reduce?0:Math.sin(time*1.1+x.ph)*.12*E;
-    x.o.position.set(x.p.x+x.off.x*E,x.p.y+x.off.y*E+bob,x.p.z+x.off.z*E);
-    x.o.rotation.set(x.r.x+x.rot.x*E,x.r.y+x.rot.y*E,x.r.z+x.rot.z*E)});
+  standG.visible=p>.47;led.visible=p>.76;matPivot.visible=p>.615;
+  matPivot.scale.z=Math.max(.02,A(.63,.72));
+  darts.forEach((d,j)=>{const k=rng(p,.22+j*.03,.27+j*.03);const q=1-(1-k)**3;const e2=1-q;
+    d.visible=k>0;const [x,y,tx,ty]=DT[j];d.position.set(x+e2*(-1.2+j),y+e2,-.12+e2*12);d.rotation.set(tx+e2*.3,ty-e2*.2,j*.9+e2*5)});
+  XP.forEach((x,i)=>{let a=0,far=1;
+    if(x.o.parent===standG){a=1-A(.48+(i%7)*.006,.57+(i%7)*.006);far=3}
+    else if(x.o===led){a=1-A(.77,.82);far=2}
+    const f=Math.max(a,E),ff=a>E?far:1;const bob=reduce?0:Math.sin(time*1.1+x.ph)*.12*f;
+    x.o.position.set(x.p.x+x.off.x*f*ff,x.p.y+x.off.y*f*ff+bob,x.p.z+x.off.z*f*ff);
+    x.o.rotation.set(x.r.x+x.rot.x*f,x.r.y+x.rot.y*f,x.r.z+x.rot.z*f)});
   if(E>0)darts.forEach((d,j)=>{const o=XD[j];d.position.addScaledVector(o.off,E);d.rotation.x+=o.rot.x*E;d.rotation.y+=o.rot.y*E;d.rotation.z+=o.rot.z*E});
   // led: off then on
-  const on=1-bump(p,.75,.77,.79,.85);
+  const on=A(.82,.86);
   M.led.emissiveIntensity=.05+on*2.2;ledLight.intensity=on*1.4;
 }
 const IN={k:0,shake:0};
