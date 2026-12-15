@@ -57,8 +57,8 @@ function renderAll(){
   $('#premBox').innerHTML=`<div class="img photo tilt" id="premImg">${imgHTML(G)}</div><div><div class="kick">${esc(t('prem_k'))}</div><h2>${esc(pn(G.id))}</h2><p style="margin-top:14px;font-size:18px;color:#e3ddd1">${esc(t('prem_t'))}</p><p style="margin-top:12px;color:#d9d3c7">${esc(pdsc(G.id))}</p><div class="bigprice"><b>${esc(fmt(G.price))}</b><span class="tag gold">★ ${esc(t('premium'))}</span></div><p class="ship2">${esc(t('sh_premium'))}</p><div style="margin-top:20px"><button class="btn" type="button" data-open="pegasus">${esc(t('details'))}</button></div></div>`;
   renderShop();reveal();
   // shipping
-  $('#shipFree').textContent=t('ship_free').replace('{y}',fmt0(FREE)).replace('{s}',fmt(SHIP));
-  $('#shipRows').innerHTML=Object.entries(SHIPDAYS).map(([k,[a,b]])=>`<div class="shiprow"><div><b>${esc(t('shl_'+k))}</b><small>${esc(t('sh_'+k))}</small></div><div class="bar"><i style="left:${a/20*100}%;width:${(b-a)/20*100}%"></i></div></div>`).join('');
+  if($('#shipFree'))$('#shipFree').textContent=t('ship_free').replace('{y}',fmt0(FREE)).replace('{s}',fmt(SHIP));
+  if($('#shipRows'))$('#shipRows').innerHTML=Object.entries(SHIPDAYS).map(([k,[a,b]])=>`<div class="shiprow"><div><b>${esc(t('shl_'+k))}</b><small>${esc(t('sh_'+k))}</small></div><div class="bar"><i style="left:${a/20*100}%;width:${(b-a)/20*100}%"></i></div></div>`).join('');
   $('#qa').innerHTML=TXT[lang].faq.map((r,i)=>`<details${i===0?' open':''}><summary>${esc(r[0])}</summary><p>${esc(r[1])}</p></details>`).join('');
   renderCart();
   if(cur)fillDialog();
