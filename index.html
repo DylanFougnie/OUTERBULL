@@ -206,6 +206,7 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 .sw button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border-radius:999px;border:1.5px solid var(--line);background:#1b1b1d;font-weight:600;font-size:15px}
 .sw button i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px #ffffff22}
 .sw button[aria-pressed=true]{border-color:var(--ink)}
+#pdWS button{padding:0 16px}#pdWS button small{font-weight:500;color:var(--mute,#a9a39a);font-size:13px}
 #pdText{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--line);background:#1b1b1d;padding:0 14px;font-size:16px}
 #pdText.err{border-color:var(--red)}
 .opt small{display:block;color:var(--mute);margin-top:6px;font-size:13px}
@@ -412,6 +413,7 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
       <p id="pdDesc"></p>
       <ul id="pdItems"></ul>
       <div class="opt" id="pdOpt"><div><span id="pdOptL"></span> : <span id="pdOptN"></span></div><div class="sw" id="pdSw"></div></div>
+      <div class="opt" id="pdW" hidden><div><span data-i="weight">Poids</span> : <span id="pdWN"></span></div><div class="sw" id="pdWS"></div></div>
       <div class="opt" id="pdTxtBox"><label for="pdText"><div data-i="text_l">Prénom ou texte à inscrire</div></label><input id="pdText" maxlength="24" autocomplete="off"><small data-i="text_h"></small></div>
       <div class="qrow"><div class="qty"><button type="button" id="qm" aria-label="-">−</button><output id="qv">1</output><button type="button" id="qp" aria-label="+">+</button></div><button class="btn" type="button" id="pdAdd" data-i="add">Ajouter au panier</button></div>
       <p class="ship2" id="pdShip"></p>

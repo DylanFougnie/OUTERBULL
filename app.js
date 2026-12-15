@@ -96,7 +96,11 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#lang').addEventListener('change',e=>{lang=e.target.value;store.set('ob_lang',lang);renderAll()});
 
 /* ---------- product dialog ---------- */
-let cur=null,opt=null,qty=1,gi=0,G=[],pcfg=null;
+let cur=null,opt=null,qty=1,gi=0,G=[],pcfg=null,wt=null;
+/* weight option: opt stored as 'colour~grams', price = base + supplement */
+const wAdd=(p,o)=>{if(!p.w||!o||!o.includes('~'))return 0;const g=+o.split('~')[1];const w=p.w.find(x=>x.g===g);return w?w.add:0};
+const uPrice=(p,o)=>p.price+wAdd(p,o);
+const oCol=o=>o&&o.includes('~')?o.split('~')[0]:o;
 /* pack configurator: one row per item, colour / model chosen one by one */
 const cfgStr=()=>pcfg.map(c=>c.id+(c.o?'.'+c.o:'')).join('+');
 const cfgParse=s=>s&&s.includes('+')?s.split('+').map(x=>{const [id,o]=x.split('.');return{id,o:o||null}}):null;
@@ -105,7 +109,7 @@ const cfgRing=c=>{const r=c&&c.find(x=>x.id==='ring');return r?r.o:null};
 const pd=$('#pd');
 function openP(id){
   const p=P(id);if(!p)return;
-  cur=p;opt=p.opt?p.opt[0].id:null;qty=1;gi=0;
+  cur=p;opt=p.opt?p.opt[0].id:null;wt=p.w?p.w[0].g:null;qty=1;gi=0;
   pcfg=p.items?p.items.map(it=>{const id=Array.isArray(it)?it[0]:it;const q=P(id);return{id,o:q&&q.opt?q.opt[0].id:null,ch:Array.isArray(it)?it:null}}):null;
   if(pcfg){const r=cfgRing(pcfg);if(r)opt=r}$('#qv').textContent=1;$('#pdText').value='';$('#pdText').classList.remove('err');
   fillDialog();
@@ -116,7 +120,7 @@ function closeP(){pd.classList.remove('on');pd.setAttribute('aria-hidden','true'
 function fillDialog(){
   const p=cur;
   $('#pdName').textContent=pn(p.id);
-  $('#pdPrice').textContent=fmt(p.price);$('#pdWas').textContent=p.was?fmt(p.was):'';$('#pdWas').hidden=!p.was;
+  $('#pdPrice').textContent=fmt(p.price+(p.w?(p.w.find(x=>x.g===wt)||{add:0}).add:0));$('#pdWas').textContent=p.was?fmt(p.was):'';$('#pdWas').hidden=!p.was;
   $('#pdDesc').textContent=pdsc(p.id);
   $('#pdItems').innerHTML=pcfg?`<li class="cfgh">${esc(t('cfg_t'))}</li>`+pcfg.map((c,i)=>{const q=P(c.id);const L=phs(q,c.o);const u=L.length?phURL(L[0]):thumb(q.model,c.o||(q.opt&&q.opt[0].id));
     const ch=c.ch?`<div class="psw">${c.ch.map(id=>`<button type="button" data-ci="${i}" data-id="${id}" aria-pressed="${id===c.id}">${esc(pn(id))}</button>`).join('')}</div>`:'';
@@ -130,6 +134,8 @@ function fillDialog(){
     $('#pdOptL').textContent=t(p.optL||(isFin?'finish':'color'));$('#pdOptN').textContent=t('c_'+opt);
     $('#pdSw').innerHTML=p.opt.map(o=>`<button type="button" data-o="${o.id}" aria-pressed="${o.id===opt}"><i style="background:${o.hex}"></i>${esc(t('c_'+o.id))}</button>`).join('');
   }
+  $('#pdW').hidden=!p.w;
+  if(p.w){$('#pdWN').textContent=wt+' g';$('#pdWS').innerHTML=p.w.map(w=>`<button type="button" data-w="${w.g}" aria-pressed="${w.g===wt}">${w.g} g${w.add?` <small>+${esc(fmt(w.add))}</small>`:''}</button>`).join('')}
   $('#pdTxtBox').hidden=!p.text;
   $('#pdShip').innerHTML=(p.ship==='mix'?`<strong>${esc(t('two'))}</strong> · `:'')+esc(t('sh_'+p.ship));
   $('#pdNote').textContent=p.text?t('perso_note'):'';
@@ -170,6 +176,7 @@ $('#pdX').addEventListener('click',closeP);$('#pdSh').addEventListener('click',c
 $('#pdItems').addEventListener('click',e=>{const b=e.target.closest('button[data-ci]');if(!b||!pcfg)return;const c=pcfg[+b.dataset.ci];
   if(b.dataset.id){c.id=b.dataset.id;const q=P(c.id);c.o=q.opt?q.opt[0].id:null}else c.o=b.dataset.o;
   const r=cfgRing(pcfg);if(r)opt=r;fillDialog()});
+$('#pdWS').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wt=+b.dataset.w;fillDialog()});
 $('#pdSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt=b.dataset.o;gi=0;fillDialog()});
 let txT;$('#pdText').addEventListener('input',()=>{$('#pdText').classList.remove('err');clearTimeout(txT);txT=setTimeout(()=>{if(cur&&cur.text&&!hasPh(cur)){buildGal();gi=G.length-1;showG()}},180)});
 $('#qm').addEventListener('click',()=>{qty=Math.max(1,qty-1);$('#qv').textContent=qty});
@@ -177,7 +184,7 @@ $('#qp').addEventListener('click',()=>{qty=Math.min(20,qty+1);$('#qv').textConte
 $('#pdAdd').addEventListener('click',()=>{
   const p=cur;let txt='';
   if(p.text){txt=$('#pdText').value.trim();if(!txt){$('#pdText').classList.add('err');$('#pdText').focus();toast(t('text_req'));return}}
-  addCart(p.id,pcfg?cfgStr():opt,txt,qty);closeP();setTimeout(()=>openCart(true),300);
+  addCart(p.id,pcfg?cfgStr():(p.w?opt+'~'+wt:opt),txt,qty);closeP();setTimeout(()=>openCart(true),300);
 });
 $('#pdUpB').addEventListener('click',()=>{addCart(RECHARGE,null,'',1)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(cur)closeP();openCart(false)}});
@@ -191,8 +198,8 @@ function addCart(id,o,x,n){const k=key(id,o,x);cart[k]=(cart[k]||0)+n;renderCart
 function renderCart(){
   const ks=Object.keys(cart).filter(k=>cart[k]>0&&P(parse(k).id)&&!P(parse(k).id).hidden);
   let n=0,sum=0;
-  $('#lines').innerHTML=ks.length?ks.map(k=>{const {id,o,x}=parse(k);const p=P(id);n+=cart[k];sum+=cart[k]*p.price;const pc=cfgParse(o);const oo=pc?cfgRing(pc):o;const L=phs(p,oo);const u=L.length?phURL(L[0]):thumb(p.model,oo||(p.opt&&p.opt[0].id),x||undefined);
-    return `<div class="ln">${u?`<img src="${u}" alt="">`:'<img alt="">'}<div><b>${esc(pn(id))}</b><small>${pc?esc(pc.filter(c=>c.o||(p.items.some(it=>Array.isArray(it)&&it.includes(c.id)))).map(c=>c.o?pn(c.id)+' : '+t('c_'+c.o):pn(c.id)).join(' · '))+'<br>':o?esc(t('c_'+o))+' · ':''}${x?'« '+esc(x)+' » · ':''}${cart[k]} × ${esc(fmt(p.price))}</small>${p.ship==='mix'?`<small>${esc(t('two'))}</small>`:''}</div><button class="rm" type="button" data-rm="${esc(k)}">${esc(t('cart_rm'))}</button></div>`}).join(''):`<p class="mute">${esc(t('cart_empty'))}</p>`;
+  $('#lines').innerHTML=ks.length?ks.map(k=>{const {id,o,x}=parse(k);const p=P(id);n+=cart[k];sum+=cart[k]*uPrice(p,o);const pc=cfgParse(o);const oo=pc?cfgRing(pc):oCol(o);const L=phs(p,oo);const u=L.length?phURL(L[0]):thumb(p.model,oo||(p.opt&&p.opt[0].id),x||undefined);
+    return `<div class="ln">${u?`<img src="${u}" alt="">`:'<img alt="">'}<div><b>${esc(pn(id))}</b><small>${pc?esc(pc.filter(c=>c.o||(p.items.some(it=>Array.isArray(it)&&it.includes(c.id)))).map(c=>c.o?pn(c.id)+' : '+t('c_'+c.o):pn(c.id)).join(' · '))+'<br>':o?esc(t('c_'+oCol(o)))+(o.includes('~')?' · '+esc(o.split('~')[1])+' g':'')+' · ':''}${x?'« '+esc(x)+' » · ':''}${cart[k]} × ${esc(fmt(uPrice(p,o)))}</small>${p.ship==='mix'?`<small>${esc(t('two'))}</small>`:''}</div><button class="rm" type="button" data-rm="${esc(k)}">${esc(t('cart_rm'))}</button></div>`}).join(''):`<p class="mute">${esc(t('cart_empty'))}</p>`;
   const ship=n===0||sum>=FREE?0:SHIP;
   $('#cartN').textContent=n;$('#sub').textContent=fmt(sum);
   $('#shipV').textContent=n===0?'—':ship?fmt(ship):t('free');
