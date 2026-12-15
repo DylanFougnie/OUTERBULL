@@ -550,9 +550,11 @@ function poseStory(p,time){
   camAt(p);{const e=expAt(p);if(e>0){ct.y-=1.5*e;cp.sub(ct).multiplyScalar(1+.75*e).add(ct)}}cam.position.copy(cp);cam.lookAt(ct);
   if(wide())cam.setViewOffset(W,H,-W*.18,0,W,H);else cam.setViewOffset(W,H,0,H*.16,W,H);
   // ring: explode at board close-up, snap back during ring step
-  ringG.userData.segs.forEach((m,i)=>{const s=segPose[i],f=Math.max(bump(p,.12,.17,.2+i*.02,.27+i*.015),expAt(p)*1.25);
+  // ring: not on the board at first (board + darts shown alone), then each segment flies in and clicks on during the ring step
+  const early=p<.5;ringG.visible=!early||p>.17;
+  ringG.userData.segs.forEach((m,i)=>{const s=segPose[i],f=early?1-sm(rng(p,.19+i*.025,.27+i*.02)):expAt(p)*1.25,far=early?3.2:1;
     const bob=reduce?0:Math.sin(time*1.2+i*1.7)*.1*f;
-    m.position.set(s.dir.x*1.6*f,s.dir.y*1.6*f+bob,s.z*f);m.rotation.set(s.rx*f,s.ry*f,s.rz*f)});
+    m.position.set(s.dir.x*1.6*f*far,s.dir.y*1.6*f*far+bob,s.z*f*far);m.rotation.set(s.rx*f,s.ry*f,s.rz*f)});
   // mat: rolls up while travelling, unrolls on the mat step
   const mu=bump(p,.43,.47,.5,.58);matPivot.scale.z=Math.max(.02,1-mu);
   // darts: removed then thrown on the darts step
