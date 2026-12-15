@@ -7,6 +7,8 @@ const POCKET = [{id:'black',hex:'#1c1c1f'},{id:'white',hex:'#eeeeea'},{id:'purpl
 // Tapis : 5 coloris chez le fournisseur. Libellés c_mat1…c_mat5 dans TXT, photos dans img/mat-1…5.webp.
 // ph = photos (img/<nom>.webp) ; oph = photo selon l'option choisie ({o} = id de l'option)
 const MAT = [{id:'mat1',hex:'#1d1d1f'},{id:'mat2',hex:'#4a4a4e'},{id:'mat3',hex:'#1e3570'},{id:'mat4',hex:'#c8202a'},{id:'mat5',hex:'#8a1218'}];
+// Ailettes CyeeLife : 4 coloris chez le fournisseur, noms à confirmer par Dylan.
+const FLIGHT = [{id:'black',hex:'#1c1c1f'},{id:'red',hex:'#c8202a'},{id:'blue',hex:'#1546c4'},{id:'green',hex:'#3fae5a'}];
 const FINISH = [{id:'silver',hex:'#c9cdd2'},{id:'gold',hex:'#d4a640'}];
 
 // ship: ali = 6–9 j, eu = 4–6 j (Kirstein, réexpédié), mix = 2 colis 7–12 j, premium = 10–20 j, perso = 8–15 j
@@ -27,6 +29,7 @@ const PRODUCTS = [
   {id:'plate', cat:'stands', price:39.99, ship:'ali', model:'plate', hidden:true},
   {id:'wallkit',cat:'stands',price:7.99,  ship:'ali', model:'wallkit', ph:['wallkit-1','wallkit-2']},
   // fléchettes
+  {id:'cyee90', cat:'darts', price:59.99, ship:'premium', opt:FLIGHT, optL:'flights_c', model:'cyee90', premium:true}, // fûts 1005002870395252 + tiges-ailettes 2BA 1005008096563597 (poids à confirmer)
   {id:'pegasus',cat:'darts', price:74.99, ship:'premium', model:'pegasus', ph:['pegasus-1'], premium:true},
   {id:'set6',  cat:'darts', price:49.99, ship:'ali', model:'set6', ph:['set6-1','set6-2','set6-3']},
   {id:'d20',   cat:'darts', price:24.99, ship:'ali', model:'d20', ph:['d20-1','d20-2','d20-3']}, // Huanqu 20 g pointe acier (1005010597792597)
@@ -78,7 +81,7 @@ fr:{ui:{
  sh_ali:"6 à 9 jours ouvrés",sh_eu:"4 à 6 jours ouvrés",sh_mix:"7 à 12 jours ouvrés, livré en 2 colis",sh_premium:"10 à 20 jours ouvrés",sh_perso:"8 à 15 jours ouvrés (fabriqué sur mesure)",
  shl_ali:"Accessoires, fléchettes, anneau, éclairage",shl_eu:"Cible sisal et trépied",shl_mix:"Packs avec cible ou trépied",shl_premium:"MageRabbit Pegasus",shl_perso:"Porte-clés personnalisé",
  two:"Livré en 2 colis",track:"Livraison suivie",ret:"14 jours pour changer d'avis",pay:"Paiement sécurisé",
- color:"Couleur",finish:"Finition",qty:"Quantité",text_l:"Prénom ou texte à inscrire",text_h:"12 caractères maximum conseillés, vérifie bien l'orthographe.",text_req:"Indique le texte à inscrire.",perso_note:"Produit personnalisé : ni reprise ni échange, sauf défaut.",
+ flights_c:"Couleur des ailettes",color:"Couleur",finish:"Finition",qty:"Quantité",text_l:"Prénom ou texte à inscrire",text_h:"12 caractères maximum conseillés, vérifie bien l'orthographe.",text_req:"Indique le texte à inscrire.",perso_note:"Produit personnalisé : ni reprise ni échange, sauf défaut.",
  upsell:"Ajoute le Pack Recharge (ailettes, tiges, affûteur) pour {x}",upsell_btn:"Ajouter",
  faq_t:"Questions fréquentes",cta_t:"Ta première partie commence ici.",foot:"© 2026 OUTERBULL. Site de démonstration.",foot2:"Livraison en France métropolitaine",
  cart_t:"Ton panier",cart_empty:"Ton panier est vide.",sub:"Sous-total",ship_line:"Livraison",free:"Offerte",cart_total:"Total",cart_go:"Passer commande",cart_rm:"Retirer",cart_note:"Démo : le paiement sera branché sur Shopify.",more:"Plus que {x} pour la livraison gratuite",got:"La livraison est offerte !",bar:"Livraison offerte dès {y} d'achat",added:"Ajouté au panier",close:"Fermer",render:"Rendu 3D",load:"Chargement",vat:"TVA incluse",from:"dès",
@@ -101,6 +104,7 @@ ring:["Anneau de protection EVA","Il entoure ta cible et arrête les tirs ratés
 stand:["Trépied pro","Trépied en acier réglable de 107 à 160 cm, plié 106 cm, avec sac de transport et adaptateur. Garanti 3 ans."],
 plate:["Plateau de fixation murale","Cadre en acier réglable avec dos caoutchouté, pour accrocher ta cible bien droite."],
 wallkit:["Kit de fixation murale","Vis centrale et support en U pour accrocher une cible au mur."],
+cyee90:["CyeeLife – Fléchettes tungstène 90 %","Fût fin en tungstène 90 % : plus de poids dans moins de volume, pour grouper tes fléchettes plus serré. Pointe acier. Set complet prêt à jouer : 3 fûts avec tiges à ailettes intégrées qui se vissent directement, couleur des ailettes au choix."],
 pegasus:["MageRabbit Pegasus, tungstène 90 %, 21 g","Notre fléchette haut de gamme. Le fût fin en tungstène 90 % groupe mieux dans le triple 20. Finition noire, tiges, ailettes et étui inclus. Pointe acier."],
 set6:["Coffret 6 fléchettes 23 g","6 fléchettes pointe acier dans leur coffret, avec une pierre à affûter."],
 d20:["Fléchettes acier 20 g","Fléchettes légères 20 g à pointe acier, avec tiges et ailettes de rechange, une pierre à affûter et un coffret."],
@@ -145,7 +149,7 @@ en:{ui:{
  sh_ali:"6 to 9 working days",sh_eu:"4 to 6 working days",sh_mix:"7 to 12 working days, in 2 parcels",sh_premium:"10 to 20 working days",sh_perso:"8 to 15 working days (made to order)",
  shl_ali:"Accessories, darts, ring, lighting",shl_eu:"Sisal board and stand",shl_mix:"Packs with a board or stand",shl_premium:"MageRabbit Pegasus",shl_perso:"Personalised keyring",
  two:"Ships in 2 parcels",track:"Tracked shipping",ret:"14 days to change your mind",pay:"Secure payment",
- color:"Colour",finish:"Finish",qty:"Quantity",text_l:"Name or text to cut",text_h:"12 characters max recommended, check the spelling.",text_req:"Enter the text to cut.",perso_note:"Personalised item: no returns or exchanges unless faulty.",
+ flights_c:"Flight colour",color:"Colour",finish:"Finish",qty:"Quantity",text_l:"Name or text to cut",text_h:"12 characters max recommended, check the spelling.",text_req:"Enter the text to cut.",perso_note:"Personalised item: no returns or exchanges unless faulty.",
  upsell:"Add the Refill Pack (flights, shafts, sharpener) for {x}",upsell_btn:"Add",
  faq_t:"Questions",cta_t:"Your first game starts here.",foot:"© 2026 OUTERBULL. Demo site.",foot2:"Shipping to mainland France",
  cart_t:"Your cart",cart_empty:"Your cart is empty.",sub:"Subtotal",ship_line:"Shipping",free:"Free",cart_total:"Total",cart_go:"Checkout",cart_rm:"Remove",cart_note:"Demo: payment will be connected to Shopify.",more:"{x} away from free shipping",got:"Shipping is free!",bar:"Free shipping on orders from {y}",added:"Added to cart",close:"Close",render:"3D render",load:"Loading",vat:"VAT included",from:"from",
@@ -168,6 +172,7 @@ ring:["EVA protection ring","It surrounds your board and stops missed throws. 4 
 stand:["Pro stand","Steel stand adjustable from 107 to 160 cm, 106 cm folded, with carry bag and adapter. 3-year warranty."],
 plate:["Wall-mount plate","Adjustable steel frame with rubber backing, to hang your board perfectly level."],
 wallkit:["Wall-mount kit","Centre screw and U bracket to hang a board on the wall."],
+cyee90:["CyeeLife – 90% tungsten darts","Slim 90% tungsten barrel: more weight in less volume, so your darts group tighter. Steel tip. Complete ready-to-play set: 3 barrels with one-piece shafts and flights that screw straight in, flight colour of your choice."],
 pegasus:["MageRabbit Pegasus, 90% tungsten, 21 g","Our top dart. The slim 90% tungsten barrel groups tighter in the treble 20. Black finish, shafts, flights and case included. Steel tip."],
 set6:["Box of 6 darts, 23 g","6 steel-tip darts in a case, with a sharpening stone."],
 d20:["Steel darts 20 g","Light 20 g steel-tip darts, with spare shafts and flights, a sharpening stone and a case."],
@@ -212,7 +217,7 @@ de:{ui:{
  sh_ali:"6 bis 9 Werktage",sh_eu:"4 bis 6 Werktage",sh_mix:"7 bis 12 Werktage, in 2 Paketen",sh_premium:"10 bis 20 Werktage",sh_perso:"8 bis 15 Werktage (Einzelanfertigung)",
  shl_ali:"Zubehör, Pfeile, Ring, Licht",shl_eu:"Sisalscheibe und Ständer",shl_mix:"Pakete mit Scheibe oder Ständer",shl_premium:"MageRabbit Pegasus",shl_perso:"Personalisierter Schlüsselanhänger",
  two:"Lieferung in 2 Paketen",track:"Sendungsverfolgung",ret:"14 Tage Widerrufsrecht",pay:"Sichere Zahlung",
- color:"Farbe",finish:"Ausführung",qty:"Menge",text_l:"Name oder Text",text_h:"Höchstens 12 Zeichen empfohlen, prüfe die Schreibweise.",text_req:"Gib den Text ein.",perso_note:"Personalisiertes Produkt: kein Umtausch und keine Rückgabe, außer bei Mängeln.",
+ flights_c:"Flight-Farbe",color:"Farbe",finish:"Ausführung",qty:"Menge",text_l:"Name oder Text",text_h:"Höchstens 12 Zeichen empfohlen, prüfe die Schreibweise.",text_req:"Gib den Text ein.",perso_note:"Personalisiertes Produkt: kein Umtausch und keine Rückgabe, außer bei Mängeln.",
  upsell:"Nimm das Nachfüll-Paket (Flights, Schäfte, Schärfer) für {x} dazu",upsell_btn:"Hinzufügen",
  faq_t:"Häufige Fragen",cta_t:"Dein erstes Spiel beginnt hier.",foot:"© 2026 OUTERBULL. Demo-Seite.",foot2:"Versand nach Festland-Frankreich",
  cart_t:"Dein Warenkorb",cart_empty:"Dein Warenkorb ist leer.",sub:"Zwischensumme",ship_line:"Versand",free:"Kostenlos",cart_total:"Summe",cart_go:"Zur Kasse",cart_rm:"Entfernen",cart_note:"Demo: Die Zahlung wird über Shopify angebunden.",more:"Noch {x} bis zum kostenlosen Versand",got:"Der Versand ist kostenlos!",bar:"Kostenloser Versand ab {y}",added:"Zum Warenkorb hinzugefügt",close:"Schließen",render:"3D-Rendering",load:"Lädt",vat:"inkl. MwSt.",from:"ab",
@@ -235,6 +240,7 @@ ring:["EVA-Schutzring","Er umschließt deine Scheibe und stoppt Fehlwürfe. 4 Se
 stand:["Profi-Ständer","Stahlständer, verstellbar von 107 bis 160 cm, zusammengeklappt 106 cm, mit Tasche und Adapter. 3 Jahre Garantie."],
 plate:["Wandhalterung","Verstellbarer Stahlrahmen mit Gummirücken, damit die Scheibe gerade hängt."],
 wallkit:["Wandmontage-Set","Mittelschraube und U-Halter für die Wandmontage einer Scheibe."],
+cyee90:["CyeeLife – Steeldarts 90 % Wolfram","Schlanker Barrel aus 90 % Wolfram: mehr Gewicht auf weniger Volumen, damit deine Pfeile enger gruppieren. Stahlspitze. Komplettes Set, sofort spielbereit: 3 Barrels mit einteiligen Schaft-Flights zum direkten Einschrauben, Flight-Farbe nach Wahl."],
 pegasus:["MageRabbit Pegasus, 90 % Wolfram, 21 g","Unser Top-Pfeil. Der schlanke Barrel aus 90 % Wolfram gruppiert enger im Triple 20. Schwarz, mit Schäften, Flights und Etui. Stahlspitze."],
 set6:["Box mit 6 Pfeilen, 23 g","6 Steeldarts in einer Box, mit Schleifstein."],
 d20:["Stahlpfeile 20 g","Leichte 20-g-Steeldarts mit Ersatzschäften und -Flights, Schleifstein und Box."],
@@ -279,7 +285,7 @@ es:{ui:{
  sh_ali:"De 6 a 9 días laborables",sh_eu:"De 4 a 6 días laborables",sh_mix:"De 7 a 12 días laborables, en 2 paquetes",sh_premium:"De 10 a 20 días laborables",sh_perso:"De 8 a 15 días laborables (hecho a medida)",
  shl_ali:"Accesorios, dardos, anillo, iluminación",shl_eu:"Diana de sisal y trípode",shl_mix:"Packs con diana o trípode",shl_premium:"MageRabbit Pegasus",shl_perso:"Llavero personalizado",
  two:"Se entrega en 2 paquetes",track:"Envío con seguimiento",ret:"14 días para cambiar de opinión",pay:"Pago seguro",
- color:"Color",finish:"Acabado",qty:"Cantidad",text_l:"Nombre o texto",text_h:"Recomendamos 12 caracteres como máximo; revisa la ortografía.",text_req:"Escribe el texto.",perso_note:"Producto personalizado: sin cambios ni devoluciones, salvo defecto.",
+ flights_c:"Color de las plumas",color:"Color",finish:"Acabado",qty:"Cantidad",text_l:"Nombre o texto",text_h:"Recomendamos 12 caracteres como máximo; revisa la ortografía.",text_req:"Escribe el texto.",perso_note:"Producto personalizado: sin cambios ni devoluciones, salvo defecto.",
  upsell:"Añade el Pack Recarga (plumas, cañas, afilador) por {x}",upsell_btn:"Añadir",
  faq_t:"Preguntas frecuentes",cta_t:"Tu primera partida empieza aquí.",foot:"© 2026 OUTERBULL. Sitio de demostración.",foot2:"Envíos a Francia metropolitana",
  cart_t:"Tu carrito",cart_empty:"Tu carrito está vacío.",sub:"Subtotal",ship_line:"Envío",free:"Gratis",cart_total:"Total",cart_go:"Finalizar compra",cart_rm:"Quitar",cart_note:"Demo: el pago se conectará a Shopify.",more:"Te faltan {x} para el envío gratis",got:"¡El envío es gratis!",bar:"Envío gratis a partir de {y}",added:"Añadido al carrito",close:"Cerrar",render:"Render 3D",load:"Cargando",vat:"IVA incluido",from:"desde",
@@ -302,6 +308,7 @@ ring:["Anillo de protección EVA","Rodea tu diana y detiene los tiros fallados. 
 stand:["Trípode pro","Trípode de acero regulable de 107 a 160 cm, 106 cm plegado, con bolsa y adaptador. 3 años de garantía."],
 plate:["Placa de montaje en pared","Marco de acero regulable con dorso de goma, para colgar la diana bien recta."],
 wallkit:["Kit de montaje en pared","Tornillo central y soporte en U para colgar una diana."],
+cyee90:["CyeeLife – Dardos tungsteno 90 %","Barril fino de tungsteno al 90 %: más peso en menos volumen para agrupar mejor tus dardos. Punta de acero. Set completo listo para jugar: 3 barriles con cañas y plumas de una pieza que se enroscan directamente, color de las plumas a elegir."],
 pegasus:["MageRabbit Pegasus, tungsteno 90 %, 21 g","Nuestro dardo de gama alta. El barril fino de tungsteno al 90 % agrupa mejor en el triple 20. Negro, con cañas, plumas y estuche. Punta de acero."],
 set6:["Estuche de 6 dardos, 23 g","6 dardos de punta de acero en su estuche, con piedra de afilar."],
 d20:["Dardos de acero 20 g","Dardos ligeros de 20 g con punta de acero, con cañas y plumas de repuesto, piedra de afilar y estuche."],
@@ -346,7 +353,7 @@ it:{ui:{
  sh_ali:"6–9 giorni lavorativi",sh_eu:"4–6 giorni lavorativi",sh_mix:"7–12 giorni lavorativi, in 2 pacchi",sh_premium:"10–20 giorni lavorativi",sh_perso:"8–15 giorni lavorativi (su misura)",
  shl_ali:"Accessori, freccette, anello, luce",shl_eu:"Bersaglio in sisal e treppiede",shl_mix:"Pack con bersaglio o treppiede",shl_premium:"MageRabbit Pegasus",shl_perso:"Portachiavi personalizzato",
  two:"Consegna in 2 pacchi",track:"Spedizione tracciata",ret:"14 giorni per ripensarci",pay:"Pagamento sicuro",
- color:"Colore",finish:"Finitura",qty:"Quantità",text_l:"Nome o testo",text_h:"Consigliati massimo 12 caratteri, controlla l'ortografia.",text_req:"Inserisci il testo.",perso_note:"Prodotto personalizzato: niente resi né cambi, salvo difetti.",
+ flights_c:"Colore delle alette",color:"Colore",finish:"Finitura",qty:"Quantità",text_l:"Nome o testo",text_h:"Consigliati massimo 12 caratteri, controlla l'ortografia.",text_req:"Inserisci il testo.",perso_note:"Prodotto personalizzato: niente resi né cambi, salvo difetti.",
  upsell:"Aggiungi il Pack Ricarica (alette, aste, affilatore) a {x}",upsell_btn:"Aggiungi",
  faq_t:"Domande frequenti",cta_t:"La tua prima partita inizia qui.",foot:"© 2026 OUTERBULL. Sito dimostrativo.",foot2:"Spedizioni in Francia metropolitana",
  cart_t:"Il tuo carrello",cart_empty:"Il carrello è vuoto.",sub:"Subtotale",ship_line:"Spedizione",free:"Gratuita",cart_total:"Totale",cart_go:"Vai al pagamento",cart_rm:"Rimuovi",cart_note:"Demo: il pagamento sarà collegato a Shopify.",more:"Ti mancano {x} per la spedizione gratuita",got:"La spedizione è gratuita!",bar:"Spedizione gratuita da {y}",added:"Aggiunto al carrello",close:"Chiudi",render:"Render 3D",load:"Caricamento",vat:"IVA inclusa",from:"da",
@@ -369,6 +376,7 @@ ring:["Anello di protezione EVA","Circonda il bersaglio e ferma i tiri sbagliati
 stand:["Treppiede pro","Treppiede in acciaio regolabile da 107 a 160 cm, 106 cm piegato, con borsa e adattatore. Garanzia 3 anni."],
 plate:["Piastra di fissaggio a muro","Telaio in acciaio regolabile con retro gommato, per appendere il bersaglio dritto."],
 wallkit:["Kit di fissaggio a muro","Vite centrale e staffa a U per appendere un bersaglio."],
+cyee90:["CyeeLife – Freccette tungsteno 90 %","Fusto sottile in tungsteno al 90 %: più peso in meno volume, per raggruppare meglio le freccette. Punta in acciaio. Set completo pronto per giocare: 3 fusti con aste e alette in un unico pezzo da avvitare direttamente, colore delle alette a scelta."],
 pegasus:["MageRabbit Pegasus, tungsteno 90 %, 21 g","La nostra freccetta top. Il fusto sottile in tungsteno al 90 % raggruppa meglio nel triplo 20. Nera, con aste, alette e astuccio. Punta in acciaio."],
 set6:["Cofanetto 6 freccette 23 g","6 freccette punta in acciaio nel loro cofanetto, con pietra per affilare."],
 d20:["Freccette in acciaio 20 g","Freccette leggere da 20 g con punta in acciaio, aste e alette di ricambio, pietra per affilare e cofanetto."],
@@ -413,7 +421,7 @@ nl:{ui:{
  sh_ali:"6 tot 9 werkdagen",sh_eu:"4 tot 6 werkdagen",sh_mix:"7 tot 12 werkdagen, in 2 pakketten",sh_premium:"10 tot 20 werkdagen",sh_perso:"8 tot 15 werkdagen (op maat gemaakt)",
  shl_ali:"Accessoires, pijlen, ring, verlichting",shl_eu:"Sisalbord en standaard",shl_mix:"Pakketten met bord of standaard",shl_premium:"MageRabbit Pegasus",shl_perso:"Gepersonaliseerde sleutelhanger",
  two:"Geleverd in 2 pakketten",track:"Track & trace",ret:"14 dagen bedenktijd",pay:"Veilig betalen",
- color:"Kleur",finish:"Afwerking",qty:"Aantal",text_l:"Naam of tekst",text_h:"Maximaal 12 tekens aangeraden, controleer de spelling.",text_req:"Vul de tekst in.",perso_note:"Gepersonaliseerd product: geen retour of ruil, behalve bij defect.",
+ flights_c:"Flightkleur",color:"Kleur",finish:"Afwerking",qty:"Aantal",text_l:"Naam of tekst",text_h:"Maximaal 12 tekens aangeraden, controleer de spelling.",text_req:"Vul de tekst in.",perso_note:"Gepersonaliseerd product: geen retour of ruil, behalve bij defect.",
  upsell:"Voeg het Navulpakket (flights, shafts, slijper) toe voor {x}",upsell_btn:"Toevoegen",
  faq_t:"Veelgestelde vragen",cta_t:"Je eerste potje begint hier.",foot:"© 2026 OUTERBULL. Demosite.",foot2:"Verzending naar Frankrijk (vasteland)",
  cart_t:"Je winkelwagen",cart_empty:"Je winkelwagen is leeg.",sub:"Subtotaal",ship_line:"Verzending",free:"Gratis",cart_total:"Totaal",cart_go:"Afrekenen",cart_rm:"Verwijderen",cart_note:"Demo: betaling wordt via Shopify gekoppeld.",more:"Nog {x} tot gratis verzending",got:"Verzending is gratis!",bar:"Gratis verzending vanaf {y}",added:"Toegevoegd aan winkelwagen",close:"Sluiten",render:"3D-render",load:"Laden",vat:"Incl. btw",from:"vanaf",
@@ -436,6 +444,7 @@ ring:["EVA-beschermring","Omsluit je bord en vangt misworpen op. 4 delen zonder 
 stand:["Pro-standaard","Stalen standaard, verstelbaar van 107 tot 160 cm, ingeklapt 106 cm, met draagtas en adapter. 3 jaar garantie."],
 plate:["Muurplaat","Verstelbaar stalen frame met rubberen achterkant, zodat je bord recht hangt."],
 wallkit:["Muurbevestigingsset","Middenschroef en U-beugel om een bord op te hangen."],
+cyee90:["CyeeLife – Pijlen 90 % wolfraam","Slanke barrel van 90 % wolfraam: meer gewicht in minder volume, zodat je pijlen strakker groeperen. Stalen punt. Compleet set, klaar om te spelen: 3 barrels met eendelige shaft-flights die je direct indraait, flightkleur naar keuze."],
 pegasus:["MageRabbit Pegasus, 90 % wolfraam, 21 g","Onze toppijl. De slanke barrel van 90 % wolfraam groepeert strakker in de triple 20. Zwart, met shafts, flights en etui. Stalen punt."],
 set6:["Doos met 6 pijlen, 23 g","6 steeltip-pijlen in een doos, met slijpsteen."],
 d20:["Stalen pijlen 20 g","Lichte steeltip-pijlen van 20 g, met reserveshafts en -flights, slijpsteen en koker."],
