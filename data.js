@@ -16,7 +16,7 @@ const PRODUCTS = [
   {id:'pack_start',cat:'packs', price:84.99,  was:102.97, ship:'mix', opt:RING, model:'start', items:['board','ring'], gift:true},
   {id:'pack_stand',cat:'packs', price:99.99,  was:109.98, ship:'mix', opt:RING, model:'standset', items:['ring','stand'], gift:true},
   {id:'pack_light',cat:'packs', price:89.99,  was:109.98, ship:'ali', opt:RING, model:'lightset', items:['led','ring']},
-  {id:'pack_wall', cat:'packs', price:64.99,  was:79.98,  ship:'ali', opt:RING, model:'wallset', items:['ring','plate']},
+  {id:'pack_wall', cat:'packs', price:64.99,  was:79.98,  ship:'ali', opt:RING, model:'wallset', items:['ring','plate'], hidden:true},
   {id:'pack_player',cat:'packs',price:34.99,  was:55.95,  ship:'ali', opt:POCKET, model:'player', items:['d24','flights_int','stone','pocket','orings_kit']},
   {id:'pack_refill',cat:'packs',price:24.99,  was:45.95,  ship:'ali', model:'refill', items:['flights60','shafts','flights_int','stone','orings_kit']},
   // cibles et protection
@@ -24,7 +24,7 @@ const PRODUCTS = [
   {id:'ring',  cat:'boards', price:39.99, ship:'ali', opt:RING, model:'ring'},
   // supports
   {id:'stand', cat:'stands', price:69.99, ship:'eu',  model:'stand'},
-  {id:'plate', cat:'stands', price:39.99, ship:'ali', model:'plate'},
+  {id:'plate', cat:'stands', price:39.99, ship:'ali', model:'plate', hidden:true},
   {id:'wallkit',cat:'stands',price:7.99,  ship:'ali', model:'wallkit', ph:['wallkit-1','wallkit-2']},
   // fléchettes
   {id:'pegasus',cat:'darts', price:74.99, ship:'premium', model:'pegasus', ph:['pegasus-1'], premium:true},
@@ -37,9 +37,9 @@ const PRODUCTS = [
   // accessoires
   {id:'mat',   cat:'acc', price:34.99, ship:'ali', opt:MAT, model:'mat', ph:['mat-0'], oph:'{o}'},
   {id:'keyperso',cat:'acc',price:12.99, ship:'perso', opt:FINISH, text:true, model:'keyperso', ph:[], oph:'keyperso-{o}'},
-  {id:'hardcase',cat:'acc',price:24.99, ship:'ali', model:'hardcase'},
-  {id:'score', cat:'acc', price:16.99, ship:'ali', model:'score'},
-  {id:'box',   cat:'acc', price:14.99, ship:'ali', model:'box'},
+  {id:'hardcase',cat:'acc',price:24.99, ship:'ali', model:'hardcase', hidden:true},
+  {id:'score', cat:'acc', price:16.99, ship:'ali', model:'score', hidden:true},
+  {id:'box',   cat:'acc', price:14.99, ship:'ali', model:'box', hidden:true},
   {id:'pocket',cat:'acc', price:12.99, ship:'ali', opt:POCKET, model:'pocket', ph:[], oph:'pocket-{o}'},
   {id:'flights60',cat:'acc',price:12.99, ship:'ali', model:'flights60'},
   {id:'flights_int',cat:'acc',price:9.99, ship:'ali', model:'flights', ph:['flights-1','flights-2','flights-3']},

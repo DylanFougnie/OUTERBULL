@@ -457,6 +457,15 @@ const mat=mMat('#1d1d1f',30);const matPivot=new R3.Group();matPivot.position.set
 const DT=[[.04,.06,.3,-.25],[.02,1.03,.25,.3],[-.6,.45,.32,-.1]];
 const darts=DT.map(()=>{const d=mDart(DARTS.board);rig.add(d);return d});
 const pov=mDart();pov.position.set(.1,-.16,-1.7);pov.rotation.set(-.06,.05,0);cam.add(pov);
+// exploded view: every part flies apart, then snaps back together
+const XP=[];const addXP=(o,off,rot)=>XP.push({o,p:o.position.clone(),r:o.rotation.clone(),off,rot,ph:XP.length*1.37});
+addXP(rig.children[0],V(-.8,.4,3.6),V(-.1,.4,0));
+standG.children.forEach((c,i)=>{const b=new R3.Box3().setFromObject(c).getCenter(V(0,0,0));const cx=b.x,cy=b.y-BY,cz=b.z+.75;
+  addXP(c,V(cx*.9+(i%2?.6:-.6),1.2+(cy+17.3)*.14,cz*.9+1.6+(i%3)*.5),V((i%2?1:-1)*.25,(i%3-1)*.3,(i%2?-1:1)*.2))});
+addXP(led,V(0,4.2,2.2),V(.6,0,0));
+addXP(matPivot,V(0,3.2,3),V(.18,0,0));
+const XD=darts.map((d,j)=>({off:V((j-1)*2.6,1.5+j*.8,7+j),rot:V(.4,-.5,j*1.3)}));
+const expAt=p=>Math.max(bump(p,.012,.055,.075,.125),bump(p,.86,.905,.935,.98));
 const segPose=segGeo.map((s,i)=>({dir:V(Math.cos(s.mid),Math.sin(s.mid),0),rx:(i%2?1:-1)*(.35+i*.08),ry:(i<2?1:-1)*(.45-i*.06),rz:(i-1.5)*.35,z:1.4+i*.3}));
 
 let W=1,H=1;
@@ -487,10 +496,10 @@ function camAt(p){
   if(!wide()){const f=1+(1/Math.max(.45,W/H)-1)*.55;cp.sub(ct).multiplyScalar(f).add(ct)}
 }
 function poseStory(p,time){
-  camAt(p);cam.position.copy(cp);cam.lookAt(ct);
+  camAt(p);{const e=expAt(p);if(e>0){ct.y-=1.5*e;cp.sub(ct).multiplyScalar(1+.75*e).add(ct)}}cam.position.copy(cp);cam.lookAt(ct);
   if(wide())cam.setViewOffset(W,H,-W*.18,0,W,H);else cam.setViewOffset(W,H,0,H*.16,W,H);
   // ring: explode at board close-up, snap back during ring step
-  ringG.userData.segs.forEach((m,i)=>{const s=segPose[i],f=bump(p,.12,.17,.2+i*.02,.27+i*.015);
+  ringG.userData.segs.forEach((m,i)=>{const s=segPose[i],f=Math.max(bump(p,.12,.17,.2+i*.02,.27+i*.015),expAt(p)*1.25);
     const bob=reduce?0:Math.sin(time*1.2+i*1.7)*.1*f;
     m.position.set(s.dir.x*1.6*f,s.dir.y*1.6*f+bob,s.z*f);m.rotation.set(s.rx*f,s.ry*f,s.rz*f)});
   // mat: rolls up while travelling, unrolls on the mat step
@@ -498,6 +507,12 @@ function poseStory(p,time){
   // darts: removed then thrown on the darts step
   darts.forEach((d,j)=>{const off=sm(rng(p,.59,.62));const k=rng(p,.64+j*.03,.69+j*.03);const q=1-(1-k)**3;const g=off>0?q:1;const e2=1-g;
     d.visible=g>.01;const [x,y,tx,ty]=DT[j];d.position.set(x+e2*(-1.2+j),y+e2,-.12+e2*12);d.rotation.set(tx+e2*.3,ty-e2*.2,j*.9+e2*5)});
+  // global exploded view
+  const E=expAt(p);
+  XP.forEach(x=>{const bob=reduce?0:Math.sin(time*1.1+x.ph)*.12*E;
+    x.o.position.set(x.p.x+x.off.x*E,x.p.y+x.off.y*E+bob,x.p.z+x.off.z*E);
+    x.o.rotation.set(x.r.x+x.rot.x*E,x.r.y+x.rot.y*E,x.r.z+x.rot.z*E)});
+  if(E>0)darts.forEach((d,j)=>{const o=XD[j];d.position.addScaledVector(o.off,E);d.rotation.x+=o.rot.x*E;d.rotation.y+=o.rot.y*E;d.rotation.z+=o.rot.z*E});
   // led: off then on
   const on=1-bump(p,.75,.77,.79,.85);
   M.led.emissiveIntensity=.05+on*2.2;ledLight.intensity=on*1.4;
