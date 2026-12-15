@@ -212,7 +212,7 @@ function renderCart(){
   store.set('ob_cart2',JSON.stringify(cart));
 }
 const cartEl=$('#cart');
-function openCart(o){cartEl.classList.toggle('on',o);cartEl.setAttribute('aria-hidden',!o);if(!o)$('#cnote').textContent='';if(lenis){o?lenis.stop():(!cur&&lenis.start())}}
+function openCart(o){cartEl.classList.toggle('on',o);if(o)$('#toast').classList.remove('on');cartEl.setAttribute('aria-hidden',!o);if(!o)$('#cnote').textContent='';if(lenis){o?lenis.stop():(!cur&&lenis.start())}}
 $('#cartBtn').addEventListener('click',()=>openCart(true));
 $('#cartX').addEventListener('click',()=>openCart(false));$('#cartSh').addEventListener('click',()=>openCart(false));
 $('#lines').addEventListener('click',e=>{const k=e.target.dataset.rm;if(k){delete cart[k];renderCart()}});
@@ -548,17 +548,19 @@ const KEYS=[
  [.83,[-7,21,13],[0,17.8,0]],
  [.95,[10,12,32],[0,10.4,1]],
  [1,  [10,12,32],[0,10.4,1]]];
+// portrait screens: stand and final shots framed higher and wider so the whole setup stays visible above the caption
+const KEYS_N=KEYS.map(k=>k.slice());KEYS_N[4]=[.55,[12,14,31],[0,12.8,0]];KEYS_N[7]=[.95,[8,13,26],[0,12.5,1]];KEYS_N[8]=[1,[8,13,26],[0,12.5,1]];
 const cp=V(0,0,0),ct=V(0,0,0),tmpA=V(0,0,0),tmpB=V(0,0,0);
 function camAt(p){
-  let i=0;while(i<KEYS.length-2&&p>KEYS[i+1][0])i++;
-  const [p0,a0,t0]=KEYS[i],[p1,a1,t1]=KEYS[i+1];const k=sm(rng(p,p0,p1));
+  const K=wide()?KEYS:KEYS_N;let i=0;while(i<K.length-2&&p>K[i+1][0])i++;
+  const [p0,a0,t0]=K[i],[p1,a1,t1]=K[i+1];const k=sm(rng(p,p0,p1));
   cp.set(...a0).lerp(tmpA.set(...a1),k);ct.set(...t0).lerp(tmpB.set(...t1),k);
   // keep the whole setup in frame on narrow screens
-  if(!wide()){const f=1+(1/Math.max(.45,W/H)-1)*.55;cp.sub(ct).multiplyScalar(f).add(ct)}
+  if(!wide()){const f=1+(1/Math.max(.42,W/H)-1)*.85;cp.sub(ct).multiplyScalar(f).add(ct)}
 }
 function poseStory(p,time){
   camAt(p);{const e=expAt(p);if(e>0){ct.y-=1.5*e;cp.sub(ct).multiplyScalar(1+.75*e).add(ct)}}cam.position.copy(cp);cam.lookAt(ct);
-  if(wide())cam.setViewOffset(W,H,-W*.18,0,W,H);else cam.setViewOffset(W,H,0,H*.16,W,H);
+  if(wide())cam.setViewOffset(W,H,-W*.18,0,W,H);else cam.setViewOffset(W,H,0,H*.13,W,H);
   // build-up, one piece per step: board, darts, ring, stand, mat, light. Exploded view at the very end.
   const E=expAt(p),A=(a,b)=>sm(rng(p,a,b));
   ringG.visible=p>.35;
