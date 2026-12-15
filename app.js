@@ -576,11 +576,8 @@ function startIntro(){
   tl.to(q('.brand'),{opacity:1,duration:.6,ease:'power2.out'},0).to(q('.hint'),{opacity:1,duration:.5},.3)
     .to([q('.brand'),q('.hint')],{opacity:0,duration:.3},1.4)
     .to(IN,{k:1,duration:1.35,ease:'none'},1.5).to(q('.speed'),{opacity:1,duration:.9,ease:'power2.in'},1.7)
-    .set(IN,{shake:.12},2.85).to(q('.flash'),{opacity:.95,duration:.06},2.85).set(q('.speed'),{opacity:0},2.9)
-    .fromTo(q('.bim'),{opacity:1,scale:2.2},{scale:1,duration:.35,ease:'back.out(3)'},2.88)
-    .to(q('.flash'),{opacity:0,duration:.35},2.92).to(IN,{shake:0,duration:.4},2.95)
-    .to(q('.bim'),{opacity:0,scale:.9,duration:.3},3.45).to(q('.black'),{opacity:1,duration:.3},3.45)
-    .add(()=>{$('#hdr').style.opacity='';$('#shipbar').style.opacity=''},3.8);
+    .set(q('.speed'),{opacity:0},2.85).to(q('.black'),{opacity:1,duration:.3},2.85)
+    .add(()=>{$('#hdr').style.opacity='';$('#shipbar').style.opacity=''},3.15);
 }
 const ready=()=>{boardTex.image=boardCanvas(2048);boardTex.needsUpdate=true;drawBA();startIntro()};
 (document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(ready);
