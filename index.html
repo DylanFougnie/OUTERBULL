@@ -167,6 +167,17 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 .ln i{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 12px currentColor;background:#2b2b2e}
 .ln small{display:block;color:var(--mute)}
 .ln .rm{border:0;background:none;color:var(--mute);text-decoration:underline;min-height:44px}
+#cart .rows{display:grid;gap:6px;padding-top:16px;border-top:1px solid var(--line);margin-top:12px;color:#d9d3c7}
+#cart .rows div{display:flex;justify-content:space-between}
+#shipBox{padding:14px;border-radius:14px;background:#1d1d1f;margin-top:12px}
+#shipBox[hidden]{display:none}
+#shipMsg{font-weight:650;font-size:15px}
+#shipBox .bar{height:6px;border-radius:3px;background:#ffffff1f;margin-top:10px;overflow:hidden}
+#shipFill{display:block;height:100%;width:0;background:var(--red);border-radius:3px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#shipBox.ok #shipFill{background:var(--green)}
+.shipbar{position:fixed;top:0;left:0;right:0;z-index:31;height:32px;line-height:32px;padding:0 16px;background:var(--red);color:#fff;text-align:center;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header{top:32px!important}
+html{scroll-padding-top:104px}
 #cart .tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;padding:18px 0}
 #cart .note{font-size:14px;color:var(--mute);margin-top:12px;min-height:1.5em}
 #toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#111;padding:12px 20px;border-radius:999px;font-weight:700;transition:.35s;pointer-events:none}
@@ -188,6 +199,7 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 </div>
 <button id="skip" type="button" data-i="skip">Passer l'intro</button>
 
+<div class="shipbar freeTxt" id="shipbar">Livraison offerte dès 50 € d'achat</div>
 <header id="hdr">
   <a class="logo" href="#story"><i></i>OUTERBULL</a>
   <nav>
@@ -253,7 +265,8 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
         </div>
         <div class="buyrow"><button class="btn" type="button" id="add" data-i="buy_add">Ajouter au panier</button></div>
         <ul class="perks">
-          <li id="pShip">Livraison suivie offerte en Europe, 6 à 9 jours ouvrés</li>
+          <li id="pShip">Livraison suivie en Europe, 6 à 9 jours ouvrés</li>
+          <li class="freeTxt">Livraison offerte dès 50 € d'achat</li>
           <li id="pWar" hidden data-i="war">Trépied garanti 3 ans</li>
           <li data-i="buy_ret">14 jours pour changer d'avis</li>
           <li data-i="buy_pay">Paiement sécurisé</li>
@@ -281,7 +294,7 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
     <a class="btn" href="#buy"><span data-i="hero_cta">Commander</span> · 39,99 €</a>
   </section>
 
-  <footer><span data-i="foot">© 2026 OUTERBULL. Site de démonstration.</span><span data-i="foot2">Livraison dans toute l'Union européenne</span></footer>
+  <footer><span data-i="foot">© 2026 OUTERBULL. Site de démonstration.</span><span><span data-i="foot2">Livraison dans toute l'Union européenne</span> · <span class="freeTxt"></span></span></footer>
 </main>
 
 <div id="cart" aria-hidden="true">
@@ -289,6 +302,8 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
   <aside role="dialog" aria-label="Panier">
     <div class="top"><h3 data-i="cart_t">Ton panier</h3><button class="x" id="cartX" type="button" aria-label="Fermer">✕</button></div>
     <div id="lines"></div>
+    <div id="shipBox" hidden><p id="shipMsg"></p><div class="bar"><i id="shipFill"></i></div></div>
+    <div class="rows"><div><span data-i="sub">Sous-total</span><span id="sub">0,00 €</span></div><div><span data-i="ship_line">Livraison</span><span id="shipV">—</span></div></div>
     <div class="tot"><span data-i="cart_total">Total</span><span id="tot">0,00 €</span></div>
     <button class="btn" type="button" id="checkout" data-i="cart_go">Passer commande</button>
     <p class="note" id="cnote"></p>
@@ -409,13 +424,29 @@ specs2:[["Materiaal","Staal"],["Hoogte","Verstelbaar van 107 tot 160 cm"],["Inge
 faqx:[["Voor wie is de standaard?","Om te spelen zonder te boren: in een huurhuis, de garage, op het terras of op een feestje. Verstelbaar van 107 tot 160 cm, ingeklapt 106 cm."],["Wat zit er in het Pro Stand-pakket?","De beschermring, de pro-standaard met tas en een gratis muurbevestigingsset als je je bord liever ophangt."]]}
 };
 for(const l in T2){const x=T2[l];T[l].faq=T[l].faq.concat(x.faqx);delete x.faqx;Object.assign(T[l],x)}
+
+const T3={
+fr:{buy_ship:"Livraison suivie en Europe, 6 à 9 jours ouvrés",ship_fast:"Livraison suivie, 4 à 6 jours ouvrés",ship_line:"Livraison",ship_free:"Offerte",sub:"Sous-total",more:"Plus que {x} pour la livraison gratuite",got:"La livraison est offerte !",bar:"Livraison offerte dès {y} d'achat",
+ faq3:"6 à 9 jours ouvrés pour l'anneau, 4 à 6 jours pour le trépied et le pack, avec un numéro de suivi. Livraison offerte dès 50 € d'achat, 4,99 € en dessous."},
+en:{buy_ship:"Tracked shipping in Europe, 6 to 9 working days",ship_fast:"Tracked shipping, 4 to 6 working days",ship_line:"Shipping",ship_free:"Free",sub:"Subtotal",more:"{x} away from free shipping",got:"Shipping is free!",bar:"Free shipping on orders from {y}",
+ faq3:"6 to 9 working days for the ring, 4 to 6 for the stand and the pack, with tracking. Free shipping from €50, €4.99 below that."},
+de:{buy_ship:"Versand mit Sendungsverfolgung in Europa, 6 bis 9 Werktage",ship_fast:"Versand mit Sendungsverfolgung, 4 bis 6 Werktage",ship_line:"Versand",ship_free:"Kostenlos",sub:"Zwischensumme",more:"Noch {x} bis zum kostenlosen Versand",got:"Der Versand ist kostenlos!",bar:"Kostenloser Versand ab {y}",
+ faq3:"6 bis 9 Werktage für den Ring, 4 bis 6 für den Ständer und das Paket, mit Sendungsverfolgung. Kostenloser Versand ab 50 €, darunter 4,99 €."},
+es:{buy_ship:"Envío con seguimiento en Europa, de 6 a 9 días laborables",ship_fast:"Envío con seguimiento, de 4 a 6 días laborables",ship_line:"Envío",ship_free:"Gratis",sub:"Subtotal",more:"Te faltan {x} para el envío gratis",got:"¡El envío es gratis!",bar:"Envío gratis a partir de {y}",
+ faq3:"De 6 a 9 días laborables para el anillo y de 4 a 6 para el trípode y el pack, con seguimiento. Envío gratis a partir de 50 €; por debajo, 4,99 €."},
+it:{buy_ship:"Spedizione tracciata in Europa, 6–9 giorni lavorativi",ship_fast:"Spedizione tracciata, 4–6 giorni lavorativi",ship_line:"Spedizione",ship_free:"Gratuita",sub:"Subtotale",more:"Ti mancano {x} per la spedizione gratuita",got:"La spedizione è gratuita!",bar:"Spedizione gratuita da {y}",
+ faq3:"6–9 giorni lavorativi per l'anello, 4–6 per il treppiede e il pack, con tracciamento. Spedizione gratuita da 50 €, sotto costa 4,99 €."},
+nl:{buy_ship:"Verzending met track & trace in Europa, 6 tot 9 werkdagen",ship_fast:"Verzending met track & trace, 4 tot 6 werkdagen",ship_line:"Verzending",ship_free:"Gratis",sub:"Subtotaal",more:"Nog {x} tot gratis verzending",got:"Verzending is gratis!",bar:"Gratis verzending vanaf {y}",
+ faq3:"6 tot 9 werkdagen voor de ring, 4 tot 6 voor de standaard en het pakket, met track & trace. Gratis verzending vanaf € 50, daaronder € 4,99."}
+};
+for(const l in T3){const x=T3[l];T[l].faq=T[l].faq.map((r,i)=>i===2?[r[0],x.faq3]:r);delete x.faq3;Object.assign(T[l],x)}
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get('ob_lang')||(navigator.language||'fr').slice(0,2);
 if(!T[lang])lang='fr';
 const t=k=>T[lang][k]??T.fr[k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
-const PRICE=39.99;
+const PRICE=39.99,FREE=50,SHIP=4.99;
 const PRODUCTS=[{id:'ring',price:39.99,color:true,ship:'buy_ship'},{id:'stand',price:69.99,color:false,ship:'ship_fast'},{id:'pack',price:99.99,was:109.98,color:true,ship:'ship_fast'}];
 let prod='ring';
 const P_=id=>PRODUCTS.find(x=>x.id===id);
@@ -434,6 +465,7 @@ function applyLang(){
   $('#dl2').innerHTML=t('specs2').map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('');
   renderProd();
   $('#ldTxt')&&($('#ldTxt').textContent=t('load')+'…');
+  document.querySelectorAll('.freeTxt').forEach(el=>el.textContent=t('bar').replace('{y}',new Intl.NumberFormat(lang==='en'?'en-IE':lang,{style:'currency',currency:'EUR',maximumFractionDigits:0,minimumFractionDigits:0}).format(FREE)));
   renderCart();
 }
 $('#lang').addEventListener('change',e=>{lang=e.target.value;store.set('ob_lang',lang);applyLang()});
@@ -465,7 +497,13 @@ function renderCart(){
   const sum=ids.reduce((s,k)=>s+cart[k]*P_(k.split(':')[0]).price,0);
   $('#cartN').textContent=n;
   $('#lines').innerHTML=ids.length?ids.map(k=>{const [id,ck]=k.split(':');const p=P_(id);const c=COLORS.find(x=>x.id===ck);return `<div class="ln"><i style="color:${c?c.sw:'#555'}"></i><div><b>${esc(t('p_'+id))}</b><small>${c?esc(t('c_'+ck))+' · ':''}${cart[k]} × ${esc(fmt(p.price))}</small></div><button class="rm" type="button" data-rm="${k}">${esc(t('cart_rm'))}</button></div>`}).join(''):`<p class="mute">${esc(t('cart_empty'))}</p>`;
-  $('#tot').textContent=fmt(sum);
+  const ship=n===0||sum>=FREE?0:SHIP;
+  $('#sub').textContent=fmt(sum);
+  $('#shipV').textContent=n===0?'—':ship?fmt(ship):t('ship_free');
+  $('#tot').textContent=fmt(sum+ship);
+  const box=$('#shipBox');box.hidden=n===0;box.classList.toggle('ok',sum>=FREE);
+  $('#shipMsg').textContent=sum>=FREE?t('got'):t('more').replace('{x}',fmt(FREE-sum));
+  $('#shipFill').style.width=Math.min(100,sum/FREE*100)+'%';
   store.set('ob_cart',JSON.stringify(cart));
 }
 const cartEl=$('#cart');
@@ -749,7 +787,7 @@ function finishIntro(){
   if(window.gsap&&!reduce){
     gsap.to(ov,{opacity:0,duration:.8,ease:'power2.out',onComplete:()=>ov.remove()});
     gsap.from('#hero>*',{y:40,opacity:0,duration:.9,stagger:.08,ease:'power3.out',delay:.1});
-    gsap.from('#hdr',{y:-30,opacity:0,duration:.8,delay:.2});
+    gsap.from(['#hdr','#shipbar'],{y:-30,opacity:0,duration:.8,delay:.2});
   }else ov.remove();
 }
 $('#skip').addEventListener('click',finishIntro);
