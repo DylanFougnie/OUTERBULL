@@ -34,7 +34,7 @@ function card(p){
   const tags=[];
   if(p.premium)tags.push(`<span class="tag gold">★ ${esc(t('premium'))}</span>`);
   else if(p.was)tags.push(`<span class="tag">${esc(t('save').replace('{x}',fmt(p.was-p.price)))}</span>`);
-  if(p.ship==='mix')tags.push(`<span class="tag dark r">${esc(t('two'))}</span>`);
+  if(p.ship==='mix'||p.two)tags.push(`<span class="tag dark r">${esc(t('two'))}</span>`);
   const dots=p.opt?`<div class="dots">${p.opt.map(o=>`<i style="background:${o.hex}"></i>`).join('')}</div>`:'';
   return `<article class="card rv"><div class="img${hasPh(p)?' photo':''}${p.ph&&p.ph.length>1?' duo':''}">${imgHTML(p,null,true)}${tags.join('')}</div><div class="body"><h3>${esc(pn(p.id))}</h3><p class="d">${esc(pdsc(p.id))}</p>${dots}<div class="pr"><b>${esc(fmt(p.price))}</b>${p.was?`<s>${esc(fmt(p.was))}</s>`:''}</div></div><button class="open" type="button" data-open="${p.id}" aria-label="${esc(pn(p.id))}"></button></article>`;
 }
@@ -137,8 +137,8 @@ function fillDialog(){
   $('#pdW').hidden=!p.w;
   if(p.w){$('#pdWN').textContent=wt+' g';$('#pdWS').innerHTML=p.w.map(w=>`<button type="button" data-w="${w.g}" aria-pressed="${w.g===wt}">${w.g} g${w.add?` <small>+${esc(fmt(w.add))}</small>`:''}</button>`).join('')}
   $('#pdTxtBox').hidden=!p.text;
-  $('#pdShip').innerHTML=(p.ship==='mix'?`<strong>${esc(t('two'))}</strong> · `:'')+esc(t('sh_'+p.ship));
-  $('#pdNote').textContent=p.text?t('perso_note'):'';
+  $('#pdShip').innerHTML=(p.ship==='mix'||p.two?`<strong>${esc(t('two'))}</strong> · `:'')+esc(t('sh_'+p.ship));
+  $('#pdNote').textContent=p.text?t('perso_note'):p.two?t('two_note'):'';
   const up=['board','pack_all','pack_start','pack_stand','d24','d20','d22','d26','set6'].includes(p.id)&&!P(RECHARGE).hidden;
   $('#pdUp').hidden=!up;
   if(up)$('#pdUpT').textContent=t('upsell').replace('{x}',fmt(P(RECHARGE).price));
@@ -199,7 +199,7 @@ function renderCart(){
   const ks=Object.keys(cart).filter(k=>cart[k]>0&&P(parse(k).id)&&!P(parse(k).id).hidden);
   let n=0,sum=0;
   $('#lines').innerHTML=ks.length?ks.map(k=>{const {id,o,x}=parse(k);const p=P(id);n+=cart[k];sum+=cart[k]*uPrice(p,o);const pc=cfgParse(o);const oo=pc?cfgRing(pc):oCol(o);const L=phs(p,oo);const u=L.length?phURL(L[0]):thumb(p.model,oo||(p.opt&&p.opt[0].id),x||undefined);
-    return `<div class="ln">${u?`<img src="${u}" alt="">`:'<img alt="">'}<div><b>${esc(pn(id))}</b><small>${pc?esc(pc.filter(c=>c.o||(p.items.some(it=>Array.isArray(it)&&it.includes(c.id)))).map(c=>c.o?pn(c.id)+' : '+t('c_'+c.o):pn(c.id)).join(' · '))+'<br>':o?esc(t('c_'+oCol(o)))+(o.includes('~')?' · '+esc(o.split('~')[1])+' g':'')+' · ':''}${x?'« '+esc(x)+' » · ':''}${cart[k]} × ${esc(fmt(uPrice(p,o)))}</small>${p.ship==='mix'?`<small>${esc(t('two'))}</small>`:''}</div><button class="rm" type="button" data-rm="${esc(k)}">${esc(t('cart_rm'))}</button></div>`}).join(''):`<p class="mute">${esc(t('cart_empty'))}</p>`;
+    return `<div class="ln">${u?`<img src="${u}" alt="">`:'<img alt="">'}<div><b>${esc(pn(id))}</b><small>${pc?esc(pc.filter(c=>c.o||(p.items.some(it=>Array.isArray(it)&&it.includes(c.id)))).map(c=>c.o?pn(c.id)+' : '+t('c_'+c.o):pn(c.id)).join(' · '))+'<br>':o?esc(t('c_'+oCol(o)))+(o.includes('~')?' · '+esc(o.split('~')[1])+' g':'')+' · ':''}${x?'« '+esc(x)+' » · ':''}${cart[k]} × ${esc(fmt(uPrice(p,o)))}</small>${p.ship==='mix'||p.two?`<small>${esc(t('two'))}</small>`:''}</div><button class="rm" type="button" data-rm="${esc(k)}">${esc(t('cart_rm'))}</button></div>`}).join(''):`<p class="mute">${esc(t('cart_empty'))}</p>`;
   const ship=n===0||sum>=FREE?0:SHIP;
   $('#cartN').textContent=n;$('#sub').textContent=fmt(sum);
   $('#shipV').textContent=n===0?'—':ship?fmt(ship):t('free');
