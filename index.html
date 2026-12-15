@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OUTERBULL protège-cible</title>
-<meta name="claude:search" content="Site vitrine et boutique pour un anneau de protection en mousse EVA qui entoure une cible de fléchettes. On entre sur le site à la place d'une fléchette qui fonce dans le bull, puis on voit l'anneau se monter en 3D au fil du défilement, on compare un mur avant et après, on choisit une couleur et on l'ajoute au panier. Ambiance sombre de salle de jeu, rendu 3D réaliste, six langues européennes. Landing page produit façon dropshipping.">
+<title>OUTERBULL boutique de fléchettes</title>
+<meta name="claude:search" content="Boutique en ligne de matériel de fléchettes pour jouer à la maison : cibles en sisal, anneau de protection EVA, trépied, fléchettes, tapis de lancer, éclairage LED et packs complets. On entre sur le site à la place d'une fléchette qui fonce dans le bull, puis un coin fléchettes en 3D se monte au fil du défilement, avant la vitrine des packs, le catalogue par catégorie et le panier. Ambiance sombre de salle de jeu, six langues européennes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0c0d;--bg2:#141415;--ink:#f2ecdf;--mute:#a59f93;--red:#e3262f;--green:#1f8a4c;--line:#2a2a2c;--disp:"Archivo",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#0c0c0d;--bg2:#141415;--card:#1a1a1c;--ink:#f2ecdf;--mute:#a59f93;--red:#e3262f;--green:#1f8a4c;--gold:#d4a640;--line:#2a2a2c;--disp:"Archivo",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:110px}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--disp);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -21,21 +21,28 @@ a{color:inherit}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
-h1,h2,h3{font-family:var(--disp);font-stretch:112%;font-weight:850;line-height:1.02;margin:0;letter-spacing:-.01em}
-h1{font-size:clamp(38px,6.2vw,84px)}
-h2{font-size:clamp(32px,4.4vw,56px)}
-h3{font-size:clamp(22px,2.4vw,30px)}
+h1,h2,h3{font-family:var(--disp);font-stretch:112%;font-weight:850;line-height:1.04;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6vw,82px)}
+h2{font-size:clamp(32px,4.2vw,54px)}
+h3{font-size:clamp(20px,2vw,26px)}
 p{margin:0}
-.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+[hidden]{display:none!important}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:750;font-size:17px;text-decoration:none;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-2px);background:#f23a43}
 .btn.ghost{background:transparent;border:1.5px solid #ffffff40}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
 .mute{color:var(--mute)}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--red);margin-bottom:14px}
+.kick:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:36px}
+.head p{max-width:46ch;color:#d9d3c7}
 
-/* canvas + header */
+/* fixed chrome */
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;transition:opacity .5s}
-header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:18px;padding:12px max(4vw,16px);background:linear-gradient(#0c0c0dcc,#0c0c0d00);transition:opacity .4s}
+.shipbar{position:fixed;top:0;left:0;right:0;z-index:31;height:32px;line-height:32px;padding:0 16px;background:var(--red);color:#fff;text-align:center;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header{position:fixed;top:32px;left:0;right:0;z-index:30;display:flex;align-items:center;gap:18px;padding:12px max(4vw,16px);background:linear-gradient(#0c0c0dd9,#0c0c0d00);transition:opacity .4s}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-stretch:125%;font-size:20px;letter-spacing:.02em;text-decoration:none}
 .logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,var(--red) 0 22%,var(--green) 23% 40%,transparent 41%),#000;box-shadow:inset 0 0 0 4px var(--ink)}
 nav{display:flex;gap:22px;margin-left:auto}
@@ -44,7 +51,7 @@ nav a:hover{color:#fff}
 #lang{background:#1b1b1d;border:1px solid var(--line);border-radius:10px;height:44px;padding:0 10px;font-size:16px}
 #cartBtn{position:relative;height:44px;width:44px;border-radius:50%;border:1px solid var(--line);background:#1b1b1d;display:grid;place-items:center}
 #cartBtn b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--red);font-size:12px;display:grid;place-items:center;padding:0 5px}
-@media(max-width:860px){nav{display:none}#lang{margin-left:auto}}
+@media(max-width:940px){nav{display:none}#lang{margin-left:auto}}
 
 /* intro */
 #intro{position:fixed;inset:0;z-index:50;pointer-events:none}
@@ -60,129 +67,180 @@ nav a:hover{color:#fff}
 #loader small{display:block;text-align:center;font-size:14px;letter-spacing:0;font-weight:500;color:var(--mute);margin-top:10px}
 
 /* story */
-#story{position:relative;z-index:1;height:620vh}
+#story{position:relative;z-index:1;height:900vh}
 #story .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.panel{position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(520px,42vw);transition:opacity .45s,transform .45s}
+.panel{position:absolute;left:max(5vw,16px);top:52%;transform:translateY(-50%);width:min(540px,42vw);transition:opacity .45s,transform .45s}
 .panel.off{opacity:0;transform:translateY(calc(-50% + 24px));pointer-events:none}
-.panel p{font-size:18px;color:#d9d3c7;margin-top:18px;max-width:46ch}
-.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--red);margin-bottom:16px}
-.kick:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
-#hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-#hero .stars{margin-top:22px;font-size:14px;color:var(--mute)}
+.panel p{font-size:18px;color:#d9d3c7;margin-top:16px;max-width:44ch}
+.panel .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.panel .price{font-size:22px;font-weight:800;margin-top:18px}
+.panel .price s{color:var(--mute);font-weight:500;font-size:17px;margin-left:8px}
 .cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .4s}
 .cue span{width:2px;height:34px;background:linear-gradient(var(--ink),transparent);animation:cue 1.6s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.frame{position:absolute;right:max(4vw,16px);bottom:22px;font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute)}
-.prog{position:absolute;left:max(5vw,16px);bottom:26px;display:flex;gap:6px}
-.prog i{width:28px;height:3px;border-radius:2px;background:#ffffff26;overflow:hidden;position:relative}
-.prog i b{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0)}
+.steps{position:absolute;left:max(5vw,16px);bottom:26px;display:flex;gap:6px;transition:opacity .3s}
+.steps i{width:26px;height:3px;border-radius:2px;background:#ffffff26;overflow:hidden;position:relative}
+.steps i b{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0)}
 @media(max-width:760px){
- .panel{top:auto;bottom:70px;transform:none;width:auto;right:max(5vw,16px);background:linear-gradient(#0c0c0d00,#0c0c0dee 30%);padding-top:40px}
+ .panel{top:auto;bottom:64px;transform:none;width:auto;right:max(5vw,16px);background:linear-gradient(#0c0c0d00,#0c0c0dee 28%);padding-top:44px}
  .panel.off{transform:translateY(24px)}
- .panel p{font-size:16px;margin-top:12px}
- #hero .row{margin-top:18px}
- #hero .stars{display:none}
- .frame{display:none}
+ .panel p{font-size:16px;margin-top:10px}
+ .panel .row{margin-top:16px}
  .cue{display:none}
 }
 
-/* sections after story */
 main{position:relative;z-index:2;background:var(--bg)}
-#compare .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+
+/* packs */
+#packs{background:var(--bg)}
+.hero-pack{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;background:linear-gradient(135deg,#1d1416,#141415 60%);border:1px solid #3a2a2c;border-radius:28px;padding:clamp(18px,3vw,40px);margin-bottom:22px}
+@media(max-width:860px){.hero-pack{grid-template-columns:minmax(0,1fr)}}
+.hero-pack .img{aspect-ratio:4/3;border-radius:20px;background:radial-gradient(circle at 50% 40%,#2c2c30,#121213 72%);display:grid;place-items:center;overflow:hidden}
+.hero-pack .img img{width:100%;height:100%;object-fit:contain}
+.hero-pack ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.hero-pack li{display:flex;gap:10px;align-items:center;color:#e3ddd1}
+.hero-pack li:before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.hero-pack li.gift:before{background-color:var(--red)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--red);color:#fff;font-weight:800;font-size:13px}
+.tag.gold{background:var(--gold);color:#1a1405}
+.tag.dark{background:#000a;color:#fff}
+.bigprice{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:20px}
+.bigprice b{font-size:clamp(36px,4vw,50px);font-weight:850;font-stretch:110%}
+.bigprice s{color:var(--mute);font-size:19px}
+.ship2{margin-top:10px;color:var(--mute);font-size:15px}
+.ship2 strong{color:var(--ink)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:#46464a}
+.card .img{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 42%,#2a2a2e,#151516 72%);display:grid;place-items:center}
+.card .img img{width:100%;height:100%;object-fit:contain}
+.card .img .tag{position:absolute;top:12px;left:12px}
+.card .img .tag.r{left:auto;right:12px}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:18px;font-stretch:105%;font-weight:750;line-height:1.2}
+.card .d{color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .pr{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:8px}
+.card .pr b{font-size:20px}
+.card .pr s{color:var(--mute);font-size:14px}
+.card .dots{display:flex;gap:5px}
+.card .dots i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #ffffff30}
+.card .open{position:absolute;inset:0;border:0;background:none;border-radius:20px}
+.card .open:focus-visible{outline-offset:-3px}
+.shimmer{width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffffff10,transparent 70%);animation:sh 1.4s infinite alternate}
+@keyframes sh{to{opacity:.3}}
+
+/* shop */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#161617;font-weight:650}
+.tabs button[aria-selected=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+
+/* premium */
+#premium{background:linear-gradient(120deg,#17130a,#0e0e0f 55%)}
+.prem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:860px){.prem{grid-template-columns:minmax(0,1fr)}}
+.prem .img{aspect-ratio:1;border-radius:26px;background:radial-gradient(circle at 50% 40%,#3a321f,#121212 70%);overflow:hidden;display:grid;place-items:center}
+.prem .img img{width:100%;height:100%;object-fit:contain}
+.prem .kick{color:var(--gold)}.prem .kick:before{background:var(--gold)}
+.prem ul{padding-left:20px;color:#e3ddd1;margin:18px 0 0}
+
+/* before/after */
 .ba{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/2;background:#222;user-select:none;touch-action:pan-y}
 .ba canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ba #after{clip-path:inset(0 0 0 50%)}
 .ba .knob{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}
 .ba .knob:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:22px;font-weight:700;box-shadow:0 6px 24px #0006}
-.ba .tag{position:absolute;top:16px;padding:6px 12px;border-radius:999px;background:#000a;font-weight:700;font-size:14px}
-.ba .tag.l{left:16px}.ba .tag.r{right:16px;background:var(--red)}
+.ba .tg{position:absolute;top:16px;padding:6px 12px;border-radius:999px;background:#000a;font-weight:700;font-size:14px}
+.ba .tg.l{left:16px}.ba .tg.r{right:16px;background:var(--red)}
 #baR{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 
-#buy{background:var(--bg2)}
-.buy{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-@media(max-width:860px){.buy{grid-template-columns:minmax(0,1fr)}}
-.stage{position:relative;aspect-ratio:1;border-radius:26px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2a2a2d,#101011 70%)}
-#pv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage small{position:absolute;left:18px;bottom:14px;color:var(--mute);font-size:13px}
-.price{display:flex;align-items:baseline;gap:14px;margin:18px 0 6px}
-.price b{font-size:clamp(36px,4vw,48px);font-weight:850;font-stretch:110%}
-.price span{color:var(--mute)}
-.opt{margin-top:26px}
-.opt>div{font-weight:700;margin-bottom:10px}
-.sw{display:flex;gap:12px;flex-wrap:wrap}
-.sw button{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 8px;border-radius:999px;border:1.5px solid var(--line);background:#1b1b1d;font-weight:600}
-.sw button i{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 2px #ffffff22}
-.sw button[aria-pressed=true]{border-color:var(--ink)}
-.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;height:52px}
-.qty button{width:48px;height:48px;border:0;background:none;font-size:22px}
-.qty output{width:36px;text-align:center;font-weight:700}
-.buyrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.buyrow .btn{flex:1;min-width:220px}
-.perks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
-.perks li{display:flex;gap:12px;align-items:center;color:#d9d3c7}
-.perks li:before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+/* shipping */
+#ship{background:var(--bg2)}
+.shipfree{font-size:clamp(22px,2.6vw,32px);font-weight:800;font-stretch:108%;margin-bottom:26px}
+.shiprows{display:grid;gap:10px}
+.shiprow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:16px;align-items:center;padding:14px 18px;border-radius:14px;background:var(--card)}
+.shiprow .bar{height:8px;border-radius:4px;background:#ffffff14;position:relative}
+.shiprow .bar i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--red)}
+.shiprow small{display:block;color:var(--mute);font-size:14px}
+.shiprow .d{display:flex;flex-direction:column;gap:6px}
+@media(max-width:600px){.shiprow{grid-template-columns:minmax(0,1fr)}}
+.perks{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;color:#d9d3c7}
+.perks span{display:flex;align-items:center;gap:8px}
+.perks span:before{content:"";width:18px;height:18px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
 
-
-.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
-.picks button{position:relative;text-align:left;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:#1b1b1d;min-height:84px;display:flex;flex-direction:column;gap:4px}
-.picks button b{font-weight:750;line-height:1.2}
-.picks button span{color:var(--mute);font-size:14px}
-.picks button[aria-pressed=true]{border-color:var(--ink);background:#222224}
-.picks button em{position:absolute;top:-10px;right:10px;font-style:normal;font-size:12px;font-weight:800;background:var(--red);color:#fff;padding:2px 8px;border-radius:999px}
-@media(max-width:480px){.picks{grid-template-columns:minmax(0,1fr)}.picks button{min-height:60px}}
-#pDesc{margin-top:14px;color:#d9d3c7;max-width:52ch}
-.price s{color:var(--mute);font-size:20px}
-.price s:empty{display:none}
-#colOpt[hidden]{display:none}
-.specs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
-@media(max-width:600px){.specs2{grid-template-columns:minmax(0,1fr)}}
-.specs2 h3{margin-bottom:14px}
-#specs .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
-@media(max-width:860px){#specs .grid{grid-template-columns:minmax(0,1fr)}}
-dl{margin:0;border-top:1px solid var(--line)}
-dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-dt{color:var(--mute)}dd{margin:0;font-weight:600}
+/* faq */
+.fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:860px){.fq{grid-template-columns:minmax(0,1fr)}}
 details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:700;font-size:19px;display:flex;justify-content:space-between;gap:16px}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font-size:26px;line-height:1;color:var(--red)}
 details[open] summary:after{content:"–"}
-details p{padding-bottom:22px;color:#d9d3c7;max-width:62ch}
-#faq .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
-@media(max-width:860px){#faq .grid{grid-template-columns:minmax(0,1fr)}}
+details p{padding-bottom:20px;color:#d9d3c7;max-width:62ch}
 .cta{background:var(--red);color:#fff;text-align:center}
 .cta h2{max-width:18ch;margin-inline:auto}
-.cta .btn{background:#fff;color:#111;margin-top:30px}
+.cta .btn{background:#fff;color:#111;margin-top:28px}
 footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+
+/* product dialog */
+#pd{position:fixed;inset:0;z-index:65;display:grid;place-items:center;padding:16px;pointer-events:none}
+#pd .sh{position:absolute;inset:0;background:#000b;opacity:0;transition:opacity .3s}
+#pd .box{position:relative;width:min(980px,100%);max-height:calc(100svh - 32px);overflow:auto;background:#151516;border:1px solid var(--line);border-radius:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);opacity:0;transform:translateY(30px) scale(.98);transition:.35s cubic-bezier(.2,.8,.2,1)}
+#pd.on{pointer-events:auto}#pd.on .sh{opacity:1}#pd.on .box{opacity:1;transform:none}
+@media(max-width:760px){#pd{padding:0;place-items:end stretch}#pd .box{grid-template-columns:minmax(0,1fr);border-radius:22px 22px 0 0;max-height:92svh}}
+#pd .img{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 42%,#2c2c30,#121213 72%)}
+#pd .img img{width:100%;height:100%;object-fit:contain}
+#pd .img .tag{position:absolute;top:16px;left:16px}
+#pd .img small{position:absolute;left:16px;bottom:12px;color:var(--mute);font-size:13px}
+#pd .inf{padding:clamp(18px,3vw,34px);display:flex;flex-direction:column}
+#pd h2{font-size:clamp(26px,3vw,36px)}
+#pd .x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#151516cc;font-size:18px}
+#pdDesc{color:#d9d3c7;margin-top:12px}
+#pdItems{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;color:#e3ddd1;font-size:15px}
+#pdItems li:before{content:"✓";color:var(--green);font-weight:900;margin-right:8px}
+#pdItems li.gift:before{content:"+";color:var(--red)}
+.opt{margin-top:20px}
+.opt>div{font-weight:700;margin-bottom:10px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border-radius:999px;border:1.5px solid var(--line);background:#1b1b1d;font-weight:600;font-size:15px}
+.sw button i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px #ffffff22}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+#pdText{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--line);background:#1b1b1d;padding:0 14px;font-size:16px}
+#pdText.err{border-color:var(--red)}
+.opt small{display:block;color:var(--mute);margin-top:6px;font-size:13px}
+.qrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;height:52px}
+.qty button{width:48px;height:48px;border:0;background:none;font-size:22px}
+.qty output{width:32px;text-align:center;font-weight:700}
+.qrow .btn{flex:1;min-width:190px}
+.up{margin-top:18px;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 14px;border:1px dashed #ffffff30;border-radius:14px;font-size:14px;color:#d9d3c7}
+.note{margin-top:12px;font-size:13px;color:var(--mute)}
 
 /* cart */
 #cart{position:fixed;inset:0;z-index:70;pointer-events:none}
 #cart .sh{position:absolute;inset:0;background:#000a;opacity:0;transition:opacity .3s}
-#cart aside{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:#151516;border-left:1px solid var(--line);transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:22px}
+#cart aside{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:#151516;border-left:1px solid var(--line);transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:22px}
 #cart.on{pointer-events:auto}#cart.on .sh{opacity:1}#cart.on aside{transform:none}
 #cart .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 #cart .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:20px}
-#lines{flex:1;overflow:auto;display:grid;align-content:start;gap:14px}
-.ln{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px}
-.ln i{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 12px currentColor;background:#2b2b2e}
-.ln small{display:block;color:var(--mute)}
-.ln .rm{border:0;background:none;color:var(--mute);text-decoration:underline;min-height:44px}
-#cart .rows{display:grid;gap:6px;padding-top:16px;border-top:1px solid var(--line);margin-top:12px;color:#d9d3c7}
-#cart .rows div{display:flex;justify-content:space-between}
+#lines{flex:1;overflow:auto;display:grid;align-content:start;gap:12px}
+.ln{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:16px}
+.ln img{width:60px;height:60px;border-radius:12px;background:#232326;object-fit:contain}
+.ln b{display:block;line-height:1.25;font-size:15px}
+.ln small{display:block;color:var(--mute);font-size:13px}
+.ln .rm{border:0;background:none;color:var(--mute);text-decoration:underline;min-height:44px;font-size:14px}
 #shipBox{padding:14px;border-radius:14px;background:#1d1d1f;margin-top:12px}
-#shipBox[hidden]{display:none}
 #shipMsg{font-weight:650;font-size:15px}
 #shipBox .bar{height:6px;border-radius:3px;background:#ffffff1f;margin-top:10px;overflow:hidden}
 #shipFill{display:block;height:100%;width:0;background:var(--red);border-radius:3px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 #shipBox.ok #shipFill{background:var(--green)}
-.shipbar{position:fixed;top:0;left:0;right:0;z-index:31;height:32px;line-height:32px;padding:0 16px;background:var(--red);color:#fff;text-align:center;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header{top:32px!important}
-html{scroll-padding-top:104px}
-#cart .tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;padding:18px 0}
-#cart .note{font-size:14px;color:var(--mute);margin-top:12px;min-height:1.5em}
+#cart .rows{display:grid;gap:6px;padding-top:14px;border-top:1px solid var(--line);margin-top:12px;color:#d9d3c7}
+#cart .rows div{display:flex;justify-content:space-between}
+#cart .tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;padding:14px 0}
+#cnote{font-size:14px;color:var(--mute);margin-top:12px;min-height:1.5em}
 #toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#111;padding:12px 20px;border-radius:999px;font-weight:700;transition:.35s;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -193,7 +251,7 @@ html{scroll-padding-top:104px}
 <div id="intro" aria-hidden="true">
   <div class="speed"></div><div class="vig"></div>
   <div class="brand">OUTERBULL</div>
-  <div class="hint" data-i="intro_hint">Vise le bull.</div>
+  <div class="hint" data-i="intro_hint">Tu es la fléchette. Vise le bull.</div>
   <div class="bim">BULL!</div>
   <div class="flash"></div><div class="black"></div>
 </div>
@@ -203,10 +261,10 @@ html{scroll-padding-top:104px}
 <header id="hdr">
   <a class="logo" href="#story"><i></i>OUTERBULL</a>
   <nav>
-    <a href="#story" data-i="nav_prod">Produit</a>
-    <a href="#compare" data-i="nav_ba">Avant / après</a>
-    <a href="#buy" data-i="nav_shop">Boutique</a>
-    <a href="#specs" data-i="nav_spec">Fiche technique</a>
+    <a href="#packs" data-i="nav_packs">Packs</a>
+    <a href="#shop" data-i="nav_shop">Boutique</a>
+    <a href="#premium" data-i="nav_premium">Premium</a>
+    <a href="#ship" data-i="nav_ship">Livraison</a>
     <a href="#faq" data-i="nav_faq">Questions</a>
   </nav>
   <select id="lang" aria-label="Langue">
@@ -217,85 +275,93 @@ html{scroll-padding-top:104px}
 
 <section id="story">
   <div class="stick">
-    <div class="panel" id="hero">
-      <div class="kick" data-i="hero_k">Protection murale pour cible de fléchettes</div>
-      <h1 data-i="hero_t">Ton mur ne verra plus jamais une fléchette.</h1>
-      <p data-i="hero_p">Un anneau en mousse EVA qui entoure ta cible et arrête les tirs ratés. Léger, silencieux, monté en quelques secondes.</p>
-      <div class="row"><a class="btn" href="#buy"><span data-i="hero_cta">Commander</span> · 39,99 €</a><a class="btn ghost" href="#compare" data-i="nav_ba">Avant / après</a></div>
+    <div class="panel" id="sp0">
+      <div class="kick" data-i="hero_k">Tout pour les fléchettes à la maison</div>
+      <h1 data-i="hero_t">Ton coin fléchettes, prêt à jouer.</h1>
+      <p data-i="hero_p">Cibles, protection murale, trépied, fléchettes, tapis et éclairage. Des packs complets, livrés partout en Europe.</p>
+      <div class="row"><a class="btn" href="#packs"><span data-i="hero_cta">Pack Tout-en-un</span>&nbsp;· <span class="p-all"></span></a><a class="btn ghost" href="#shop" data-i="hero_cta2">Voir la boutique</a></div>
     </div>
-    <div class="panel off" id="cap1"><div class="kick" data-i="cap1_k">Montage</div><h2 data-i="cap1_t">Quatre segments. Aucun outil.</h2><p data-i="cap1_p">Les pièces s'emboîtent autour de ta cible, sans vis ni perçage.</p></div>
-    <div class="panel off" id="cap2"><div class="kick" data-i="cap2_k">Matière</div><h2 data-i="cap2_t">Une mousse EVA dense.</h2><p data-i="cap2_p">Elle encaisse la pointe puis la relâche. Ta fléchette reste intacte, ton mur aussi.</p></div>
-    <div class="panel off" id="cap3"><div class="kick" data-i="cap3_k">Le tir raté</div><h2 data-i="cap3_t">Il finit dans la mousse, pas dans le plâtre.</h2><p data-i="cap3_p">Une fléchette qui sort de la cible se plante dans l'anneau. Tu la retires et tu rejoues.</p></div>
-    <div class="cue" id="cue"><div data-i="cue">Fais défiler pour le monter</div><span></span></div>
-    <div class="prog"><i><b id="pg1"></b></i><i><b id="pg2"></b></i><i><b id="pg3"></b></i></div>
+    <div id="caps"></div>
+    <div class="cue" id="cue"><div data-i="cue">Fais défiler, on monte tout</div><span></span></div>
+    <div class="steps" id="steps"></div>
   </div>
 </section>
 
 <main>
+  <section class="band" id="packs">
+    <div class="wrap">
+      <div class="head"><h2 data-i="packs_t">Les packs</h2><p data-i="packs_p">Tout est pensé pour aller ensemble. Tu paies moins que pièce par pièce.</p></div>
+      <div class="hero-pack" id="heroPack"></div>
+      <div class="grid" id="packGrid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="premium">
+    <div class="wrap prem" id="premBox"></div>
+  </section>
+
+  <section class="band" id="shop">
+    <div class="wrap">
+      <div class="head"><h2 data-i="shop_t">La boutique</h2><p data-i="shop_p">Choisis une catégorie.</p></div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="grid" id="shopGrid"></div>
+    </div>
+  </section>
+
   <section class="band" id="compare">
     <div class="wrap">
-      <div class="head">
-        <h2 data-i="ba_t">Le même mur, six mois plus tard.</h2>
-        <p class="mute" data-i="ba_p">Fais glisser pour comparer.</p>
-      </div>
-      <div class="ba" id="ba">
+      <div class="head"><h2 data-i="ba_t">Le même mur, six mois plus tard.</h2><p class="mute" data-i="ba_p">Fais glisser pour comparer.</p></div>
+      <div class="ba">
         <canvas id="before" width="1500" height="1000"></canvas>
         <canvas id="after" width="1500" height="1000"></canvas>
         <div class="knob" id="knob"></div>
-        <span class="tag l" data-i="ba_before">Sans anneau</span>
-        <span class="tag r" data-i="ba_after">Avec OUTERBULL</span>
-        <input type="range" id="baR" min="0" max="100" value="50" aria-label="Comparer avant et après">
+        <span class="tg l" data-i="ba_before">Sans anneau</span>
+        <span class="tg r" data-i="ba_after">Avec l'anneau OUTERBULL</span>
+        <input type="range" id="baR" min="0" max="100" value="50" aria-label="Comparer">
       </div>
-      <p class="mute" style="margin-top:14px;font-size:14px" data-i="ba_note">Illustration.</p>
+      <p class="mute" style="margin-top:12px;font-size:14px" data-i="ba_note">Illustration.</p>
     </div>
   </section>
 
-  <section class="band" id="buy">
-    <div class="wrap buy">
-      <div class="stage"><canvas id="pv" aria-label="Aperçu 3D du produit"></canvas><small data-i="drag">Rendu 3D, tourne tout seul</small></div>
-      <div>
-        <div class="kick">OUTERBULL</div>
-        <h2 id="pName">L'anneau</h2>
-        <p id="pDesc"></p>
-        <div class="picks" id="picks" role="group" aria-label="Formule"></div>
-        <div class="price"><b id="pPrice">39,99 €</b><s id="pWas"></s><span data-i="vat">TVA incluse</span></div>
-        <div class="opt" id="colOpt"><div><span data-i="buy_color">Couleur</span> : <span id="colName"></span></div><div class="sw" id="sw"></div></div>
-        <div class="opt"><div data-i="buy_qty">Quantité</div>
-          <div class="qty"><button type="button" id="qm" aria-label="-">−</button><output id="qv">1</output><button type="button" id="qp" aria-label="+">+</button></div>
-        </div>
-        <div class="buyrow"><button class="btn" type="button" id="add" data-i="buy_add">Ajouter au panier</button></div>
-        <ul class="perks">
-          <li id="pShip">Livraison suivie en Europe, 6 à 9 jours ouvrés</li>
-          <li class="freeTxt">Livraison offerte dès 50 € d'achat</li>
-          <li id="pWar" hidden data-i="war">Trépied garanti 3 ans</li>
-          <li data-i="buy_ret">14 jours pour changer d'avis</li>
-          <li data-i="buy_pay">Paiement sécurisé</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="specs">
-    <div class="wrap grid">
-      <h2 data-i="spec_t">Fiche technique</h2>
-      <div class="specs2"><div><h3 data-i="spec_ring">L'anneau</h3><dl id="dl"></dl></div><div><h3 data-i="spec_stand">Le trépied pro</h3><dl id="dl2"></dl></div></div>
+  <section class="band" id="ship">
+    <div class="wrap">
+      <div class="head"><h2 data-i="ship_t">Livraison</h2></div>
+      <p class="shipfree" id="shipFree"></p>
+      <div class="shiprows" id="shipRows"></div>
+      <div class="perks"><span data-i="track">Livraison suivie</span><span data-i="ret">14 jours pour changer d'avis</span><span data-i="pay">Paiement sécurisé</span></div>
     </div>
   </section>
 
   <section class="band" id="faq">
-    <div class="wrap grid">
-      <h2 data-i="faq_t">Questions fréquentes</h2>
-      <div id="qa"></div>
-    </div>
+    <div class="wrap fq"><h2 data-i="faq_t">Questions fréquentes</h2><div id="qa"></div></div>
   </section>
 
   <section class="band cta">
-    <h2 data-i="cta_t">Joue autant que tu veux. Ton mur s'en fiche.</h2>
-    <a class="btn" href="#buy"><span data-i="hero_cta">Commander</span> · 39,99 €</a>
+    <h2 data-i="cta_t">Ta première partie commence ici.</h2>
+    <a class="btn" href="#packs"><span data-i="hero_cta">Pack Tout-en-un</span>&nbsp;· <span class="p-all"></span></a>
   </section>
-
   <footer><span data-i="foot">© 2026 OUTERBULL. Site de démonstration.</span><span><span data-i="foot2">Livraison dans toute l'Union européenne</span> · <span class="freeTxt"></span></span></footer>
 </main>
+
+<div id="pd" aria-hidden="true">
+  <div class="sh" id="pdSh"></div>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="pdName">
+    <button class="x" id="pdX" type="button" aria-label="Fermer">✕</button>
+    <div class="img"><img id="pdImg" alt=""><span id="pdTag"></span><small data-i="render">Rendu 3D</small></div>
+    <div class="inf">
+      <h2 id="pdName"></h2>
+      <div class="bigprice"><b id="pdPrice"></b><s id="pdWas"></s><span class="mute" data-i="vat">TVA incluse</span></div>
+      <p id="pdDesc"></p>
+      <ul id="pdItems"></ul>
+      <div class="opt" id="pdOpt"><div><span id="pdOptL"></span> : <span id="pdOptN"></span></div><div class="sw" id="pdSw"></div></div>
+      <div class="opt" id="pdTxtBox"><label for="pdText"><div data-i="text_l">Prénom ou texte à inscrire</div></label><input id="pdText" maxlength="24" autocomplete="off"><small data-i="text_h"></small></div>
+      <div class="qrow"><div class="qty"><button type="button" id="qm" aria-label="-">−</button><output id="qv">1</output><button type="button" id="qp" aria-label="+">+</button></div><button class="btn" type="button" id="pdAdd" data-i="add">Ajouter au panier</button></div>
+      <p class="ship2" id="pdShip"></p>
+      <p class="note" id="pdNote"></p>
+      <div class="up" id="pdUp"><span id="pdUpT"></span><button class="btn sm ghost" type="button" id="pdUpB" data-i="upsell_btn">Ajouter</button></div>
+    </div>
+  </div>
+</div>
 
 <div id="cart" aria-hidden="true">
   <div class="sh" id="cartSh"></div>
@@ -306,7 +372,7 @@ html{scroll-padding-top:104px}
     <div class="rows"><div><span data-i="sub">Sous-total</span><span id="sub">0,00 €</span></div><div><span data-i="ship_line">Livraison</span><span id="shipV">—</span></div></div>
     <div class="tot"><span data-i="cart_total">Total</span><span id="tot">0,00 €</span></div>
     <button class="btn" type="button" id="checkout" data-i="cart_go">Passer commande</button>
-    <p class="note" id="cnote"></p>
+    <p id="cnote"></p>
   </aside>
 </div>
 <div id="toast"></div>
@@ -314,591 +380,7 @@ html{scroll-padding-top:104px}
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script>
-{
-/* ---------- i18n ---------- */
-const T={
-fr:{intro_hint:"Tu es la fléchette. Vise le bull.",skip:"Passer l'intro",nav_prod:"Produit",nav_ba:"Avant / après",nav_spec:"Fiche technique",nav_faq:"Questions",
-hero_k:"Protection murale pour cible de fléchettes",hero_t:"Ton mur ne verra plus jamais une fléchette.",hero_p:"Un anneau en mousse EVA qui entoure ta cible et arrête les tirs ratés. Léger, silencieux, monté en quelques secondes.",hero_cta:"Commander",
-cap1_k:"Montage",cap1_t:"Quatre segments. Aucun outil.",cap1_p:"Les pièces s'emboîtent autour de ta cible, sans vis ni perçage.",
-cap2_k:"Matière",cap2_t:"Une mousse EVA dense.",cap2_p:"Elle encaisse la pointe puis la relâche. Ta fléchette reste intacte, ton mur aussi.",
-cap3_k:"Le tir raté",cap3_t:"Il finit dans la mousse, pas dans le plâtre.",cap3_p:"Une fléchette qui sort de la cible se plante dans l'anneau. Tu la retires et tu rejoues.",
-cue:"Fais défiler pour le monter",ba_t:"Le même mur, six mois plus tard.",ba_p:"Fais glisser pour comparer.",ba_before:"Sans anneau",ba_after:"Avec OUTERBULL",ba_note:"Illustration.",
-drag:"Rendu 3D",buy_t:"L'anneau de protection.",vat:"TVA incluse",buy_color:"Couleur",buy_qty:"Quantité",buy_add:"Ajouter au panier",
-buy_ship:"Livraison suivie offerte en Europe, 6 à 9 jours ouvrés",buy_ret:"14 jours pour changer d'avis",buy_pay:"Paiement sécurisé",
-c_black:"Noir carbone",c_red:"Rouge",c_blue:"Bleu",spec_t:"Fiche technique",
-specs:[["Matière","Mousse EVA haute densité"],["Compatibilité","Cibles standard de 45 cm (18 pouces)"],["Montage","4 segments emboîtables, sans outil"],["Poids","Léger, se manipule d'une main"],["Couleurs","Noir carbone, rouge, bleu"],["Entretien","Un coup de chiffon humide"]],
-faq_t:"Questions fréquentes",
-faq:[["Ça va avec ma cible ?","Oui, si c'est une cible standard de 45 cm de diamètre (18 pouces), le format de compétition."],["Faut-il percer le mur ?","Non. Les segments s'emboîtent autour de la cible déjà accrochée."],["Combien de temps pour la livraison ?","6 à 9 jours ouvrés en Europe, avec un numéro de suivi."],["Et si ça ne me plaît pas ?","Tu as 14 jours après réception pour nous le renvoyer."]],
-cta_t:"Joue autant que tu veux. Ton mur s'en fiche.",foot:"© 2026 OUTERBULL. Site de démonstration.",foot2:"Livraison dans toute l'Union européenne",
-cart_t:"Ton panier",cart_empty:"Ton panier est vide.",cart_total:"Total",cart_go:"Passer commande",cart_rm:"Retirer",cart_note:"Démo : le paiement sera branché sur Shopify.",added:"Ajouté au panier",load:"Chargement"},
-en:{intro_hint:"You are the dart. Aim for the bull.",skip:"Skip intro",nav_prod:"Product",nav_ba:"Before / after",nav_spec:"Specs",nav_faq:"FAQ",
-hero_k:"Wall protection for dartboards",hero_t:"Your wall will never see a dart again.",hero_p:"An EVA foam ring that surrounds your board and stops missed throws. Light, quiet, fitted in seconds.",hero_cta:"Order now",
-cap1_k:"Assembly",cap1_t:"Four segments. No tools.",cap1_p:"The pieces lock together around your board. No screws, no drilling.",
-cap2_k:"Material",cap2_t:"Dense EVA foam.",cap2_p:"It catches the point and lets it go. Your dart stays sharp, and so does your wall.",
-cap3_k:"The missed throw",cap3_t:"It lands in foam, not in plaster.",cap3_p:"A dart that leaves the board sticks in the ring. Pull it out and throw again.",
-cue:"Scroll to assemble it",ba_t:"The same wall, six months later.",ba_p:"Drag to compare.",ba_before:"Without ring",ba_after:"With OUTERBULL",ba_note:"Illustration.",
-drag:"3D render",buy_t:"The protection ring.",vat:"VAT included",buy_color:"Colour",buy_qty:"Quantity",buy_add:"Add to cart",
-buy_ship:"Free tracked shipping in Europe, 6 to 9 working days",buy_ret:"14 days to change your mind",buy_pay:"Secure payment",
-c_black:"Carbon black",c_red:"Red",c_blue:"Blue",spec_t:"Specifications",
-specs:[["Material","High-density EVA foam"],["Fits","Standard 45 cm (18 in) dartboards"],["Assembly","4 interlocking segments, no tools"],["Weight","Light, one-hand handling"],["Colours","Carbon black, red, blue"],["Care","Wipe with a damp cloth"]],
-faq_t:"Questions",
-faq:[["Will it fit my board?","Yes, if it is a standard 45 cm (18 in) board, the competition size."],["Do I need to drill?","No. The segments lock around the board that is already on the wall."],["How long is delivery?","6 to 9 working days in Europe, with tracking."],["What if I don't like it?","You have 14 days after delivery to send it back."]],
-cta_t:"Play as much as you like. Your wall won't mind.",foot:"© 2026 OUTERBULL. Demo site.",foot2:"Shipping across the European Union",
-cart_t:"Your cart",cart_empty:"Your cart is empty.",cart_total:"Total",cart_go:"Checkout",cart_rm:"Remove",cart_note:"Demo: payment will be connected to Shopify.",added:"Added to cart",load:"Loading"},
-de:{intro_hint:"Du bist der Pfeil. Ziel auf das Bull.",skip:"Intro überspringen",nav_prod:"Produkt",nav_ba:"Vorher / nachher",nav_spec:"Technische Daten",nav_faq:"Fragen",
-hero_k:"Wandschutz für Dartscheiben",hero_t:"Deine Wand sieht nie wieder einen Pfeil.",hero_p:"Ein Ring aus EVA-Schaum, der deine Scheibe umschließt und Fehlwürfe stoppt. Leicht, leise, in Sekunden montiert.",hero_cta:"Bestellen",
-cap1_k:"Montage",cap1_t:"Vier Segmente. Kein Werkzeug.",cap1_p:"Die Teile stecken sich um deine Scheibe zusammen. Ohne Schrauben, ohne Bohren.",
-cap2_k:"Material",cap2_t:"Dichter EVA-Schaum.",cap2_p:"Er fängt die Spitze ab und gibt sie wieder frei. Dein Pfeil bleibt heil, deine Wand auch.",
-cap3_k:"Der Fehlwurf",cap3_t:"Er landet im Schaum, nicht im Putz.",cap3_p:"Ein Pfeil neben der Scheibe bleibt im Ring stecken. Rausziehen, weiterwerfen.",
-cue:"Scrollen zum Zusammenbauen",ba_t:"Dieselbe Wand, sechs Monate später.",ba_p:"Zum Vergleichen ziehen.",ba_before:"Ohne Ring",ba_after:"Mit OUTERBULL",ba_note:"Illustration.",
-drag:"3D-Rendering",buy_t:"Der Schutzring.",vat:"inkl. MwSt.",buy_color:"Farbe",buy_qty:"Menge",buy_add:"In den Warenkorb",
-buy_ship:"Kostenloser Versand mit Sendungsverfolgung in Europa, 6 bis 9 Werktage",buy_ret:"14 Tage Widerrufsrecht",buy_pay:"Sichere Zahlung",
-c_black:"Carbonschwarz",c_red:"Rot",c_blue:"Blau",spec_t:"Technische Daten",
-specs:[["Material","Hochdichter EVA-Schaum"],["Passend für","Standard-Dartscheiben 45 cm (18 Zoll)"],["Montage","4 Stecksegmente, ohne Werkzeug"],["Gewicht","Leicht, mit einer Hand zu handhaben"],["Farben","Carbonschwarz, Rot, Blau"],["Pflege","Mit feuchtem Tuch abwischen"]],
-faq_t:"Häufige Fragen",
-faq:[["Passt er auf meine Scheibe?","Ja, wenn es eine Standardscheibe mit 45 cm (18 Zoll) ist, das Turnierformat."],["Muss ich bohren?","Nein. Die Segmente werden um die bereits hängende Scheibe gesteckt."],["Wie lange dauert der Versand?","6 bis 9 Werktage in Europa, mit Sendungsverfolgung."],["Und wenn er mir nicht gefällt?","Du hast 14 Tage nach Erhalt, um ihn zurückzuschicken."]],
-cta_t:"Spiel so viel du willst. Deiner Wand ist es egal.",foot:"© 2026 OUTERBULL. Demo-Seite.",foot2:"Versand in die gesamte EU",
-cart_t:"Dein Warenkorb",cart_empty:"Dein Warenkorb ist leer.",cart_total:"Summe",cart_go:"Zur Kasse",cart_rm:"Entfernen",cart_note:"Demo: Die Zahlung wird über Shopify angebunden.",added:"Zum Warenkorb hinzugefügt",load:"Lädt"},
-es:{intro_hint:"Eres el dardo. Apunta al bull.",skip:"Saltar intro",nav_prod:"Producto",nav_ba:"Antes / después",nav_spec:"Ficha técnica",nav_faq:"Preguntas",
-hero_k:"Protección de pared para dianas",hero_t:"Tu pared no volverá a ver un dardo.",hero_p:"Un anillo de espuma EVA que rodea tu diana y detiene los tiros fallados. Ligero, silencioso, montado en segundos.",hero_cta:"Comprar",
-cap1_k:"Montaje",cap1_t:"Cuatro piezas. Sin herramientas.",cap1_p:"Las piezas encajan alrededor de tu diana, sin tornillos ni taladro.",
-cap2_k:"Material",cap2_t:"Espuma EVA densa.",cap2_p:"Recibe la punta y la suelta. Tu dardo queda intacto y tu pared también.",
-cap3_k:"El tiro fallado",cap3_t:"Acaba en la espuma, no en el yeso.",cap3_p:"Un dardo que se sale de la diana se clava en el anillo. Lo sacas y vuelves a tirar.",
-cue:"Desplázate para montarlo",ba_t:"La misma pared, seis meses después.",ba_p:"Desliza para comparar.",ba_before:"Sin anillo",ba_after:"Con OUTERBULL",ba_note:"Ilustración.",
-drag:"Render 3D",buy_t:"El anillo de protección.",vat:"IVA incluido",buy_color:"Color",buy_qty:"Cantidad",buy_add:"Añadir al carrito",
-buy_ship:"Envío con seguimiento gratis en Europa, de 6 a 9 días laborables",buy_ret:"14 días para cambiar de opinión",buy_pay:"Pago seguro",
-c_black:"Negro carbono",c_red:"Rojo",c_blue:"Azul",spec_t:"Ficha técnica",
-specs:[["Material","Espuma EVA de alta densidad"],["Compatible con","Dianas estándar de 45 cm (18 pulgadas)"],["Montaje","4 piezas encajables, sin herramientas"],["Peso","Ligero, se maneja con una mano"],["Colores","Negro carbono, rojo, azul"],["Limpieza","Con un paño húmedo"]],
-faq_t:"Preguntas frecuentes",
-faq:[["¿Sirve para mi diana?","Sí, si es una diana estándar de 45 cm (18 pulgadas), el formato de competición."],["¿Hay que taladrar?","No. Las piezas encajan alrededor de la diana ya colgada."],["¿Cuánto tarda el envío?","De 6 a 9 días laborables en Europa, con seguimiento."],["¿Y si no me gusta?","Tienes 14 días desde la entrega para devolverlo."]],
-cta_t:"Juega todo lo que quieras. A tu pared le da igual.",foot:"© 2026 OUTERBULL. Sitio de demostración.",foot2:"Envíos a toda la Unión Europea",
-cart_t:"Tu carrito",cart_empty:"Tu carrito está vacío.",cart_total:"Total",cart_go:"Finalizar compra",cart_rm:"Quitar",cart_note:"Demo: el pago se conectará a Shopify.",added:"Añadido al carrito",load:"Cargando"},
-it:{intro_hint:"Sei la freccetta. Mira al bull.",skip:"Salta intro",nav_prod:"Prodotto",nav_ba:"Prima / dopo",nav_spec:"Scheda tecnica",nav_faq:"Domande",
-hero_k:"Protezione murale per bersagli",hero_t:"Il tuo muro non vedrà mai più una freccetta.",hero_p:"Un anello in schiuma EVA che circonda il bersaglio e ferma i tiri sbagliati. Leggero, silenzioso, montato in pochi secondi.",hero_cta:"Ordina",
-cap1_k:"Montaggio",cap1_t:"Quattro segmenti. Zero attrezzi.",cap1_p:"I pezzi si incastrano attorno al bersaglio, senza viti né fori.",
-cap2_k:"Materiale",cap2_t:"Schiuma EVA densa.",cap2_p:"Accoglie la punta e la rilascia. La freccetta resta integra, il muro anche.",
-cap3_k:"Il tiro sbagliato",cap3_t:"Finisce nella schiuma, non nell'intonaco.",cap3_p:"Una freccetta fuori bersaglio si pianta nell'anello. La togli e rilanci.",
-cue:"Scorri per montarlo",ba_t:"Lo stesso muro, sei mesi dopo.",ba_p:"Trascina per confrontare.",ba_before:"Senza anello",ba_after:"Con OUTERBULL",ba_note:"Illustrazione.",
-drag:"Render 3D",buy_t:"L'anello di protezione.",vat:"IVA inclusa",buy_color:"Colore",buy_qty:"Quantità",buy_add:"Aggiungi al carrello",
-buy_ship:"Spedizione tracciata gratuita in Europa, 6–9 giorni lavorativi",buy_ret:"14 giorni per ripensarci",buy_pay:"Pagamento sicuro",
-c_black:"Nero carbonio",c_red:"Rosso",c_blue:"Blu",spec_t:"Scheda tecnica",
-specs:[["Materiale","Schiuma EVA ad alta densità"],["Compatibilità","Bersagli standard da 45 cm (18 pollici)"],["Montaggio","4 segmenti a incastro, senza attrezzi"],["Peso","Leggero, si maneggia con una mano"],["Colori","Nero carbonio, rosso, blu"],["Pulizia","Con un panno umido"]],
-faq_t:"Domande frequenti",
-faq:[["Va bene per il mio bersaglio?","Sì, se è un bersaglio standard da 45 cm (18 pollici), il formato da gara."],["Devo forare il muro?","No. I segmenti si incastrano attorno al bersaglio già appeso."],["Quanto ci mette la spedizione?","Da 6 a 9 giorni lavorativi in Europa, con tracciamento."],["E se non mi piace?","Hai 14 giorni dalla consegna per restituirlo."]],
-cta_t:"Gioca quanto vuoi. Al tuo muro non importa.",foot:"© 2026 OUTERBULL. Sito dimostrativo.",foot2:"Spedizioni in tutta l'Unione europea",
-cart_t:"Il tuo carrello",cart_empty:"Il carrello è vuoto.",cart_total:"Totale",cart_go:"Vai al pagamento",cart_rm:"Rimuovi",cart_note:"Demo: il pagamento sarà collegato a Shopify.",added:"Aggiunto al carrello",load:"Caricamento"},
-nl:{intro_hint:"Jij bent de pijl. Mik op de bull.",skip:"Intro overslaan",nav_prod:"Product",nav_ba:"Voor / na",nav_spec:"Specificaties",nav_faq:"Vragen",
-hero_k:"Muurbescherming voor dartborden",hero_t:"Je muur ziet nooit meer een dartpijl.",hero_p:"Een ring van EVA-schuim rond je bord die misworpen opvangt. Licht, stil en in een paar seconden gemonteerd.",hero_cta:"Bestellen",
-cap1_k:"Montage",cap1_t:"Vier delen. Geen gereedschap.",cap1_p:"De delen klikken rond je bord in elkaar. Geen schroeven, niet boren.",
-cap2_k:"Materiaal",cap2_t:"Dicht EVA-schuim.",cap2_p:"Het vangt de punt op en laat hem weer los. Je pijl blijft heel, je muur ook.",
-cap3_k:"De misworp",cap3_t:"Hij belandt in schuim, niet in je stucwerk.",cap3_p:"Een pijl naast het bord blijft in de ring steken. Eruit trekken en verder gooien.",
-cue:"Scroll om hem te monteren",ba_t:"Dezelfde muur, zes maanden later.",ba_p:"Sleep om te vergelijken.",ba_before:"Zonder ring",ba_after:"Met OUTERBULL",ba_note:"Illustratie.",
-drag:"3D-render",buy_t:"De beschermring.",vat:"Incl. btw",buy_color:"Kleur",buy_qty:"Aantal",buy_add:"In winkelwagen",
-buy_ship:"Gratis verzending met track & trace in Europa, 6 tot 9 werkdagen",buy_ret:"14 dagen bedenktijd",buy_pay:"Veilig betalen",
-c_black:"Carbonzwart",c_red:"Rood",c_blue:"Blauw",spec_t:"Specificaties",
-specs:[["Materiaal","EVA-schuim met hoge dichtheid"],["Past op","Standaard dartborden van 45 cm (18 inch)"],["Montage","4 kliksegmenten, zonder gereedschap"],["Gewicht","Licht, met één hand te hanteren"],["Kleuren","Carbonzwart, rood, blauw"],["Onderhoud","Afnemen met een vochtige doek"]],
-faq_t:"Veelgestelde vragen",
-faq:[["Past hij op mijn bord?","Ja, als het een standaard bord van 45 cm (18 inch) is, het wedstrijdformaat."],["Moet ik boren?","Nee. De delen klikken rond het bord dat al aan de muur hangt."],["Hoe lang duurt de levering?","6 tot 9 werkdagen in Europa, met track & trace."],["En als hij me niet bevalt?","Je hebt 14 dagen na ontvangst om hem terug te sturen."]],
-cta_t:"Speel zoveel je wilt. Je muur vindt het prima.",foot:"© 2026 OUTERBULL. Demosite.",foot2:"Verzending in de hele Europese Unie",
-cart_t:"Je winkelwagen",cart_empty:"Je winkelwagen is leeg.",cart_total:"Totaal",cart_go:"Afrekenen",cart_rm:"Verwijderen",cart_note:"Demo: betaling wordt via Shopify gekoppeld.",added:"Toegevoegd aan winkelwagen",load:"Laden"}
-};
-const T2={
-fr:{nav_shop:"Boutique",p_ring:"L'anneau",p_stand:"Le trépied pro",p_pack:"Pack Pro Stand",d_ring:"L'anneau de protection en mousse EVA, pour cible de 45 cm.",d_stand:"Un trépied en acier réglable de 107 à 160 cm. Ta cible se pose où tu veux, sans percer, et se range dans son sac.",d_pack:"L'anneau, le trépied pro et le kit de fixation murale offert : tout pour jouer dès la livraison.",ship_fast:"Livraison suivie offerte, 4 à 6 jours ouvrés",war:"Trépied garanti 3 ans",save:"{x} d'économie + kit mural offert",spec_ring:"L'anneau",spec_stand:"Le trépied pro",
-specs2:[["Matière","Acier"],["Hauteur","Réglable de 107 à 160 cm"],["Plié","106 cm"],["Fourni avec","Sac de transport et adaptateur pour la cible"],["Garantie","3 ans"]],
-faqx:[["Le trépied, c'est pour qui ?","Pour jouer sans percer : en location, au garage, en terrasse ou en soirée. Il se règle de 107 à 160 cm et se plie à 106 cm."],["Que contient le Pack Pro Stand ?","L'anneau de protection, le trépied pro avec son sac, et un kit de fixation murale offert si tu préfères accrocher ta cible."]]},
-en:{nav_shop:"Shop",p_ring:"The ring",p_stand:"The pro stand",p_pack:"Pro Stand Pack",d_ring:"The EVA foam protection ring for 45 cm boards.",d_stand:"A steel stand, adjustable from 107 to 160 cm. Set your board up anywhere without drilling, then pack it in its bag.",d_pack:"The ring, the pro stand and a free wall-mount kit: everything you need to play on delivery day.",ship_fast:"Free tracked shipping, 4 to 6 working days",war:"3-year warranty on the stand",save:"Save {x} + free wall kit",spec_ring:"The ring",spec_stand:"The pro stand",
-specs2:[["Material","Steel"],["Height","Adjustable from 107 to 160 cm"],["Folded","106 cm"],["Includes","Carry bag and board adapter"],["Warranty","3 years"]],
-faqx:[["Who is the stand for?","For playing without drilling: in a rental, the garage, on the terrace or at a party. It adjusts from 107 to 160 cm and folds to 106 cm."],["What's in the Pro Stand Pack?","The protection ring, the pro stand with its bag, and a free wall-mount kit in case you'd rather hang your board."]]},
-de:{nav_shop:"Shop",p_ring:"Der Ring",p_stand:"Der Profi-Ständer",p_pack:"Pro-Stand-Paket",d_ring:"Der Schutzring aus EVA-Schaum für 45-cm-Scheiben.",d_stand:"Ein Stahlständer, verstellbar von 107 bis 160 cm. Stell deine Scheibe überall auf, ohne zu bohren, und verstau sie in der Tasche.",d_pack:"Der Ring, der Profi-Ständer und ein Wandmontage-Set gratis: alles, um ab Lieferung zu spielen.",ship_fast:"Kostenloser Versand mit Sendungsverfolgung, 4 bis 6 Werktage",war:"3 Jahre Garantie auf den Ständer",save:"{x} gespart + Wandset gratis",spec_ring:"Der Ring",spec_stand:"Der Profi-Ständer",
-specs2:[["Material","Stahl"],["Höhe","Verstellbar von 107 bis 160 cm"],["Zusammengeklappt","106 cm"],["Lieferumfang","Transporttasche und Scheibenadapter"],["Garantie","3 Jahre"]],
-faqx:[["Für wen ist der Ständer?","Zum Spielen ohne Bohren: in der Mietwohnung, in der Garage, auf der Terrasse oder auf der Party. Er lässt sich von 107 bis 160 cm verstellen und auf 106 cm zusammenklappen."],["Was ist im Pro-Stand-Paket?","Der Schutzring, der Profi-Ständer mit Tasche und ein kostenloses Wandmontage-Set, falls du die Scheibe lieber aufhängst."]]},
-es:{nav_shop:"Tienda",p_ring:"El anillo",p_stand:"El trípode pro",p_pack:"Pack Pro Stand",d_ring:"El anillo de protección de espuma EVA para dianas de 45 cm.",d_stand:"Un trípode de acero regulable de 107 a 160 cm. Monta tu diana donde quieras, sin taladrar, y guárdala en su bolsa.",d_pack:"El anillo, el trípode pro y un kit de montaje en pared de regalo: todo para jugar desde el primer día.",ship_fast:"Envío con seguimiento gratis, de 4 a 6 días laborables",war:"Trípode con 3 años de garantía",save:"Ahorras {x} + kit de pared de regalo",spec_ring:"El anillo",spec_stand:"El trípode pro",
-specs2:[["Material","Acero"],["Altura","Regulable de 107 a 160 cm"],["Plegado","106 cm"],["Incluye","Bolsa de transporte y adaptador para la diana"],["Garantía","3 años"]],
-faqx:[["¿Para quién es el trípode?","Para jugar sin taladrar: en un piso de alquiler, en el garaje, en la terraza o en una fiesta. Se regula de 107 a 160 cm y se pliega a 106 cm."],["¿Qué incluye el Pack Pro Stand?","El anillo de protección, el trípode pro con su bolsa y un kit de montaje en pared de regalo por si prefieres colgar la diana."]]},
-it:{nav_shop:"Negozio",p_ring:"L'anello",p_stand:"Il treppiede pro",p_pack:"Pack Pro Stand",d_ring:"L'anello di protezione in schiuma EVA per bersagli da 45 cm.",d_stand:"Un treppiede in acciaio regolabile da 107 a 160 cm. Monti il bersaglio dove vuoi, senza forare, e lo riponi nella sua borsa.",d_pack:"L'anello, il treppiede pro e un kit di fissaggio a muro in omaggio: tutto per giocare appena arriva.",ship_fast:"Spedizione tracciata gratuita, 4–6 giorni lavorativi",war:"Treppiede garantito 3 anni",save:"Risparmi {x} + kit da muro in omaggio",spec_ring:"L'anello",spec_stand:"Il treppiede pro",
-specs2:[["Materiale","Acciaio"],["Altezza","Regolabile da 107 a 160 cm"],["Piegato","106 cm"],["Incluso","Borsa da trasporto e adattatore per il bersaglio"],["Garanzia","3 anni"]],
-faqx:[["Per chi è il treppiede?","Per giocare senza forare: in affitto, in garage, in terrazza o a una festa. Si regola da 107 a 160 cm e si piega a 106 cm."],["Cosa contiene il Pack Pro Stand?","L'anello di protezione, il treppiede pro con la sua borsa e un kit di fissaggio a muro in omaggio, se preferisci appendere il bersaglio."]]},
-nl:{nav_shop:"Winkel",p_ring:"De ring",p_stand:"De pro-standaard",p_pack:"Pro Stand-pakket",d_ring:"De beschermring van EVA-schuim voor borden van 45 cm.",d_stand:"Een stalen standaard, verstelbaar van 107 tot 160 cm. Zet je bord overal neer zonder te boren en berg het op in de tas.",d_pack:"De ring, de pro-standaard en een gratis muurbevestigingsset: alles om meteen te spelen.",ship_fast:"Gratis verzending met track & trace, 4 tot 6 werkdagen",war:"3 jaar garantie op de standaard",save:"{x} voordeel + gratis muurset",spec_ring:"De ring",spec_stand:"De pro-standaard",
-specs2:[["Materiaal","Staal"],["Hoogte","Verstelbaar van 107 tot 160 cm"],["Ingeklapt","106 cm"],["Inclusief","Draagtas en bordadapter"],["Garantie","3 jaar"]],
-faqx:[["Voor wie is de standaard?","Om te spelen zonder te boren: in een huurhuis, de garage, op het terras of op een feestje. Verstelbaar van 107 tot 160 cm, ingeklapt 106 cm."],["Wat zit er in het Pro Stand-pakket?","De beschermring, de pro-standaard met tas en een gratis muurbevestigingsset als je je bord liever ophangt."]]}
-};
-for(const l in T2){const x=T2[l];T[l].faq=T[l].faq.concat(x.faqx);delete x.faqx;Object.assign(T[l],x)}
-
-const T3={
-fr:{buy_ship:"Livraison suivie en Europe, 6 à 9 jours ouvrés",ship_fast:"Livraison suivie, 4 à 6 jours ouvrés",ship_line:"Livraison",ship_free:"Offerte",sub:"Sous-total",more:"Plus que {x} pour la livraison gratuite",got:"La livraison est offerte !",bar:"Livraison offerte dès {y} d'achat",
- faq3:"6 à 9 jours ouvrés pour l'anneau, 4 à 6 jours pour le trépied et le pack, avec un numéro de suivi. Livraison offerte dès 50 € d'achat, 4,99 € en dessous."},
-en:{buy_ship:"Tracked shipping in Europe, 6 to 9 working days",ship_fast:"Tracked shipping, 4 to 6 working days",ship_line:"Shipping",ship_free:"Free",sub:"Subtotal",more:"{x} away from free shipping",got:"Shipping is free!",bar:"Free shipping on orders from {y}",
- faq3:"6 to 9 working days for the ring, 4 to 6 for the stand and the pack, with tracking. Free shipping from €50, €4.99 below that."},
-de:{buy_ship:"Versand mit Sendungsverfolgung in Europa, 6 bis 9 Werktage",ship_fast:"Versand mit Sendungsverfolgung, 4 bis 6 Werktage",ship_line:"Versand",ship_free:"Kostenlos",sub:"Zwischensumme",more:"Noch {x} bis zum kostenlosen Versand",got:"Der Versand ist kostenlos!",bar:"Kostenloser Versand ab {y}",
- faq3:"6 bis 9 Werktage für den Ring, 4 bis 6 für den Ständer und das Paket, mit Sendungsverfolgung. Kostenloser Versand ab 50 €, darunter 4,99 €."},
-es:{buy_ship:"Envío con seguimiento en Europa, de 6 a 9 días laborables",ship_fast:"Envío con seguimiento, de 4 a 6 días laborables",ship_line:"Envío",ship_free:"Gratis",sub:"Subtotal",more:"Te faltan {x} para el envío gratis",got:"¡El envío es gratis!",bar:"Envío gratis a partir de {y}",
- faq3:"De 6 a 9 días laborables para el anillo y de 4 a 6 para el trípode y el pack, con seguimiento. Envío gratis a partir de 50 €; por debajo, 4,99 €."},
-it:{buy_ship:"Spedizione tracciata in Europa, 6–9 giorni lavorativi",ship_fast:"Spedizione tracciata, 4–6 giorni lavorativi",ship_line:"Spedizione",ship_free:"Gratuita",sub:"Subtotale",more:"Ti mancano {x} per la spedizione gratuita",got:"La spedizione è gratuita!",bar:"Spedizione gratuita da {y}",
- faq3:"6–9 giorni lavorativi per l'anello, 4–6 per il treppiede e il pack, con tracciamento. Spedizione gratuita da 50 €, sotto costa 4,99 €."},
-nl:{buy_ship:"Verzending met track & trace in Europa, 6 tot 9 werkdagen",ship_fast:"Verzending met track & trace, 4 tot 6 werkdagen",ship_line:"Verzending",ship_free:"Gratis",sub:"Subtotaal",more:"Nog {x} tot gratis verzending",got:"Verzending is gratis!",bar:"Gratis verzending vanaf {y}",
- faq3:"6 tot 9 werkdagen voor de ring, 4 tot 6 voor de standaard en het pakket, met track & trace. Gratis verzending vanaf € 50, daaronder € 4,99."}
-};
-for(const l in T3){const x=T3[l];T[l].faq=T[l].faq.map((r,i)=>i===2?[r[0],x.faq3]:r);delete x.faq3;Object.assign(T[l],x)}
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let lang=store.get('ob_lang')||(navigator.language||'fr').slice(0,2);
-if(!T[lang])lang='fr';
-const t=k=>T[lang][k]??T.fr[k];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const $=s=>document.querySelector(s);
-const PRICE=39.99,FREE=50,SHIP=4.99;
-const PRODUCTS=[{id:'ring',price:39.99,color:true,ship:'buy_ship'},{id:'stand',price:69.99,color:false,ship:'ship_fast'},{id:'pack',price:99.99,was:109.98,color:true,ship:'ship_fast'}];
-let prod='ring';
-const P_=id=>PRODUCTS.find(x=>x.id===id);
-const fmt=n=>new Intl.NumberFormat(lang==='en'?'en-IE':lang,{style:'currency',currency:'EUR'}).format(n);
-const COLORS=[{id:'black',hex:'#1c1c1f',sw:'#232326'},{id:'red',hex:'#b8141c',sw:'#c41a22'},{id:'blue',hex:'#1546c4',sw:'#1d56dc'}];
-let color='black';
-
-function applyLang(){
-  document.documentElement.lang=lang;$('#lang').value=lang;
-  document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(typeof v==='string')el.textContent=v});
-  document.querySelectorAll('a.btn[href="#buy"]').forEach(a=>{a.lastChild.textContent=' · '+fmt(PRICE)});
-  $('#dl').innerHTML=t('specs').map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('');
-  $('#qa').innerHTML=t('faq').map((r,i)=>`<details${i===0?' open':''}><summary>${esc(r[0])}</summary><p>${esc(r[1])}</p></details>`).join('');
-  $('#sw').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${c.id===color}"><i style="background:${c.sw}"></i>${esc(t('c_'+c.id))}</button>`).join('');
-  $('#colName').textContent=t('c_'+color);
-  $('#dl2').innerHTML=t('specs2').map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('');
-  renderProd();
-  $('#ldTxt')&&($('#ldTxt').textContent=t('load')+'…');
-  document.querySelectorAll('.freeTxt').forEach(el=>el.textContent=t('bar').replace('{y}',new Intl.NumberFormat(lang==='en'?'en-IE':lang,{style:'currency',currency:'EUR',maximumFractionDigits:0,minimumFractionDigits:0}).format(FREE)));
-  renderCart();
-}
-$('#lang').addEventListener('change',e=>{lang=e.target.value;store.set('ob_lang',lang);applyLang()});
-
-/* ---------- products ---------- */
-function renderProd(){
-  const p=P_(prod);
-  $('#pName').textContent=t('p_'+prod);
-  $('#pDesc').textContent=t('d_'+prod);
-  $('#picks').innerHTML=PRODUCTS.map(x=>`<button type="button" data-p="${x.id}" aria-pressed="${x.id===prod}">${x.was?`<em>−${esc(fmt(x.was-x.price))}</em>`:''}<b>${esc(t('p_'+x.id))}</b><span>${esc(fmt(x.price))}</span></button>`).join('');
-  $('#pPrice').textContent=fmt(p.price);
-  $('#pWas').textContent=p.was?fmt(p.was):'';
-  $('#colOpt').hidden=!p.color;
-  $('#pShip').textContent=t(p.ship);
-  $('#pWar').hidden=prod==='ring';
-  window.__pv&&window.__pv(prod);
-}
-function setProd(id){prod=id;renderProd()}
-$('#picks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setProd(b.dataset.p)});
-
-/* ---------- cart ---------- */
-let cart={};try{cart=JSON.parse(store.get('ob_cart')||'{}')||{}}catch(e){cart={}}
-for(const k of Object.keys(cart)){if(COLORS.some(c=>c.id===k)){cart['ring:'+k]=(cart['ring:'+k]||0)+cart[k];delete cart[k]}}
-const lineOk=k=>{const [id,c]=k.split(':');const p=P_(id);return p&&(p.color?COLORS.some(x=>x.id===c):!c)};
-let qty=1;
-function renderCart(){
-  const ids=Object.keys(cart).filter(k=>cart[k]>0&&lineOk(k));
-  const n=ids.reduce((s,k)=>s+cart[k],0);
-  const sum=ids.reduce((s,k)=>s+cart[k]*P_(k.split(':')[0]).price,0);
-  $('#cartN').textContent=n;
-  $('#lines').innerHTML=ids.length?ids.map(k=>{const [id,ck]=k.split(':');const p=P_(id);const c=COLORS.find(x=>x.id===ck);return `<div class="ln"><i style="color:${c?c.sw:'#555'}"></i><div><b>${esc(t('p_'+id))}</b><small>${c?esc(t('c_'+ck))+' · ':''}${cart[k]} × ${esc(fmt(p.price))}</small></div><button class="rm" type="button" data-rm="${k}">${esc(t('cart_rm'))}</button></div>`}).join(''):`<p class="mute">${esc(t('cart_empty'))}</p>`;
-  const ship=n===0||sum>=FREE?0:SHIP;
-  $('#sub').textContent=fmt(sum);
-  $('#shipV').textContent=n===0?'—':ship?fmt(ship):t('ship_free');
-  $('#tot').textContent=fmt(sum+ship);
-  const box=$('#shipBox');box.hidden=n===0;box.classList.toggle('ok',sum>=FREE);
-  $('#shipMsg').textContent=sum>=FREE?t('got'):t('more').replace('{x}',fmt(FREE-sum));
-  $('#shipFill').style.width=Math.min(100,sum/FREE*100)+'%';
-  store.set('ob_cart',JSON.stringify(cart));
-}
-const cartEl=$('#cart');
-const openCart=o=>{cartEl.classList.toggle('on',o);cartEl.setAttribute('aria-hidden',!o);if(!o)$('#cnote').textContent=''};
-$('#cartBtn').addEventListener('click',()=>openCart(true));
-$('#cartX').addEventListener('click',()=>openCart(false));
-$('#cartSh').addEventListener('click',()=>openCart(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false)});
-$('#lines').addEventListener('click',e=>{const k=e.target.dataset.rm;if(k){delete cart[k];renderCart()}});
-$('#checkout').addEventListener('click',()=>{$('#cnote').textContent=t('cart_note')});
-$('#qm').addEventListener('click',()=>{qty=Math.max(1,qty-1);$('#qv').textContent=qty});
-$('#qp').addEventListener('click',()=>{qty=Math.min(20,qty+1);$('#qv').textContent=qty});
-let toastT;
-const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),1800)};
-$('#add').addEventListener('click',()=>{const k=P_(prod).color?prod+':'+color:prod;cart[k]=(cart[k]||0)+qty;renderCart();toast(t('added'));setTimeout(()=>openCart(true),350)});
-$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(window.__setColor)window.__setColor(b.dataset.c);else{color=b.dataset.c;applyLang()}});
-
-/* ---------- dartboard texture ---------- */
-const NUM=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
-function boardCanvas(S){
-  const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
-  const C=S/2,k=C/225.5,rad=d=>d*Math.PI/180;
-  g.fillStyle='#0d0d0d';g.beginPath();g.arc(C,C,C,0,7);g.fill();
-  const BK='#141414',CR='#e8dcc0',RD='#c8202a',GR='#178048';
-  const ring=(r0,r1,a0,a1,col)=>{g.fillStyle=col;g.beginPath();g.arc(C,C,r1*k,a0,a1);g.arc(C,C,r0*k,a1,a0,true);g.closePath();g.fill()};
-  for(let i=0;i<20;i++){
-    const a0=rad(-90+i*18-9),a1=rad(-90+i*18+9),ev=i%2===0;
-    ring(162,170,a0,a1,ev?RD:GR);ring(107,162,a0,a1,ev?BK:CR);ring(99,107,a0,a1,ev?RD:GR);ring(15.9,99,a0,a1,ev?BK:CR);
-  }
-  g.fillStyle=GR;g.beginPath();g.arc(C,C,15.9*k,0,7);g.fill();
-  g.fillStyle=RD;g.beginPath();g.arc(C,C,6.35*k,0,7);g.fill();
-  // sisal fibres
-  const img=g.getImageData(0,0,S,S),d=img.data;
-  for(let p=0;p<d.length;p+=4){const n=(Math.random()-.5)*34;d[p]+=n;d[p+1]+=n;d[p+2]+=n}
-  g.putImageData(img,0,0);
-  // wires
-  g.strokeStyle='#cfcfcf';g.lineWidth=Math.max(1.5,S/900);
-  [6.35,15.9,99,107,162,170].forEach(r=>{g.beginPath();g.arc(C,C,r*k,0,7);g.stroke()});
-  for(let i=0;i<20;i++){const a=rad(-90+i*18-9);g.beginPath();g.moveTo(C+Math.cos(a)*15.9*k,C+Math.sin(a)*15.9*k);g.lineTo(C+Math.cos(a)*170*k,C+Math.sin(a)*170*k);g.stroke()}
-  // numbers
-  g.fillStyle='#f1ece0';g.textAlign='center';g.textBaseline='middle';
-  g.font=`800 ${Math.round(26*k)}px Archivo, Arial, sans-serif`;
-  NUM.forEach((n,i)=>{const a=rad(-90+i*18);g.fillText(n,C+Math.cos(a)*196*k,C+Math.sin(a)*196*k)});
-  g.strokeStyle='#888';g.lineWidth=S/500;g.beginPath();g.arc(C,C,222*k,0,7);g.stroke();
-  return c;
-}
-function noiseCanvas(S,base,amp){
-  const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
-  const img=g.createImageData(S,S),d=img.data;
-  for(let p=0;p<d.length;p+=4){const v=base+(Math.random()-.5)*amp;d[p]=d[p+1]=d[p+2]=v;d[p+3]=255}
-  g.putImageData(img,0,0);
-  for(let i=0;i<S*1.2;i++){g.fillStyle=`rgba(0,0,0,${Math.random()*.35})`;g.beginPath();g.arc(Math.random()*S,Math.random()*S,Math.random()*1.6+.4,0,7);g.fill()}
-  return c;
-}
-
-/* ---------- before / after ---------- */
-function drawWall(cv,after){
-  const g=cv.getContext('2d'),W=cv.width,H=cv.height,cx=W/2,cy=H/2,R=H*.27;
-  const grd=g.createRadialGradient(cx,cy*.8,50,cx,cy,W*.7);grd.addColorStop(0,'#e7e1d6');grd.addColorStop(1,'#9d978c');
-  g.fillStyle=grd;g.fillRect(0,0,W,H);
-  const img=g.getImageData(0,0,W,H),d=img.data;for(let p=0;p<d.length;p+=4){const n=(Math.random()-.5)*16;d[p]+=n;d[p+1]+=n;d[p+2]+=n}g.putImageData(img,0,0);
-  // seeded random
-  let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
-  if(!after){
-    for(let i=0;i<170;i++){const a=rnd()*7,r=R*(1.04+Math.pow(rnd(),1.8)*1.15);const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*1.02+R*.08;
-      const z=2+rnd()*3.2;g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.arc(x+1,y+1.5,z+1.6,0,7);g.fill();
-      g.fillStyle='#3a332c';g.beginPath();g.ellipse(x,y,z,z*.8,rnd()*3,0,7);g.fill();
-      if(rnd()<.18){g.fillStyle='rgba(120,105,90,.35)';g.beginPath();g.ellipse(x+3,y+3,z*3,z*2,rnd()*3,0,7);g.fill()}}
-    for(let i=0;i<5;i++){const a=rnd()*7,r=R*1.25;g.strokeStyle='rgba(70,60,50,.35)';g.lineWidth=2;g.beginPath();g.moveTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);g.lineTo(cx+Math.cos(a)*(r+30),cy+Math.sin(a)*(r+18));g.stroke()}
-  }else{
-    const RO=R*1.58,col=COLORS.find(c=>c.id===color).hex;
-    g.save();g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=40;g.shadowOffsetY=18;g.fillStyle=col;g.beginPath();g.arc(cx,cy,RO,0,7);g.fill();g.restore();
-    const rg=g.createRadialGradient(cx-RO*.3,cy-RO*.4,R,cx,cy,RO);rg.addColorStop(0,'rgba(255,255,255,.14)');rg.addColorStop(1,'rgba(0,0,0,.25)');
-    g.fillStyle=rg;g.beginPath();g.arc(cx,cy,RO,0,7);g.fill();
-    g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=3;for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;g.beginPath();g.moveTo(cx+Math.cos(a)*R*1.02,cy+Math.sin(a)*R*1.02);g.lineTo(cx+Math.cos(a)*RO,cy+Math.sin(a)*RO);g.stroke()}
-    for(let i=0;i<26;i++){const a=rnd()*7,r=R*(1.08+rnd()*.45);g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,1.6,0,7);g.fill()}
-  }
-  g.save();g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=30;g.shadowOffsetY=12;g.drawImage(BOARD2D,cx-R,cy-R,R*2,R*2);g.restore();
-}
-const BOARD2D=boardCanvas(900);
-function drawBA(){drawWall($('#before'),false);drawWall($('#after'),true)}
-const setBA=v=>{$('#after').style.clipPath=`inset(0 0 0 ${v}%)`;$('#knob').style.left=v+'%'};
-$('#baR').addEventListener('input',e=>setBA(e.target.value));
-
-applyLang();
-drawBA();
-
-/* ---------- 3D ---------- */
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ok=!!window.THREE;
-const hideLoader=()=>{const l=$('#loader');if(l){l.style.opacity=0;setTimeout(()=>l.remove(),450)}};
-if(!ok){hideLoader();document.body.classList.remove('lock');$('#intro').remove();$('#skip').remove()}
-else{
-const R3=THREE;
-if(R3.ColorManagement)R3.ColorManagement.legacyMode=false;
-const BR=2.255,RIN=2.28,ROUT=3.55,DEP=0.3;
-const evaBump=new R3.CanvasTexture(noiseCanvas(512,128,90));evaBump.wrapS=evaBump.wrapT=R3.RepeatWrapping;evaBump.repeat.set(3,3);
-const evaMat=new R3.MeshStandardMaterial({color:COLORS[0].hex,roughness:.82,metalness:0,bumpMap:evaBump,bumpScale:.012,envMapIntensity:.6});
-const boardTex=new R3.CanvasTexture(boardCanvas(2048));boardTex.encoding=R3.sRGBEncoding;boardTex.anisotropy=8;
-const boardMat=new R3.MeshStandardMaterial({map:boardTex,roughness:.92,metalness:0,envMapIntensity:.3});
-const sideMat=new R3.MeshStandardMaterial({color:0x111111,roughness:.7,metalness:.2});
-const steel=new R3.MeshStandardMaterial({color:0xd9dde2,metalness:1,roughness:.18});
-const tung=new R3.MeshStandardMaterial({color:0x8d939b,metalness:1,roughness:.32});
-const shaftMat=new R3.MeshStandardMaterial({color:0x111111,metalness:.3,roughness:.35});
-
-// geometry
-const segGeo=[];
-{const gap=.014;for(let i=0;i<4;i++){
-  const a0=Math.PI/4+i*Math.PI/2+gap,a1=Math.PI/4+(i+1)*Math.PI/2-gap;
-  const sh=new R3.Shape();sh.absarc(0,0,ROUT,a0,a1,false);sh.absarc(0,0,RIN,a1,a0,true);sh.closePath();
-  const g=new R3.ExtrudeGeometry(sh,{depth:DEP,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:4,curveSegments:72});
-  g.translate(0,0,-DEP+.01);segGeo.push({g,mid:(a0+a1)/2});
-}}
-const boardFace=new R3.CircleGeometry(BR,96);
-const boardBody=new R3.CylinderGeometry(BR,BR,.38,96);boardBody.rotateX(Math.PI/2);boardBody.translate(0,0,-.19);
-
-function dartGeo(){
-  const g=new R3.Group();
-  const lathe=(pts,mat)=>{const geo=new R3.LatheGeometry(pts.map(p=>new R3.Vector2(p[0],p[1])),28);geo.rotateX(Math.PI/2);const m=new R3.Mesh(geo,mat);m.castShadow=true;g.add(m);return m};
-  lathe([[0,0],[.008,.02],[.014,.1],[.016,.3],[.02,.32]],steel);
-  const bp=[[.02,.32],[.03,.34]];for(let z=.36;z<.8;z+=.03){bp.push([.036,z],[.031,z+.015])}bp.push([.036,.8],[.02,.84]);
-  lathe(bp,tung);
-  lathe([[.02,.84],[.022,.86],[.018,1.2],[.024,1.22],[0,1.23]],shaftMat);
-  const fc=document.createElement('canvas');fc.width=fc.height=256;const fg=fc.getContext('2d');
-  fg.fillStyle='#e3262f';fg.fillRect(0,0,256,256);fg.fillStyle='#f2ecdf';fg.beginPath();fg.moveTo(0,256);fg.lineTo(256,256);fg.lineTo(128,60);fg.fill();
-  fg.fillStyle='#111';fg.font='900 54px Archivo, Arial';fg.textAlign='center';fg.fillText('OB',128,215);
-  const ft=new R3.CanvasTexture(fc);ft.encoding=R3.sRGBEncoding;
-  const fm=new R3.MeshStandardMaterial({map:ft,side:R3.DoubleSide,roughness:.5});
-  const fs=new R3.Shape();fs.moveTo(0,0);fs.lineTo(.16,.18);fs.lineTo(.16,.36);fs.lineTo(0,.36);fs.lineTo(-.16,.36);fs.lineTo(-.16,.18);fs.closePath();
-  const fgeo=new R3.ShapeGeometry(fs);
-  // UV fix
-  const uv=fgeo.attributes.uv,pos=fgeo.attributes.position;for(let i=0;i<uv.count;i++){uv.setXY(i,(pos.getX(i)+.16)/.32,pos.getY(i)/.36)}
-  fgeo.rotateX(Math.PI/2);fgeo.translate(0,0,.94);
-  for(let i=0;i<2;i++){const m=new R3.Mesh(fgeo,fm);m.rotation.z=i*Math.PI/2;m.castShadow=true;g.add(m)}
-  return g;
-}
-function envFor(renderer){
-  const pm=new R3.PMREMGenerator(renderer);const es=new R3.Scene();
-  es.add(new R3.Mesh(new R3.BoxGeometry(30,30,30),new R3.MeshBasicMaterial({color:0x0b0b0c,side:R3.BackSide})));
-  const pane=(w,h,x,y,z,c)=>{const m=new R3.Mesh(new R3.PlaneGeometry(w,h),new R3.MeshBasicMaterial({color:c,side:R3.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
-  pane(10,4,-6,8,6,0xffffff);pane(6,6,9,2,-4,0xffd9c0);pane(4,10,-10,0,-2,0x8899aa);
-  const tx=pm.fromScene(es,.03).texture;pm.dispose();return tx;
-}
-function buildProduct(withShadows){
-  const root=new R3.Group();
-  const face=new R3.Mesh(boardFace,boardMat);face.position.z=.002;face.receiveShadow=withShadows;root.add(face);
-  const body=new R3.Mesh(boardBody,sideMat);body.castShadow=withShadows;root.add(body);
-  const segs=segGeo.map(s=>{const m=new R3.Mesh(s.g,evaMat);m.castShadow=m.receiveShadow=withShadows;root.add(m);return m});
-  return {root,segs};
-}
-
-// main renderer
-const cv=$('#gl');
-const R=new R3.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'});
-R.setPixelRatio(Math.min(devicePixelRatio,1.5));
-R.outputEncoding=R3.sRGBEncoding;R.toneMapping=R3.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
-R.shadowMap.enabled=true;R.shadowMap.type=R3.PCFSoftShadowMap;
-const S=new R3.Scene();S.background=new R3.Color(0x0c0c0d);S.fog=new R3.Fog(0x0c0c0d,18,46);
-S.environment=envFor(R);
-const cam=new R3.PerspectiveCamera(40,1,.05,120);S.add(cam);
-const wallTex=new R3.CanvasTexture(noiseCanvas(512,120,40));wallTex.wrapS=wallTex.wrapT=R3.RepeatWrapping;wallTex.repeat.set(10,10);
-const wall=new R3.Mesh(new R3.PlaneGeometry(90,60),new R3.MeshStandardMaterial({color:0x2a2827,roughness:1,bumpMap:wallTex,bumpScale:.02}));
-wall.position.z=-.4;wall.receiveShadow=true;S.add(wall);
-S.add(new R3.HemisphereLight(0xfff3e0,0x080808,.35));
-const key=new R3.SpotLight(0xfff1e0,2.2,60,.42,.75,1);key.position.set(-5,7,11);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.0004;key.shadow.radius=6;S.add(key);
-const rim=new R3.DirectionalLight(0xff6a55,.7);rim.position.set(8,-2,3);S.add(rim);
-const fill=new R3.DirectionalLight(0x9fb4ff,.25);fill.position.set(-8,-3,6);S.add(fill);
-const P=buildProduct(true);S.add(P.root);
-const pov=dartGeo();pov.position.set(.1,-.16,-1.7);pov.rotation.set(-.06,.05,0);cam.add(pov);
-const darts=[0,1,2].map(()=>{const d=dartGeo();d.visible=false;S.add(d);return d});
-// targets: [x,y,tiltX,tiltY]
-const DT=[[.04,.06,.32,-.28],[.02,1.03,.25,.3],[2.55,-1.9,.38,.42]];
-const segPose=segGeo.map((s,i)=>{const d=new R3.Vector3(Math.cos(s.mid),Math.sin(s.mid),0);return{dir:d,rx:(i%2?1:-1)*(.35+i*.08),ry:(i<2?1:-1)*(.45-i*.06),rz:(i-1.5)*.35,z:1.1+i*.25}});
-
-let W=1,H=1,mode='intro',storyP=0;
-function resize(){
-  W=innerWidth;H=innerHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
-}
-addEventListener('resize',resize);resize();
-const wide=()=>W>760;
-const smooth=x=>x*x*(3-2*x);
-const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-const rng=(p,a,b)=>cl((p-a)/(b-a));
-const ease=x=>x<.5?4*x*x*x:1-((-2*x+2)**3)/2;
-
-function poseStory(p,time){
-  // camera framing
-  const asp=W/H;
-  const need=wide()?7.6:8.0;
-  let d=Math.max(10.5,need/(2*Math.tan(20*Math.PI/180)*Math.min(asp,1.6)));
-  if(!wide())d=Math.max(d,need/(2*Math.tan(20*Math.PI/180)*asp));
-  // orbit
-  const o=smooth(rng(p,.5,.6))-smooth(rng(p,.68,.76));
-  const o2=smooth(rng(p,.76,.84));
-  const ang=o*.95-o2*.38,el=o*.18+o2*.12;
-  const dz=d*(1-o*.25);
-  cam.position.set(Math.sin(ang)*dz,Math.sin(el)*dz+.1,Math.cos(ang)*dz);
-  cam.lookAt(0,0,0);
-  if(wide())cam.setViewOffset(W,H,-W*.2,0,W,H);else cam.setViewOffset(W,H,0,H*.17,W,H);
-  // segments, smooth eased assembly
-  const ta=rng(p,.1,.48);
-  P.segs.forEach((m,i)=>{
-    const k=cl((ta-i*.17)/.49);
-    const e=1-ease(k);
-    const sp=segPose[i];
-    const bob=reduce?0:Math.sin(time*1.1+i*1.7)*.12*e;
-    m.position.set(sp.dir.x*1.5*e,sp.dir.y*1.5*e+bob,sp.z*e);
-    m.rotation.set(sp.rx*e+(reduce?0:Math.sin(time*.6+i)*.15*e),sp.ry*e,sp.rz*e);
-  });
-  // darts
-  darts.forEach((dt,j)=>{
-    const k=rng(p,.78+j*.055,.83+j*.055);const q=1-(1-k)**3;
-    dt.visible=k>0;
-    const [x,y,tx,ty]=DT[j];const zSurf=j===2?.06:0;const e=1-q;
-    dt.position.set(x+e*(-1.5+j),y+e*(1.2),zSurf-.12+e*9);
-    dt.rotation.set(tx+e*.3,ty-e*.2,j*.9+e*4);
-  });
-}
-
-// intro
-const IN={k:0,shake:0};
-function poseIntro(time){
-  cam.clearViewOffset();
-  const k=IN.k,ease=k*k*k;
-  const z=24-23.4*ease;
-  const w=(1-k);
-  cam.fov=40+ease*28;cam.updateProjectionMatrix();
-  const sx=(Math.random()-.5)*IN.shake,sy=(Math.random()-.5)*IN.shake;
-  cam.position.set(Math.sin(time*2.2)*.35*w+sx,.25*w+Math.cos(time*1.7)*.2*w+sy,z);
-  cam.lookAt(0,0,0);cam.rotateZ(k*1.4);
-  P.segs.forEach(m=>{m.visible=false});
-  pov.visible=k<.9;
-}
-let raf=0,last=0,visible=true,sp=0,fa=.016,fc=0;
-function loop(ms){
-  raf=requestAnimationFrame(loop);
-  const time=ms/1000;
-  if(mode==='intro')poseIntro(time);
-  else{
-    const dt=Math.min(.1,(ms-last)/1000);
-    sp+=(storyP-sp)*(1-Math.exp(-dt*7));
-    if(!visible)return;poseStory(sp,time);
-    // adaptive resolution: drop pixel ratio if frames are slow
-    if(dt>0){fa=fa*.95+dt*.05;fc++;if(fc>90&&fa>.024&&R.getPixelRatio()>1){R.setPixelRatio(Math.max(1,R.getPixelRatio()-.25));resize();fc=0}}
-  }
-  last=ms;
-  R.render(S,cam);
-}
-
-// story scroll
-const story=$('#story'),progEl=document.querySelector('.prog');
-const panels=[['#hero',-1,.09],['#cap1',.13,.47],['#cap2',.5,.75],['#cap3',.78,1.01]];
-function onScroll(){
-  const r=story.getBoundingClientRect();
-  storyP=cl(-r.top/(r.height-innerHeight));
-  visible=r.bottom>0;
-  cv.style.opacity=r.bottom<innerHeight*.35?0:1;
-  if(mode!=='story')return;
-  panels.forEach(([s,a,b])=>$(s).classList.toggle('off',!(storyP>=a&&storyP<b)));
-  $('#cue').style.opacity=storyP<.05?1:0;
-  progEl.style.opacity=storyP>.99?0:1;
-  $('#pg1').style.transform=`scaleX(${rng(storyP,.1,.48)})`;
-  $('#pg2').style.transform=`scaleX(${rng(storyP,.5,.76)})`;
-  $('#pg3').style.transform=`scaleX(${rng(storyP,.78,.98)})`;
-}
-addEventListener('scroll',onScroll,{passive:true});
-
-let lenis=null;
-if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.08,smoothWheel:true,wheelMultiplier:.9,touchMultiplier:1.2});lenis.on('scroll',onScroll);
-  const lr=tm=>{lenis.raf(tm);requestAnimationFrame(lr)};requestAnimationFrame(lr);lenis.stop();}
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();if(lenis)lenis.scrollTo(el,{duration:1.4});else el.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
-
-const ov=$('#intro'),q=s=>ov.querySelector(s);
-let done=false;
-function finishIntro(){
-  if(done)return;done=true;
-  if(tl)tl.kill();
-  mode='story';pov.visible=false;P.segs.forEach(m=>m.visible=true);cam.fov=40;cam.updateProjectionMatrix();
-  document.body.classList.remove('lock');lenis&&lenis.start();
-  $('#skip').remove();onScroll();sp=storyP;
-  if(window.gsap&&!reduce){
-    gsap.to(ov,{opacity:0,duration:.8,ease:'power2.out',onComplete:()=>ov.remove()});
-    gsap.from('#hero>*',{y:40,opacity:0,duration:.9,stagger:.08,ease:'power3.out',delay:.1});
-    gsap.from(['#hdr','#shipbar'],{y:-30,opacity:0,duration:.8,delay:.2});
-  }else ov.remove();
-}
-$('#skip').addEventListener('click',finishIntro);
-
-let tl=null;
-function startIntro(){
-  hideLoader();resize();
-  requestAnimationFrame(loop);
-  if(reduce||!window.gsap){finishIntro();return}
-  $('#hdr').style.opacity=0;
-  tl=gsap.timeline({onComplete:finishIntro});
-  tl.to(q('.brand'),{opacity:1,y:0,duration:.6,ease:'power2.out'},0)
-    .to(q('.hint'),{opacity:1,duration:.5},.3)
-    .to(q('.brand'),{opacity:0,duration:.3},1.4)
-    .to(q('.hint'),{opacity:0,duration:.3},1.4)
-    .to(IN,{k:1,duration:1.35,ease:'none'},1.5)
-    .to(q('.speed'),{opacity:1,duration:.9,ease:'power2.in'},1.7)
-    .set(IN,{shake:.12},2.85)
-    .to(q('.flash'),{opacity:.95,duration:.06},2.85)
-    .set(q('.speed'),{opacity:0},2.9)
-    .fromTo(q('.bim'),{opacity:1,scale:2.2},{scale:1,duration:.35,ease:'back.out(3)'},2.88)
-    .to(q('.flash'),{opacity:0,duration:.35},2.92)
-    .to(IN,{shake:0,duration:.4},2.95)
-    .to(q('.bim'),{opacity:0,scale:.9,duration:.3},3.45)
-    .to(q('.black'),{opacity:1,duration:.3},3.45)
-    .add(()=>{$('#hdr').style.opacity=''},3.8);
-}
-// wait for fonts so canvas numbers use Archivo, then rebuild board texture
-const ready=()=>{boardTex.image=boardCanvas(2048);boardTex.needsUpdate=true;drawBA();startIntro()};
-(document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(ready);
-
-// colour
-function setColor(id){
-  color=id;const c=COLORS.find(x=>x.id===id);
-  if(window.gsap){const to=new R3.Color(c.hex);gsap.to(evaMat.color,{r:to.r,g:to.g,b:to.b,duration:.5})}else evaMat.color.set(c.hex);
-  document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===id));
-  $('#colName').textContent=t('c_'+id);drawWall($('#after'),true);
-}
-window.__setColor=setColor;
-
-// product viewer
-const pv=$('#pv');
-const R2=new R3.WebGLRenderer({canvas:pv,antialias:true,alpha:true});
-R2.setPixelRatio(Math.min(devicePixelRatio,1.5));R2.outputEncoding=R3.sRGBEncoding;R2.toneMapping=R3.ACESFilmicToneMapping;
-const S2=new R3.Scene();S2.environment=envFor(R2);
-const c2=new R3.PerspectiveCamera(32,1,.1,160);c2.position.set(0,0,15);
-S2.add(new R3.HemisphereLight(0xffffff,0x111111,.5));
-const k2=new R3.DirectionalLight(0xfff1e0,1.6);k2.position.set(-4,6,8);S2.add(k2);
-const r2=new R3.DirectionalLight(0xff6a55,.8);r2.position.set(6,-3,-2);S2.add(r2);
-const P2=buildProduct(false);S2.add(P2.root);
-const d2=dartGeo();d2.position.set(2.7,-1.75,-.06);d2.rotation.set(.55,.5,.6);P2.root.add(d2);
-// tripod (pro stand), board centre at origin, feet on the floor ~17.6 below
-const stand=new R3.Group();
-{
-  const steelBk=new R3.MeshStandardMaterial({color:0x1b1b1d,metalness:.75,roughness:.36,envMapIntensity:.9});
-  const chrome=new R3.MeshStandardMaterial({color:0xcfd3d8,metalness:1,roughness:.2});
-  const rubber=new R3.MeshStandardMaterial({color:0x0c0c0c,roughness:.9});
-  const Z=-.75,HUB=-12,FL=-17.6;
-  const rod=(a,b,r,mat)=>{const d=new R3.Vector3().subVectors(b,a);const m=new R3.Mesh(new R3.CylinderGeometry(r,r,d.length(),20),mat);m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new R3.Vector3(0,1,0),d.normalize());stand.add(m);return m};
-  const V=(x,y,z)=>new R3.Vector3(x,y,z);
-  rod(V(0,-.2,Z),V(0,-7,Z),.13,chrome);            // inner tube (adjustable)
-  rod(V(0,-6.6,Z),V(0,HUB-.6,Z),.19,steelBk);      // outer tube
-  const clamp=new R3.Mesh(new R3.CylinderGeometry(.27,.27,.55,24),steelBk);clamp.position.set(0,-6.8,Z);stand.add(clamp);
-  rod(V(0,-6.8,Z),V(.7,-6.8,Z+.25),.06,steelBk);
-  const knob=new R3.Mesh(new R3.SphereGeometry(.2,20,14),rubber);knob.position.set(.75,-6.8,Z+.27);stand.add(knob);
-  const hub=new R3.Mesh(new R3.CylinderGeometry(.3,.3,.6,24),steelBk);hub.position.set(0,HUB,Z);stand.add(hub);
-  const plate=new R3.Mesh(new R3.BoxGeometry(1.5,1.5,.12),steelBk);plate.position.set(0,0,-.44);stand.add(plate);
-  rod(V(0,0,-.44),V(0,-.4,Z),.12,steelBk);
-  for(let i=0;i<3;i++){
-    const a=Math.PI/2+i*Math.PI*2/3,fx=Math.cos(a)*4.2,fz=Z+Math.sin(a)*4.2;
-    const top=V(0,HUB,Z),foot=V(fx,FL+.15,fz);
-    rod(top,foot,.1,steelBk);
-    rod(V(0,HUB-2.6,Z),V(fx*.5,(HUB+FL)/2,Z+(fz-Z)*.5),.06,steelBk);
-    const f=new R3.Mesh(new R3.CylinderGeometry(.2,.24,.3,16),rubber);f.position.set(fx,FL+.15,fz);stand.add(f);
-  }
-  const sc=document.createElement('canvas');sc.width=sc.height=128;const sg=sc.getContext('2d');const gr=sg.createRadialGradient(64,64,4,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');sg.fillStyle=gr;sg.fillRect(0,0,128,128);
-  const sh=new R3.Mesh(new R3.PlaneGeometry(11,11),new R3.MeshBasicMaterial({map:new R3.CanvasTexture(sc),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set(0,FL+.01,Z);stand.add(sh);
-}
-P2.root.add(stand);
-const VIEW={ring:{ty:0,d:15,pitch:-.25,amp:.75},stand:{ty:-7,d:40,pitch:-.04,amp:.7},pack:{ty:-7,d:40,pitch:-.04,amp:.7}};
-const cv2={ty:0,d:15,pitch:-.25,amp:.75};
-function showProd(id){
-  const ring=id!=='stand',st=id!=='ring';
-  P2.segs.forEach(m=>m.visible=ring);d2.visible=ring;stand.visible=st;
-  curView=VIEW[id];
-}
-let curView=VIEW.ring;
-window.__pv=showProd;showProd(prod);
-let pvOn=false;
-const io=new IntersectionObserver(es=>{pvOn=es[0].isIntersecting},{rootMargin:'100px'});io.observe(pv);
-let drag=null,yaw=0,pitch=0,vy=.35;
-pv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};pv.setPointerCapture(e.pointerId)});
-pv.addEventListener('pointermove',e=>{if(!drag)return;vy=0;yaw+=(e.clientX-drag.x)*.008;pitch=cl(pitch+(e.clientY-drag.y)*.006,-.6,.6);drag={x:e.clientX,y:e.clientY}});
-pv.addEventListener('pointerup',()=>{drag=null;vy=.35});
-pv.style.touchAction='pan-y';
-let lt=0;
-function loop2(ms){
-  requestAnimationFrame(loop2);if(!pvOn)return;
-  const dt=Math.min(.05,(ms-lt)/1000);lt=ms;
-  const w=pv.clientWidth,h=pv.clientHeight;
-  if(pv.width!==Math.round(w*R2.getPixelRatio())){R2.setSize(w,h,false);c2.aspect=w/h;c2.updateProjectionMatrix()}
-  if(!reduce)yaw+=dt*vy*(drag?0:1);
-  const f=reduce?1:1-Math.exp(-dt*5);
-  for(const k in cv2)cv2[k]+=(curView[k]-cv2[k])*f;
-  c2.position.set(0,cv2.ty,cv2.d);c2.lookAt(0,cv2.ty,0);
-  P2.root.rotation.set(cv2.pitch+pitch*.5,Math.sin(yaw)*cv2.amp,0);
-  R2.render(S2,c2);
-}
-requestAnimationFrame(loop2);
-}
-}
-</script>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
