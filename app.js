@@ -34,7 +34,6 @@ function card(p){
   const tags=[];
   if(p.premium)tags.push(`<span class="tag gold">★ ${esc(t('premium'))}</span>`);
   else if(p.was)tags.push(`<span class="tag">${esc(t('save').replace('{x}',fmt(p.was-p.price)))}</span>`);
-  if(p.ship==='mix'||p.two)tags.push(`<span class="tag dark r">${esc(t('two'))}</span>`);
   const dots=p.opt?`<div class="dots">${p.opt.map(o=>`<i style="background:${o.hex}"></i>`).join('')}</div>`:'';
   return `<article class="card rv"><div class="img${hasPh(p)?' photo':''}${p.ph&&p.ph.length>1?' duo':''}">${imgHTML(p,null,true)}${tags.join('')}</div><div class="body"><h3>${esc(pn(p.id))}</h3><p class="d">${esc(pdsc(p.id))}</p>${dots}<div class="pr"><b>${esc(fmt(p.price))}</b>${p.was?`<s>${esc(fmt(p.was))}</s>`:''}</div></div><button class="open" type="button" data-open="${p.id}" aria-label="${esc(pn(p.id))}"></button></article>`;
 }
@@ -49,7 +48,7 @@ function renderAll(){
   $('#steps').innerHTML=CAPS.map(()=>'<i><b></b></i>').join('');
   // hero pack
   const A=P('pack_all');
-  $('#heroPack').innerHTML=`<div class="img">${imgHTML(A)}</div><div><span class="tag">★ ${esc(t('star'))}</span><h2 style="margin-top:14px">${esc(pn(A.id))}</h2><p style="margin-top:12px;color:#d9d3c7">${esc(pdsc(A.id))}</p><ul>${A.items.map(i=>`<li>${esc(iname(i))}</li>`).join('')}<li class="gift">${esc(t('gift'))}</li></ul><div class="bigprice"><b>${esc(fmt(A.price))}</b><s>${esc(fmt(A.was))}</s><span class="tag">${esc(t('save').replace('{x}',fmt(A.was-A.price)))}</span></div><p class="ship2"><strong>${esc(t('two'))}</strong> · ${esc(t('sh_mix'))}</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button class="btn" type="button" data-open="pack_all">${esc(t('see'))}</button></div></div>`;
+  $('#heroPack').innerHTML=`<div class="img">${imgHTML(A)}</div><div><span class="tag">★ ${esc(t('star'))}</span><h2 style="margin-top:14px">${esc(pn(A.id))}</h2><p style="margin-top:12px;color:#d9d3c7">${esc(pdsc(A.id))}</p><ul>${A.items.map(i=>`<li>${esc(iname(i))}</li>`).join('')}<li class="gift">${esc(t('gift'))}</li></ul><div class="bigprice"><b>${esc(fmt(A.price))}</b><s>${esc(fmt(A.was))}</s><span class="tag">${esc(t('save').replace('{x}',fmt(A.was-A.price)))}</span></div><p class="ship2"><strong>${esc(t('multi'))}</strong> · ${esc(t('sh_mix'))}</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button class="btn" type="button" data-open="pack_all">${esc(t('see'))}</button></div></div>`;
   renderGal();
   $('#packGrid').innerHTML=LIVE.filter(p=>p.cat==='packs'&&p.id!=='pack_all').map(card).join('');
   // premium
@@ -137,13 +136,16 @@ function fillDialog(){
   $('#pdW').hidden=!p.w;
   if(p.w){$('#pdWN').textContent=wt+' g';$('#pdWS').innerHTML=p.w.map(w=>`<button type="button" data-w="${w.g}" aria-pressed="${w.g===wt}">${w.g} g${w.add?` <small>+${esc(fmt(w.add))}</small>`:''}</button>`).join('')}
   $('#pdTxtBox').hidden=!p.text;
-  $('#pdShip').innerHTML=(p.ship==='mix'||p.two?`<strong>${esc(t('two'))}</strong> · `:'')+esc(t('sh_'+p.ship));
-  $('#pdNote').textContent=p.text?t('perso_note'):p.two?t('two_note'):'';
+  $('#pdShip').innerHTML=(p.ship==='mix'||p.two?`<strong>${esc(t(p.two?'two':'multi'))}</strong> · `:'')+esc(t('sh_'+p.ship));
+  $('#pdNote').textContent=p.text?t('perso_note'):p.two?t(p.note||'two_note'):p.ship==='mix'?t('pack_note'):'';
   const up=['board','pack_all','pack_start','pack_stand','d24','d20','d22','d26','set6'].includes(p.id)&&!P(RECHARGE).hidden;
   $('#pdUp').hidden=!up;
   if(up)$('#pdUpT').textContent=t('upsell').replace('{x}',fmt(P(RECHARGE).price));
-  buildGal();
+  buildGal();fitImg();
 }
+/* desktop: image column as tall as the info column (no empty band under the photo), capped to the visible box */
+function fitImg(){const b=$('#pdBox');if(innerWidth<761){b.style.height='';return}const box=pd.querySelector('.box'),inf=pd.querySelector('.inf');b.style.height='';requestAnimationFrame(()=>{const h=Math.min(inf.offsetHeight,box.clientHeight);b.style.height=Math.max(b.offsetWidth,h)+'px'})}
+addEventListener('resize',()=>{if(cur)fitImg()});
 function buildGal(){
   const p=cur;G=phs(p,opt).map(n=>({u:phURL(n),ph:1}));
   if(!G.length){const u=pcfg?(thumbBig(p.model,opt,cfgStr())||thumb(p.model,opt)):thumb(p.model,opt,p.text?$('#pdText').value.trim():undefined);if(u)G.push({u,ph:0})}
@@ -199,7 +201,7 @@ function renderCart(){
   const ks=Object.keys(cart).filter(k=>cart[k]>0&&P(parse(k).id)&&!P(parse(k).id).hidden);
   let n=0,sum=0;
   $('#lines').innerHTML=ks.length?ks.map(k=>{const {id,o,x}=parse(k);const p=P(id);n+=cart[k];sum+=cart[k]*uPrice(p,o);const pc=cfgParse(o);const oo=pc?cfgRing(pc):oCol(o);const L=phs(p,oo);const u=L.length?phURL(L[0]):thumb(p.model,oo||(p.opt&&p.opt[0].id),x||undefined);
-    return `<div class="ln">${u?`<img src="${u}" alt="">`:'<img alt="">'}<div><b>${esc(pn(id))}</b><small>${pc?esc(pc.filter(c=>c.o||(p.items.some(it=>Array.isArray(it)&&it.includes(c.id)))).map(c=>c.o?pn(c.id)+' : '+t('c_'+c.o):pn(c.id)).join(' · '))+'<br>':o?esc(t('c_'+oCol(o)))+(o.includes('~')?' · '+esc(o.split('~')[1])+' g':'')+' · ':''}${x?'« '+esc(x)+' » · ':''}${cart[k]} × ${esc(fmt(uPrice(p,o)))}</small>${p.ship==='mix'||p.two?`<small>${esc(t('two'))}</small>`:''}</div><button class="rm" type="button" data-rm="${esc(k)}">${esc(t('cart_rm'))}</button></div>`}).join(''):`<p class="mute">${esc(t('cart_empty'))}</p>`;
+    return `<div class="ln">${u?`<img src="${u}" alt="">`:'<img alt="">'}<div><b>${esc(pn(id))}</b><small>${pc?esc(pc.filter(c=>c.o||(p.items.some(it=>Array.isArray(it)&&it.includes(c.id)))).map(c=>c.o?pn(c.id)+' : '+t('c_'+c.o):pn(c.id)).join(' · '))+'<br>':o?esc(t('c_'+oCol(o)))+(o.includes('~')?' · '+esc(o.split('~')[1])+' g':'')+' · ':''}${x?'« '+esc(x)+' » · ':''}${cart[k]} × ${esc(fmt(uPrice(p,o)))}</small>${p.ship==='mix'||p.two?`<small>${esc(t(p.two?'two':'multi'))}</small>`:''}</div><button class="rm" type="button" data-rm="${esc(k)}">${esc(t('cart_rm'))}</button></div>`}).join(''):`<p class="mute">${esc(t('cart_empty'))}</p>`;
   const ship=n===0||sum>=FREE?0:SHIP;
   $('#cartN').textContent=n;$('#sub').textContent=fmt(sum);
   $('#shipV').textContent=n===0?'—':ship?fmt(ship):t('free');
