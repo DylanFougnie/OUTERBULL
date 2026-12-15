@@ -49,7 +49,7 @@ nav a:hover{color:#fff}
 /* intro */
 #intro{position:fixed;inset:0;z-index:50;pointer-events:none}
 #intro .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,#000c 100%)}
-#intro .speed{position:absolute;inset:0;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff10 0 .6deg,transparent .6deg 5deg);mask:radial-gradient(circle,transparent 18%,#000 70%);-webkit-mask:radial-gradient(circle,transparent 18%,#000 70%)}
+#intro .speed{position:absolute;inset:0;opacity:0;will-change:opacity;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff10 0 .6deg,transparent .6deg 5deg);mask:radial-gradient(circle,transparent 18%,#000 70%);-webkit-mask:radial-gradient(circle,transparent 18%,#000 70%)}
 #intro .flash{position:absolute;inset:0;background:#fff;opacity:0}
 #intro .black{position:absolute;inset:0;background:var(--bg);opacity:0}
 #intro .brand{position:absolute;left:0;right:0;top:12vh;text-align:center;font-weight:900;font-stretch:125%;font-size:clamp(28px,5vw,60px);letter-spacing:.14em;opacity:0}
@@ -200,7 +200,6 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
     <div class="panel off" id="cap3"><div class="kick" data-i="cap3_k">Le tir raté</div><h2 data-i="cap3_t">Il finit dans la mousse, pas dans le plâtre.</h2><p data-i="cap3_p">Une fléchette qui sort de la cible se plante dans l'anneau. Tu la retires et tu rejoues.</p></div>
     <div class="cue" id="cue"><div data-i="cue">Fais défiler pour le monter</div><span></span></div>
     <div class="prog"><i><b id="pg1"></b></i><i><b id="pg2"></b></i><i><b id="pg3"></b></i></div>
-    <div class="frame" id="frame">IMG 01 / 24</div>
   </div>
 </section>
 
@@ -558,7 +557,7 @@ function buildProduct(withShadows){
 // main renderer
 const cv=$('#gl');
 const R=new R3.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'});
-R.setPixelRatio(Math.min(devicePixelRatio,1.75));
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));
 R.outputEncoding=R3.sRGBEncoding;R.toneMapping=R3.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
 R.shadowMap.enabled=true;R.shadowMap.type=R3.PCFSoftShadowMap;
 const S=new R3.Scene();S.background=new R3.Color(0x0c0c0d);S.fog=new R3.Fog(0x0c0c0d,18,46);
@@ -568,7 +567,7 @@ const wallTex=new R3.CanvasTexture(noiseCanvas(512,120,40));wallTex.wrapS=wallTe
 const wall=new R3.Mesh(new R3.PlaneGeometry(90,60),new R3.MeshStandardMaterial({color:0x2a2827,roughness:1,bumpMap:wallTex,bumpScale:.02}));
 wall.position.z=-.4;wall.receiveShadow=true;S.add(wall);
 S.add(new R3.HemisphereLight(0xfff3e0,0x080808,.35));
-const key=new R3.SpotLight(0xfff1e0,2.2,60,.42,.75,1);key.position.set(-5,7,11);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.radius=6;S.add(key);
+const key=new R3.SpotLight(0xfff1e0,2.2,60,.42,.75,1);key.position.set(-5,7,11);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.0004;key.shadow.radius=6;S.add(key);
 const rim=new R3.DirectionalLight(0xff6a55,.7);rim.position.set(8,-2,3);S.add(rim);
 const fill=new R3.DirectionalLight(0x9fb4ff,.25);fill.position.set(-8,-3,6);S.add(fill);
 const P=buildProduct(true);S.add(P.root);
@@ -587,7 +586,7 @@ const wide=()=>W>760;
 const smooth=x=>x*x*(3-2*x);
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const rng=(p,a,b)=>cl((p-a)/(b-a));
-const STEPS=14;
+const ease=x=>x<.5?4*x*x*x:1-((-2*x+2)**3)/2;
 
 function poseStory(p,time){
   // camera framing
@@ -603,28 +602,24 @@ function poseStory(p,time){
   cam.position.set(Math.sin(ang)*dz,Math.sin(el)*dz+.1,Math.cos(ang)*dz);
   cam.lookAt(0,0,0);
   if(wide())cam.setViewOffset(W,H,-W*.2,0,W,H);else cam.setViewOffset(W,H,0,H*.17,W,H);
-  // segments, stop-motion quantised
+  // segments, smooth eased assembly
   const ta=rng(p,.1,.48);
-  let frame=0;
   P.segs.forEach((m,i)=>{
-    let k=cl((ta-i*.17)/.49);
-    const q=Math.floor(k*STEPS)/STEPS;frame+=Math.floor(k*STEPS);
-    const e=1-smooth(q);
+    const k=cl((ta-i*.17)/.49);
+    const e=1-ease(k);
     const sp=segPose[i];
     const bob=reduce?0:Math.sin(time*1.1+i*1.7)*.12*e;
-    const jit=q>0&&q<1?((i*31+Math.floor(k*STEPS)*17)%7-3)*.004:0;
-    m.position.set(sp.dir.x*1.5*e+jit,sp.dir.y*1.5*e+bob+jit,sp.z*e);
+    m.position.set(sp.dir.x*1.5*e,sp.dir.y*1.5*e+bob,sp.z*e);
     m.rotation.set(sp.rx*e+(reduce?0:Math.sin(time*.6+i)*.15*e),sp.ry*e,sp.rz*e);
   });
   // darts
   darts.forEach((dt,j)=>{
-    const k=rng(p,.78+j*.055,.83+j*.055);const q=Math.floor(k*8)/8;
+    const k=rng(p,.78+j*.055,.83+j*.055);const q=1-(1-k)**3;
     dt.visible=k>0;
     const [x,y,tx,ty]=DT[j];const zSurf=j===2?.06:0;const e=1-q;
     dt.position.set(x+e*(-1.5+j),y+e*(1.2),zSurf-.12+e*9);
     dt.rotation.set(tx+e*.3,ty-e*.2,j*.9+e*4);
   });
-  $('#frame').textContent='IMG '+String(Math.min(99,frame+1)).padStart(2,'0')+' / '+(STEPS*4+1);
 }
 
 // intro
@@ -641,17 +636,24 @@ function poseIntro(time){
   P.segs.forEach(m=>{m.visible=false});
   pov.visible=k<.9;
 }
-let raf=0,last=0,visible=true;
+let raf=0,last=0,visible=true,sp=0,fa=.016,fc=0;
 function loop(ms){
   raf=requestAnimationFrame(loop);
   const time=ms/1000;
   if(mode==='intro')poseIntro(time);
-  else{if(!visible)return;poseStory(storyP,time)}
+  else{
+    const dt=Math.min(.1,(ms-last)/1000);
+    sp+=(storyP-sp)*(1-Math.exp(-dt*7));
+    if(!visible)return;poseStory(sp,time);
+    // adaptive resolution: drop pixel ratio if frames are slow
+    if(dt>0){fa=fa*.95+dt*.05;fc++;if(fc>90&&fa>.024&&R.getPixelRatio()>1){R.setPixelRatio(Math.max(1,R.getPixelRatio()-.25));resize();fc=0}}
+  }
+  last=ms;
   R.render(S,cam);
 }
 
 // story scroll
-const story=$('#story');
+const story=$('#story'),progEl=document.querySelector('.prog');
 const panels=[['#hero',-1,.09],['#cap1',.13,.47],['#cap2',.5,.75],['#cap3',.78,1.01]];
 function onScroll(){
   const r=story.getBoundingClientRect();
@@ -661,7 +663,7 @@ function onScroll(){
   if(mode!=='story')return;
   panels.forEach(([s,a,b])=>$(s).classList.toggle('off',!(storyP>=a&&storyP<b)));
   $('#cue').style.opacity=storyP<.05?1:0;
-  document.querySelector('.prog').style.opacity=document.querySelector('.frame').style.opacity=storyP>.99?0:1;
+  progEl.style.opacity=storyP>.99?0:1;
   $('#pg1').style.transform=`scaleX(${rng(storyP,.1,.48)})`;
   $('#pg2').style.transform=`scaleX(${rng(storyP,.5,.76)})`;
   $('#pg3').style.transform=`scaleX(${rng(storyP,.78,.98)})`;
@@ -669,7 +671,7 @@ function onScroll(){
 addEventListener('scroll',onScroll,{passive:true});
 
 let lenis=null;
-if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',onScroll);
+if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.08,smoothWheel:true,wheelMultiplier:.9,touchMultiplier:1.2});lenis.on('scroll',onScroll);
   const lr=tm=>{lenis.raf(tm);requestAnimationFrame(lr)};requestAnimationFrame(lr);lenis.stop();}
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();if(lenis)lenis.scrollTo(el,{duration:1.4});else el.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
 
@@ -680,7 +682,7 @@ function finishIntro(){
   if(tl)tl.kill();
   mode='story';pov.visible=false;P.segs.forEach(m=>m.visible=true);cam.fov=40;cam.updateProjectionMatrix();
   document.body.classList.remove('lock');lenis&&lenis.start();
-  $('#skip').remove();onScroll();
+  $('#skip').remove();onScroll();sp=storyP;
   if(window.gsap&&!reduce){
     gsap.to(ov,{opacity:0,duration:.8,ease:'power2.out',onComplete:()=>ov.remove()});
     gsap.from('#hero>*',{y:40,opacity:0,duration:.9,stagger:.08,ease:'power3.out',delay:.1});
@@ -728,7 +730,7 @@ window.__setColor=setColor;
 // product viewer
 const pv=$('#pv');
 const R2=new R3.WebGLRenderer({canvas:pv,antialias:true,alpha:true});
-R2.setPixelRatio(Math.min(devicePixelRatio,2));R2.outputEncoding=R3.sRGBEncoding;R2.toneMapping=R3.ACESFilmicToneMapping;
+R2.setPixelRatio(Math.min(devicePixelRatio,1.5));R2.outputEncoding=R3.sRGBEncoding;R2.toneMapping=R3.ACESFilmicToneMapping;
 const S2=new R3.Scene();S2.environment=envFor(R2);
 const c2=new R3.PerspectiveCamera(32,1,.1,60);c2.position.set(0,0,15);
 S2.add(new R3.HemisphereLight(0xffffff,0x111111,.5));
