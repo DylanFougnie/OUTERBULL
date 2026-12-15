@@ -137,7 +137,7 @@ function buildGal(){
 function showG(){
   const g=G[gi];const im=$('#pdImg');const box=$('#pdBox');
   box.classList.toggle('photo',!!(g&&g.ph));
-  $('#pdCap').textContent=g?t(g.ph?'photo':'render'):'';
+  $('#pdCap').textContent=g&&!g.ph?t('render'):'';
   if(!g){im.removeAttribute('src');return}
   if(im.getAttribute('src')!==g.u){im.classList.remove('sw');void im.offsetWidth;im.classList.add('sw');im.src=g.u}
   im.alt=pn(cur.id);
