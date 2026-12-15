@@ -23,7 +23,7 @@ const phs=(p,o)=>{const a=[];if(p.oph)a.push(p.oph.replace('{o}',o||p.opt[0].id)
 const hasPh=p=>phs(p).length>0;
 const phURL=n=>IMGDIR+n+'.webp';
 const imgHTML=(p,opt,isCard)=>{
-  const L=isCard&&p.ph&&p.ph.length?p.ph:phs(p,opt);
+  const L=isCard&&(p.cph||p.ph)&&(p.cph||p.ph).length?(p.cph||p.ph):phs(p,opt);
   if(L.length)return `<img class="ph a" src="${phURL(L[0])}" alt="${esc(pn(p.id))}" loading="lazy" decoding="async">`+(L[1]?`<img class="ph b" src="${phURL(L[1])}" alt="" loading="lazy" decoding="async">`:'');
   const u=thumb(p.model,opt||(p.opt&&p.opt[0].id));return u?`<img src="${u}" alt="" loading="lazy">`:`<div class="shimmer" data-th="${p.id}"></div>`};
 
