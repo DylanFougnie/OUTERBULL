@@ -38,7 +38,7 @@ const PRODUCTS = [
   {id:'d22',   cat:'darts', price:24.99, ship:'ali', model:'d22', ph:['d22-1','d22-2','d22-3']},
   {id:'d24',   cat:'darts', price:19.99, ship:'ali', model:'d24', hidden:true},
   // accessoires
-  {id:'mat',   cat:'acc', price:34.99, ship:'ali', opt:MAT, model:'mat', ph:['mat-0'], oph:'{o}'},
+  {id:'mat',   cat:'acc', price:34.99, ship:'ali', opt:MAT, model:'mat', ph:['mat-0'], oph:'{o}', hidden:true},
   {id:'keyperso',cat:'acc',price:12.99, ship:'perso', opt:FINISH, text:true, model:'keyperso', ph:[], oph:'keyperso-{o}'},
   {id:'hardcase',cat:'acc',price:24.99, ship:'ali', model:'hardcase', hidden:true},
   {id:'score', cat:'acc', price:16.99, ship:'ali', model:'score', hidden:true},
