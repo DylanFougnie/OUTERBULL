@@ -17,7 +17,7 @@ const SHIPDAYS={ali:[6,9],eu:[4,6],mix:[7,12],premium:[10,20],perso:[8,15]};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- thumbnails (filled once 3D is ready) ---------- */
-let thumb=()=>null;
+let thumb=()=>null,thumbBig=()=>null;
 const IMGDIR='img/';
 const phs=(p,o)=>{const a=[];if(p.oph)a.push(p.oph.replace('{o}',o||p.opt[0].id));(p.ph||[]).forEach(x=>{if(!a.includes(x))a.push(x)});return a};
 const hasPh=p=>phs(p).length>0;
@@ -140,7 +140,7 @@ function fillDialog(){
 }
 function buildGal(){
   const p=cur;G=phs(p,opt).map(n=>({u:phURL(n),ph:1}));
-  if(!G.length){const u=thumb(p.model,opt,p.text?$('#pdText').value.trim():undefined);if(u)G.push({u,ph:0})}
+  if(!G.length){const u=pcfg?(thumbBig(p.model,opt,cfgStr())||thumb(p.model,opt)):thumb(p.model,opt,p.text?$('#pdText').value.trim():undefined);if(u)G.push({u,ph:0})}
   if(gi>=G.length)gi=0;
   $('#pdTh').innerHTML=G.length>1?G.map((g,i)=>`<button type="button" data-g="${i}" aria-pressed="${i===gi}" aria-label="${i+1}"><img src="${g.u}" alt=""></button>`).join(''):'';
   showG();
@@ -155,9 +155,16 @@ function showG(){
   document.querySelectorAll('#pdTh button').forEach((b,i)=>b.setAttribute('aria-pressed',i===gi));
 }
 $('#pdTh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gi=+b.dataset.g;showG()});
-{const box=$('#pdBox'),im=$('#pdImg');
- box.addEventListener('pointermove',e=>{if(!box.classList.contains('photo')||e.pointerType!=='mouse')return;const r=box.getBoundingClientRect();im.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;box.classList.add('zm')});
- box.addEventListener('pointerleave',()=>box.classList.remove('zm'));}
+/* magnifier lens */
+{const box=$('#pdBox'),im=$('#pdImg'),lens=$('#pdLens'),Z=2.6;
+ const move=e=>{if(e.target.closest('.pth')){lens.classList.remove('on');return}const r=im.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
+   if(x<0||y<0||x>r.width||y>r.height||!im.getAttribute('src')){lens.classList.remove('on');return}
+   const b=box.getBoundingClientRect(),L=lens.offsetWidth/2;
+   lens.style.left=(e.clientX-b.left-L)+'px';lens.style.top=(e.clientY-b.top-L)+'px';
+   lens.style.backgroundImage=`url("${im.currentSrc||im.src}")`;lens.style.backgroundSize=`${r.width*Z}px ${r.height*Z}px`;
+   lens.style.backgroundPosition=`${L-x*Z}px ${L-y*Z}px`;lens.classList.toggle('lt',box.classList.contains('photo'));lens.classList.add('on')};
+ box.addEventListener('pointermove',move);box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){box.setPointerCapture&&0;move(e)}});
+ box.addEventListener('pointerleave',()=>lens.classList.remove('on'));box.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')lens.classList.remove('on')});}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();openP(b.dataset.open)}});
 $('#pdX').addEventListener('click',closeP);$('#pdSh').addEventListener('click',closeP);
 $('#pdItems').addEventListener('click',e=>{const b=e.target.closest('button[data-ci]');if(!b||!pcfg)return;const c=pcfg[+b.dataset.ci];
@@ -337,7 +344,7 @@ function mDart(o={}){
   for(let i=0;i<2;i++){const m=mesh(fGeoZ,fm);m.rotation.z=i*Math.PI/2;g.add(m)}
   return g;
 }
-const DARTS={d24:{barrel:M.black,f1:'#151515',f2:'#e3262f',logo:''},d22:{barrel:M.black,shaft:M.redm,f1:'#b3121a',f2:'#2a0608',logo:''},d26:{barrel:M.brass,f1:'#1c1c1f',f2:'#c9a24a',logo:''},d20:{barrel:M.alu,f1:'#1546c4',f2:'#f2ecdf',logo:''},d25:{barrel:M.copper,f1:'#111',f2:'#b86a3c',logo:''},pegasus:{barrel:M.black,f1:'#0e0e0e',f2:'#d4a640',logo:'',shaft:M.gold},set6:{barrel:M.tung,f1:'#1c1c1f',f2:'#e3262f',logo:''},board:{barrel:M.tung}};
+const DARTS={d24:{barrel:M.black,f1:'#151515',f2:'#e3262f',logo:''},d22:{barrel:M.black,shaft:M.redm,f1:'#b3121a',f2:'#2a0608',logo:''},d26:{barrel:M.brass,f1:'#1c1c1f',f2:'#c9a24a',logo:''},d20:{barrel:M.black,f1:'#d8d8d8',f2:'#1a1a1a',logo:''},d25:{barrel:M.copper,f1:'#111',f2:'#b86a3c',logo:''},pegasus:{barrel:M.black,f1:'#0e0e0e',f2:'#d4a640',logo:'',shaft:M.gold},set6:{barrel:M.tung,f1:'#1c1c1f',f2:'#e3262f',logo:''},board:{barrel:M.tung}};
 function mDarts3(o,n=3){const g=new R3.Group();for(let i=0;i<n;i++){const d=mDart(o);d.position.set((i-(n-1)/2)*.32,0,(i%2)*.05);d.rotation.z=i*.7;g.add(d)}g.rotation.set(-.2,Math.PI/2,.55);const w=new R3.Group();w.add(g);return w}
 function mStand(){
   const s=new R3.Group();const Z=-.75,HUB=-12,FL=-17.3;
@@ -370,7 +377,11 @@ function dartMatTex(){return texCanvas(512,4096,(g,w,h)=>{
   g.font='600 26px Archivo, Arial, sans-serif';g.textAlign='left';g.fillText('7\'9¼"',24,h*.875);g.textAlign='right';g.fillText('237cm',w-24,h*.875);
   g.textAlign='left';g.fillText('8\'',24,h*.94);g.textAlign='right';g.fillText('244cm',w-24,h*.94);
 })}
-function mMat(hex,len=30,w=6,url){let tx;if(url==='dartmat'){tx=dartMatTex();tx.anisotropy=16}else if(url){tx=new R3.TextureLoader().load(url);tx.encoding=R3.sRGBEncoding;tx.anisotropy=8}else tx=matTex(hex||'#1d1d1f');const mats=[plastic(0x111111),plastic(0x111111),new R3.MeshStandardMaterial({map:tx,roughness:.85}),plastic(0x111111),plastic(0x111111),plastic(0x111111)];const m=new R3.Mesh(new R3.BoxGeometry(w,.06,len),mats);m.receiveShadow=true;return m}
+const MATIMG={},MATTX={};
+function matTexFor(id){if(MATTX[id])return MATTX[id];let tx=null;
+  if(id==='mat1'||!id)tx=dartMatTex();else if(MATIMG[id]){tx=new R3.CanvasTexture(MATIMG[id]);tx.encoding=R3.sRGBEncoding}
+  if(tx){tx.anisotropy=8;MATTX[id]=tx}return tx||dartMatTex()}
+function mMat(hex,len=30,w=6,url){if(url&&url.isTexture){const mats=[plastic(0x111111),plastic(0x111111),new R3.MeshStandardMaterial({map:url,roughness:.85}),plastic(0x111111),plastic(0x111111),plastic(0x111111)];const m=new R3.Mesh(new R3.BoxGeometry(w,.06,len),mats);m.receiveShadow=true;return m}let tx;if(url==='dartmat'){tx=dartMatTex();tx.anisotropy=16}else if(url){tx=new R3.TextureLoader().load(url);tx.encoding=R3.sRGBEncoding;tx.anisotropy=8}else tx=matTex(hex||'#1d1d1f');const mats=[plastic(0x111111),plastic(0x111111),new R3.MeshStandardMaterial({map:tx,roughness:.85}),plastic(0x111111),plastic(0x111111),plastic(0x111111)];const m=new R3.Mesh(new R3.BoxGeometry(w,.06,len),mats);m.receiveShadow=true;return m}
 function mLed(){const g=new R3.Group();const arc=Math.PI*.78;
   const t1=mesh(new R3.TorusGeometry(3.25,.16,14,80,arc),M.steelBk);t1.rotation.z=(Math.PI-arc)/2;g.add(t1);
   const t2=new R3.Mesh(new R3.TorusGeometry(3.12,.07,10,80,arc),M.led);t2.rotation.z=(Math.PI-arc)/2;t2.position.z=-.06;g.add(t2);
@@ -407,12 +418,12 @@ function mWallkit(){const g=new R3.Group();const s=new R3.Shape();s.moveTo(-.6,0
 function mPlate(){const g=new R3.Group();const bar=(w,h,x,y)=>{const m=mesh(new R3.BoxGeometry(w,h,.18),M.steelBk);m.position.set(x,y,0);g.add(m)};
   bar(5,.35,0,2.3);bar(5,.35,0,-2.3);bar(.35,5,2.3,0);bar(.35,5,-2.3,0);bar(.3,4.6,0,0);bar(4.6,.3,0,0);
   const rb=mesh(new R3.BoxGeometry(5.1,5.1,.08),M.rubber);rb.position.z=-.13;g.add(rb);return g}
-function boardSet(hex,{darts=false,led=false}={}){const g=new R3.Group();g.add(mBoard());g.add(mRing(hex));
-  if(darts){[[.05,.08],[.0,1.03],[-.5,.4]].forEach(([x,y],i)=>{const d=mDart(DARTS.board);d.position.set(x,y,-.12);d.rotation.set(.25,-.2+i*.2,i);g.add(d)})}
+function boardSet(hex,{darts=false,led=false,dp=null}={}){const g=new R3.Group();g.add(mBoard());g.add(mRing(hex));
+  if(darts){[[.05,.08],[.0,1.03],[-.5,.4]].forEach(([x,y],i)=>{const d=mDart(dp||DARTS.board);d.position.set(x,y,-.12);d.rotation.set(.25,-.2+i*.2,i);g.add(d)})}
   if(led)g.add(mLed());return g}
 
 const BUILD={
- all:o=>{const g=new R3.Group();const s=boardSet(o,{darts:true});s.add(mStand());g.add(s);const m=mMat('#a3171e',14);m.position.set(0,-17.3,8.5);g.add(m);return g},
+ all:(o,x)=>{const c=cfgParse(x)||[];const mid=(c.find(k=>k.id==='mat')||{}).o||'mat1';const dk=c.find(k=>DARTS[k.id]);const g=new R3.Group();const s=boardSet(o,{darts:true,dp:dk?DARTS[dk.id]:DARTS.d22});s.add(mStand());g.add(s);const m=mMat(null,15,2.2,matTexFor(mid));m.position.set(0,-17.3,9);g.add(m);return g},
  start:o=>{const g=boardSet(o,{darts:true});return g},
  standset:o=>{const g=boardSet(o);g.add(mStand());return g},
  lightset:o=>boardSet(o,{led:true}),
@@ -450,24 +461,26 @@ const TS=new R3.Scene();TS.environment=envFor(TR);
 TS.add(new R3.HemisphereLight(0xffffff,0x202020,.6));const tk=new R3.DirectionalLight(0xfff1e0,1.7);tk.position.set(-4,6,8);TS.add(tk);const trm=new R3.DirectionalLight(0xff6a55,.9);trm.position.set(6,-2,-3);TS.add(trm);const tf=new R3.DirectionalLight(0x9fb4ff,.35);tf.position.set(-6,-4,4);TS.add(tf);
 const TCam=new R3.PerspectiveCamera(30,1,.01,400);
 const cache={};
-function renderThumb(model,o,x){
-  const k=model+'|'+(o||'')+(x?'|'+x:'');if(cache[k])return cache[k];
+function renderThumb(model,o,x,big){
+  const k=(big?'B|':'')+model+'|'+(o||'')+(x?'|'+x:'');if(cache[k])return cache[k];
   const b=BUILD[model];if(!b)return null;
   const obj=b(o,x);TS.add(obj);
   const box=new R3.Box3().setFromObject(obj),sp=box.getBoundingSphere(new R3.Sphere());
   const dir=V(...(DIRS[model]||[.35,.22,1])).normalize();
-  const dist=sp.radius/Math.sin(R3.MathUtils.degToRad(15))*.9;
+  const dist=sp.radius/Math.sin(R3.MathUtils.degToRad(15))*(big?.83:.9);
   TCam.position.copy(sp.center).addScaledVector(dir,dist);TCam.lookAt(sp.center);TCam.near=dist/50;TCam.far=dist*4;TCam.updateProjectionMatrix();
+  if(big)TR.setSize(1100,1100,false);
   TR.render(TS,TCam);
   let u;try{u=TC.toDataURL('image/webp',.88);if(!u.startsWith('data:image/webp'))u=TC.toDataURL('image/png')}catch(e){u=null}
-  TS.remove(obj);
+  TS.remove(obj);if(big)TR.setSize(560,560,false);
   cache[k]=u;return u;
 }
 thumb=(model,o)=>cache[model+'|'+(o||'')]||null;
+['mat2','mat3','mat4','mat5'].forEach(id=>{const im=new Image();im.onload=()=>{MATIMG[id]=im;Object.keys(cache).forEach(k=>{if(k.includes('mat.'+id))delete cache[k]});if(cur&&pcfg)buildGal()};im.src='img/tex-'+id+'.webp'});
 function genThumbs(){
   const jobs=[];LIVE.forEach(p=>jobs.push([p.model,p.opt?p.opt[0].id:null]));
   let i=0;const step=()=>{const t0=performance.now();while(i<jobs.length&&performance.now()-t0<24){renderThumb(...jobs[i]);i++}
-    if(i<jobs.length)requestAnimationFrame(step);else{thumb=(m,o,x)=>renderThumb(m,o,x);renderAll()}};
+    if(i<jobs.length)requestAnimationFrame(step);else{thumb=(m,o,x)=>renderThumb(m,o,x);thumbBig=(m,o,x)=>renderThumb(m,o,x,true);renderAll()}};
   requestAnimationFrame(step);
 }
 

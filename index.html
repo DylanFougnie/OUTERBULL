@@ -262,7 +262,6 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 /* dialog gallery */
 #pd .img{overflow:hidden}
 #pd .img img{transition:transform .35s ease}
-#pd .img.zm img{transform:scale(1.9)}
 #pd .img img.sw{animation:sw .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes sw{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
 #pd .img.photo small{color:#6d6a63}
@@ -304,6 +303,11 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 #pdItems .psw button.dot{width:34px;padding:0;display:grid;place-items:center}
 #pdItems .psw button.dot i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #ffffff40}
 #pdItems .psw button.dot[aria-pressed=true]{box-shadow:0 0 0 2px var(--red)}
+#pd .lens{position:absolute;width:230px;height:230px;border-radius:50%;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .18s,transform .18s;background-color:#121213;background-repeat:no-repeat;box-shadow:0 0 0 3px #f2ecdf,0 18px 40px -10px #000c;z-index:3}
+#pd .lens.lt{background-color:#efeee9}
+#pd .lens.on{opacity:1;transform:none}
+#pd .img{cursor:zoom-in}
+@media(min-width:761px){#pd .img{position:sticky;top:0;align-self:start}}
 </style>
 </head>
 <body class="lock">
@@ -416,7 +420,7 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
   <div class="sh" id="pdSh"></div>
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="pdName">
     <button class="x" id="pdX" type="button" aria-label="Fermer">✕</button>
-    <div class="img" id="pdBox"><img id="pdImg" alt=""><span id="pdTag"></span><small id="pdCap"></small><div class="pth" id="pdTh"></div></div>
+    <div class="img" id="pdBox"><img id="pdImg" alt=""><span id="pdTag"></span><small id="pdCap"></small><div class="pth" id="pdTh"></div><div class="lens" id="pdLens"></div></div>
     <div class="inf">
       <h2 id="pdName"></h2>
       <div class="bigprice"><b id="pdPrice"></b><s id="pdWas"></s><span class="mute" data-i="vat">TVA incluse</span></div>
