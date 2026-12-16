@@ -550,17 +550,6 @@ const floorW=new R3.Mesh(new R3.PlaneGeometry(140,140),flM);floorW.rotation.x=-M
   [0,5].forEach(y=>{for(let i=0;i<11;i++){const h=rnd(2.6,3.8),r=rnd(.35,.5);const m=new R3.MeshPhysicalMaterial({color:glassC[(i*7+y)%6],roughness:.08,metalness:0,transmission:0,transparent:true,opacity:.85,clearcoat:1});
     const b=mesh(new R3.CylinderGeometry(r,r,h,18),m);b.position.set(-7+i*1.4+rnd(-.2,.2),y+.2+h/2,rnd(-.3,.3));g.add(b);const nk=mesh(new R3.CylinderGeometry(.13,r*.6,1,12),m);nk.position.set(b.position.x,y+.2+h+.5,b.position.z);g.add(nk)}});
   g.position.set(30,12,-2.1);S.add(g)}
-// high bar table with two pints
-{const g=new R3.Group();const wd=new R3.MeshStandardMaterial({color:0x3a2416,roughness:.35,metalness:.05});
- const top=mesh(new R3.CylinderGeometry(3,3,.35,40),wd);top.position.y=10.6;g.add(top);
- const leg=mesh(new R3.CylinderGeometry(.28,.28,10.4,16),M.steelBk);leg.position.y=5.3;g.add(leg);
- const ft=mesh(new R3.CylinderGeometry(2,2.1,.25,32),M.steelBk);ft.position.y=.12;g.add(ft);
- const glass=new R3.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transparent:true,opacity:.28,clearcoat:1,side:R3.DoubleSide,depthWrite:false});
- const beer=new R3.MeshStandardMaterial({color:0xd08a1a,emissive:0x6a3000,emissiveIntensity:.5,roughness:.2,transparent:true,opacity:.92});
- const foam=new R3.MeshStandardMaterial({color:0xf4ead8,roughness:.9});
- [[-.9,.4],[1,-.5]].forEach(([x,z],i)=>{const p=new R3.Group();const b=mesh(new R3.CylinderGeometry(.46,.38,1.25,24),beer);b.position.y=.66;p.add(b);const f=mesh(new R3.CylinderGeometry(.47,.46,.22,24),foam);f.position.y=1.38;p.add(f);
-   const gl=new R3.Mesh(new R3.CylinderGeometry(.5,.4,1.6,28,1,true),glass);gl.position.y=.8;p.add(gl);p.position.set(x,10.78,z);p.scale.setScalar(1.25);g.add(p)});
- g.position.set(15,0,9);S.add(g)}
 S.background=new R3.Color(0x120c0a);S.fog=new R3.Fog(0x120c0a,45,120);
 S.add(new R3.HemisphereLight(0xfff3e0,0x080808,.45));
 const key=new R3.SpotLight(0xfff1e0,2.1,140,.5,.8,1);key.position.set(-14,40,34);key.target.position.set(0,12,4);S.add(key.target);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.0004;key.shadow.radius=5;S.add(key);
