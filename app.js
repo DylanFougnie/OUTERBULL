@@ -515,14 +515,14 @@ const bm=new R3.MeshStandardMaterial({map:tx(brickC,7,3),bumpMap:tx(brickB,7,3,f
 const wallB=new R3.Mesh(new R3.PlaneGeometry(140,62),bm);wallB.position.set(0,41,-3.4);wallB.receiveShadow=true;S.add(wallB);
 // wood: panelling and floor planks
 const woodC=(dark)=>cnv(1024,1024,(g,w,h)=>{const n=8,pw=w/n;for(let i=0;i<n;i++){const l=rnd(.85,1.12);g.fillStyle=dark?`hsl(22,38%,${12*l}%)`:`hsl(26,40%,${23*l}%)`;g.fillRect(i*pw,0,pw,h);
-    for(let k=0;k<70;k++){g.strokeStyle=`rgba(${Math.random()<.6?'20,8,2':'255,210,160'},${rnd(.04,.12)})`;g.lineWidth=rnd(.6,2.2);g.beginPath();const x=i*pw+rnd(2,pw-2);g.moveTo(x,0);g.bezierCurveTo(x+rnd(-6,6),h*.3,x+rnd(-6,6),h*.7,x+rnd(-4,4),h);g.stroke()}
+    for(let k=0;k<(dark?25:70);k++){g.strokeStyle=`rgba(${Math.random()<.6?'20,8,2':'255,210,160'},${dark?rnd(.02,.05):rnd(.04,.12)})`;g.lineWidth=rnd(.6,2.2);g.beginPath();const x=i*pw+rnd(2,pw-2);g.moveTo(x,0);g.bezierCurveTo(x+rnd(-6,6),h*.3,x+rnd(-6,6),h*.7,x+rnd(-4,4),h);g.stroke()}
     g.fillStyle='rgba(0,0,0,.55)';g.fillRect(i*pw,0,3,h);if(!dark){const j=rnd(0,h);g.fillRect(i*pw,j,pw,3)}}});
 const panel=new R3.Mesh(new R3.PlaneGeometry(140,10),new R3.MeshStandardMaterial({map:tx(woodC(true),18,1),roughness:.5,metalness:.05,color:0xaaaaaa}));panel.position.set(0,5,-3.35);panel.receiveShadow=true;S.add(panel);
 const rail=mesh(new R3.BoxGeometry(140,.5,.5),new R3.MeshStandardMaterial({color:0x2a1810,roughness:.45}));rail.position.set(0,10.1,-3.1);S.add(rail);
 const flM=new R3.MeshStandardMaterial({map:tx(woodC(false),9,9),roughness:.42,metalness:.05,color:0x9c8274});flM.map.rotation=Math.PI/2;
 const floorW=new R3.Mesh(new R3.PlaneGeometry(140,140),flM);floorW.rotation.x=-Math.PI/2;floorW.position.set(0,0,60);floorW.receiveShadow=true;S.add(floorW);
 // wall sconces (warm pools of light on the bricks)
-[-8.5,8.5].forEach(x=>{const g=new R3.Group();const b=mesh(new R3.CylinderGeometry(.35,.35,.2,20),M.brass);b.rotation.x=Math.PI/2;g.add(b);
+[-8.5].forEach(x=>{const g=new R3.Group();const b=mesh(new R3.CylinderGeometry(.35,.35,.2,20),M.brass);b.rotation.x=Math.PI/2;g.add(b);
   const arm=mesh(new R3.CylinderGeometry(.08,.08,1.4,10),M.brass);arm.rotation.x=Math.PI/2;arm.position.z=.7;g.add(arm);
   const sh=mesh(new R3.CylinderGeometry(.55,.85,1.1,24,1,true),new R3.MeshStandardMaterial({color:0x1a120c,roughness:.6,side:R3.DoubleSide}));sh.position.set(0,.3,1.4);g.add(sh);
   const bulb=new R3.Mesh(new R3.SphereGeometry(.3,16,12),new R3.MeshStandardMaterial({color:0xffd9a0,emissive:0xffb060,emissiveIntensity:3}));bulb.position.set(0,.1,1.4);g.add(bulb);
@@ -536,11 +536,12 @@ const floorW=new R3.Mesh(new R3.PlaneGeometry(140,140),flM);floorW.rotation.x=-M
   g.lineWidth=3;for(let i=0;i<4;i++){g.beginPath();g.moveTo(w*.17,180+i*110);g.lineTo(w*.37,180+i*110);g.stroke()}});
  const fr=mesh(new R3.BoxGeometry(7.4,9.2,.4),new R3.MeshStandardMaterial({color:0x2a1a10,roughness:.5}));fr.position.set(17.5,14,-3.1);S.add(fr);
  const bd=new R3.Mesh(new R3.PlaneGeometry(6.6,8.4),new R3.MeshStandardMaterial({map:tx(c,1,1),roughness:.95}));bd.position.set(17.5,14,-2.88);S.add(bd)}
-// neon sign
-{const c=cnv(1024,256,(g,w,h)=>{g.clearRect(0,0,w,h);g.font='italic 900 150px "Archivo", Arial';g.textAlign='center';g.textBaseline='middle';
-  g.shadowColor='#ff2a3a';for(const b of [60,30,12]){g.shadowBlur=b;g.fillStyle='#ff3346';g.fillText('DARTS',w/2,h/2)}g.shadowBlur=0;g.fillStyle='#ffd6da';g.font='italic 900 150px "Archivo", Arial';g.lineWidth=6;g.strokeStyle='#ffe9eb';g.strokeText('DARTS',w/2,h/2)});
- const n=new R3.Mesh(new R3.PlaneGeometry(12,3),new R3.MeshBasicMaterial({map:tx(c,1,1),transparent:true,depthWrite:false,toneMapped:false}));n.position.set(13,23,-3.2);S.add(n);
- const nl=new R3.PointLight(0xff3040,1.6,20,1.6);nl.position.set(13,23,-1);S.add(nl)}
+// big OUTERBULL neon: white tubes with a red halo
+{const c=cnv(2048,360,(g,w,h)=>{g.clearRect(0,0,w,h);g.font='900 230px "Archivo", "Arial Black", Arial';g.textAlign='center';g.textBaseline='middle';const T='OUTERBULL';
+  g.shadowColor='#ff1e32';for(const b of [90,50,24]){g.shadowBlur=b;g.strokeStyle='#ff2b3e';g.lineWidth=14;g.strokeText(T,w/2,h/2)}
+  g.shadowBlur=10;g.shadowColor='#ff6070';g.lineWidth=7;g.strokeStyle='#ffe4e7';g.strokeText(T,w/2,h/2)});
+ const n=new R3.Mesh(new R3.PlaneGeometry(16,2.8),new R3.MeshBasicMaterial({map:tx(c,1,1),transparent:true,depthWrite:false,toneMapped:false}));n.position.set(12.6,21.9,-3.2);S.add(n);
+ const nl=new R3.PointLight(0xff3040,2.2,30,1.5);nl.position.set(12.6,21.9,-.5);S.add(nl)}
 // bar shelf with bottles, softly back-lit
 {const g=new R3.Group();const wood=new R3.MeshStandardMaterial({color:0x2a1a10,roughness:.5});
   [0,5].forEach(y=>{const s=mesh(new R3.BoxGeometry(16,.4,2.2),wood);s.position.set(0,y,0);g.add(s)});
@@ -570,6 +571,11 @@ const rig=new R3.Group();rig.position.y=BY;S.add(rig);
 rig.add(mBoard());const ringG=mRing('#1c1c1f');rig.add(ringG);const standG=mStand();rig.add(standG);
 const led=mLed();rig.add(led);const ledLight=new R3.SpotLight(0xfff4e0,0,14,.9,.6,1);ledLight.position.set(0,2.6,2.2);ledLight.target.position.set(0,0,0);rig.add(ledLight);rig.add(ledLight.target);
 const mat=mMat('#1d1d1f',30,4.6,'dartmat');const matPivot=new R3.Group();matPivot.position.set(0,.03,1);S.add(matPivot);mat.position.set(0,0,15);matPivot.add(mat);
+// sit the mat on the parquet: soft felt surface, rubber edge and a contact shadow on the floor
+{const top=mat.material[2];top.roughness=.95;top.color=new R3.Color(0xcfcfcf);const fb=new R3.CanvasTexture(noiseCanvas(256,128,120));fb.wrapS=fb.wrapT=R3.RepeatWrapping;fb.repeat.set(6,40);top.bumpMap=fb;top.bumpScale=.006;
+ const edge=new R3.MeshStandardMaterial({color:0x0a0a0a,roughness:.8});for(const i of [0,1,3,4,5])mat.material[i]=edge;
+ const sc=cnv(128,512,(g,w,h)=>{g.filter='blur(10px)';g.fillStyle='rgba(0,0,0,.85)';g.fillRect(22,22,w-44,h-44)});
+ const sh=new R3.Mesh(new R3.PlaneGeometry(6.4,33),new R3.MeshBasicMaterial({map:new R3.CanvasTexture(sc),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set(0,-.018,15);matPivot.add(sh)}
 const DT=[[.04,.06,.3,-.25],[.02,1.03,.25,.3],[-.6,.45,.32,-.1]];
 const SKULL={barrel:M.black,shaft:M.redm,f1:'#b3121a',f2:'#2a0608',logo:''};
 const darts=DT.map(()=>{const d=mDart(SKULL);rig.add(d);return d});
