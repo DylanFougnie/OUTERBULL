@@ -510,6 +510,7 @@ const brickC=cnv(1024,1024,(g,w,h)=>{g.fillStyle='#2a221e';g.fillRect(0,0,w,h);c
     for(let i=0;i<60;i++){g.fillStyle=`rgba(${Math.random()<.5?'0,0,0':'255,220,190'},${rnd(.03,.09)})`;g.fillRect(x+rnd(4,bw-10),y+rnd(4,bh-10),rnd(2,14),rnd(2,6))}}
   });
 const brickB=cnv(512,512,(g,w,h)=>{g.drawImage(brickC,0,0,w,h);const d=g.getImageData(0,0,w,h);for(let i=0;i<d.data.length;i+=4){const v=d.data[i]>40?255:0;d.data[i]=d.data[i+1]=d.data[i+2]=v}g.putImageData(d,0,0)});
+try{document.documentElement.style.setProperty('--brick',`url(${brickC.toDataURL('image/jpeg',.82)})`)}catch(e){}
 const tx=(c,rx,ry,col=true)=>{const t=new R3.CanvasTexture(c);t.wrapS=t.wrapT=R3.RepeatWrapping;t.repeat.set(rx,ry);if(col)t.encoding=R3.sRGBEncoding;t.anisotropy=8;return t};
 const bm=new R3.MeshStandardMaterial({map:tx(brickC,7,3),bumpMap:tx(brickB,7,3,false),bumpScale:.08,roughness:.92,color:0x8a776c});
 const wallB=new R3.Mesh(new R3.PlaneGeometry(140,62),bm);wallB.position.set(0,41,-3.4);wallB.receiveShadow=true;S.add(wallB);
@@ -545,8 +546,8 @@ const floorW=new R3.Mesh(new R3.PlaneGeometry(140,140),flM);floorW.rotation.x=-M
   g.globalAlpha=.9;g.drawImage(L,0,0);g.filter='blur(1.2px)';g.globalAlpha=.35;g.drawImage(L,0,0);g.filter='none';g.globalAlpha=1;
   // chalk dust along the bottom ledge
   for(let i=0;i<500;i++){g.fillStyle=`rgba(240,240,230,${rnd(.04,.16)})`;g.fillRect(rnd(0,w),h-rnd(0,40),rnd(1,3),rnd(1,3))}});
- const fr=mesh(new R3.BoxGeometry(7.4,9.2,.4),new R3.MeshStandardMaterial({color:0x2a1a10,roughness:.5}));fr.position.set(16.8,14,-3.1);S.add(fr);
- const bd=new R3.Mesh(new R3.PlaneGeometry(6.6,8.4),new R3.MeshStandardMaterial({map:tx(c,1,1),roughness:.95}));bd.position.set(16.8,14,-2.88);S.add(bd)}
+ const fr=mesh(new R3.BoxGeometry(7.4,9.2,.4),new R3.MeshStandardMaterial({color:0x2a1a10,roughness:.5}));fr.position.set(15.9,15.8,-3.1);S.add(fr);
+ const bd=new R3.Mesh(new R3.PlaneGeometry(6.6,8.4),new R3.MeshStandardMaterial({map:tx(c,1,1),roughness:.95}));bd.position.set(15.9,15.8,-2.88);S.add(bd)}
 // big OUTERBULL neon: white tubes with a red halo
 {const c=cnv(2048,360,(g,w,h)=>{g.clearRect(0,0,w,h);g.font='900 230px "Archivo", "Arial Black", Arial';g.textAlign='center';g.textBaseline='middle';const T='OUTERBULL';
   g.shadowColor='#ff1e32';for(const b of [90,50,24]){g.shadowBlur=b;g.strokeStyle='#ff2b3e';g.lineWidth=14;g.strokeText(T,w/2,h/2)}
