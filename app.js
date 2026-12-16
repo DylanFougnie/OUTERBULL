@@ -336,7 +336,7 @@ const rod=(grp,a,b,r,mat)=>{const d=new R3.Vector3().subVectors(b,a);const m=mes
 const texCanvas=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const tx=new R3.CanvasTexture(c);tx.encoding=R3.sRGBEncoding;return tx};
 
 /* models */
-function mBoard(){const g=new R3.Group();const f=mesh(boardFace,M.board);f.position.z=.002;g.add(f);g.add(mesh(boardBody,M.side));return g}
+function mBoard(){const g=new R3.Group();const f=mesh(boardFace,M.board);f.position.z=.02;g.add(f);g.add(mesh(boardBody,M.side));return g}
 function mRing(hex){const g=new R3.Group();g.userData.segs=segGeo.map(s=>{const m=mesh(s.g,evaMat(hex||'#1c1c1f'));g.add(m);return m});return g}
 const flightTex={};
 function flightMat(a,b,logo){const k=a+b+logo;if(!flightTex[k]){const tx=texCanvas(256,256,(g)=>{g.fillStyle=a;g.fillRect(0,0,256,256);g.fillStyle=b;g.beginPath();g.moveTo(0,256);g.lineTo(256,256);g.lineTo(128,60);g.fill();if(logo){g.fillStyle=logo;g.font='900 54px Archivo, Arial';g.textAlign='center';g.fillText('OB',128,215)}});flightTex[k]=new R3.MeshStandardMaterial({map:tx,side:R3.DoubleSide,roughness:.5})}return flightTex[k]}
@@ -497,8 +497,9 @@ function genThumbs(){
 /* ---------- main scene ---------- */
 const cv=$('#gl');
 const R=new R3.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
-R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.outputEncoding=R3.sRGBEncoding;R.toneMapping=R3.ACESFilmicToneMapping;R.toneMappingExposure=1.25;
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=R3.sRGBEncoding;R.toneMapping=R3.ACESFilmicToneMapping;R.toneMappingExposure=1.25;
 R.shadowMap.enabled=true;R.shadowMap.type=R3.PCFSoftShadowMap;
+boardTex.anisotropy=R.capabilities.getMaxAnisotropy();boardTex.needsUpdate=true;
 const S=new R3.Scene();S.background=new R3.Color(0x0c0c0d);S.fog=new R3.Fog(0x0c0c0d,40,110);S.environment=envFor(R);
 const cam=new R3.PerspectiveCamera(40,1,.05,300);S.add(cam);
 /* pub / living-room corner around the board: brick wall, wood panelling, plank floor, sconces, chalk scoreboard, neon, bar shelf */
