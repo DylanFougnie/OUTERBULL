@@ -35,7 +35,7 @@ const PRODUCTS = [
   {id:'d20',   cat:'darts', price:24.99, ship:'ali', model:'d20', ph:['d20-1','d20-2','d20-3']}, // Huanqu 20 g pointe acier (1005010597792597)
   {id:'d26',   cat:'darts', price:29.99, ship:'ali', model:'d26', ph:['d26-1']},
   {id:'cyee25',cat:'darts', price:29.99, ship:'ali', model:'d25', hidden:true}, // en attente de décision
-  {id:'rose21',cat:'darts', price:24.99, ship:'ali', model:'d20', ph:['rose21-1']}, // AliExpress, coloris F1207-21g, 12,29 € livraison gratuite (prix de vente à valider par Dylan)
+  {id:'rose21',cat:'darts', price:29.99, ship:'ali', model:'d20', ph:['rose21-1','rose21-2','rose21-3']}, // AliExpress, coloris F1207-21g, 12,29 € livraison gratuite prix validé par Dylan
   {id:'d22',   cat:'darts', price:24.99, ship:'ali', model:'d22', ph:['d22-1','d22-2','d22-3']},
   {id:'d24',   cat:'darts', price:19.99, ship:'ali', model:'d24', hidden:true},
   // accessoires
@@ -56,7 +56,7 @@ const PRODUCTS = [
   {id:'key',   cat:'acc', price:5.99, ship:'ali', model:'key', hidden:true},
   // éclairage
   {id:'led',   cat:'light', price:69.99, ship:'ali', model:'led', ph:['led-1','led-2']},
-  {id:'led360',cat:'light', price:79.99, ship:'ali', model:'led', ph:['led360-1','led360-2','led360-3']}, // AliExpress 1005011602514420, 49,91 € expédié de France, livraison gratuite (prix de vente à valider par Dylan)
+  {id:'led360',cat:'light', price:89.99, ship:'ali', model:'led', ph:['led360-1','led360-2','led360-3']}, // AliExpress 1005011602514420, 49,91 € expédié de France, livraison gratuite prix validé par Dylan
 ];
 const CATS = ['packs','boards','stands','darts','acc','light'];
 const FREE = 50, SHIP = 4.99, RECHARGE = 'pack_refill';
