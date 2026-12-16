@@ -57,7 +57,7 @@ const PRODUCTS = [
   // éclairage
   {id:'led',   cat:'light', price:69.99, ship:'ali', model:'led', ph:['led-1']},
   {id:'led360',cat:'light', price:89.99, ship:'ali', model:'led', ph:['led360-w','led360-amb']}, // AliExpress 1005011602514420, 49,91 € expédié de France, livraison gratuite prix validé par Dylan
-  {id:'kitcam',cat:'acc', price:249.99, ship:'ali', model:'board', ph:['kitcam-1','kitcam-2','kitcam-3']}, // AliExpress OV9732 Kit-EU (caméras + anneau LED montés, support, CE), ≈131,69 € ; prix validé par Dylan
+  {id:'kitcam',cat:'acc', price:249.99, ship:'ali', model:'board', ph:['kitcam-1','kitcam-2']}, // AliExpress OV9732 Kit-EU (caméras + anneau LED montés, support, CE), ≈131,69 € ; prix validé par Dylan
 ];
 const CATS = ['packs','boards','stands','darts','acc','light'];
 const FREE = 50, SHIP = 4.99, RECHARGE = 'pack_refill';
