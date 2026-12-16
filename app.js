@@ -529,13 +529,24 @@ const floorW=new R3.Mesh(new R3.PlaneGeometry(140,140),flM);floorW.rotation.x=-M
   const L=new R3.PointLight(0xffa45a,1.8,24,1.6);L.position.set(0,-.2,1.6);g.add(L);
   g.position.set(x,23,-3.3);S.add(g)});
 // chalk scoreboard
-{const c=cnv(640,800,(g,w,h)=>{g.fillStyle='#1d2420';g.fillRect(0,0,w,h);for(let i=0;i<400;i++){g.fillStyle=`rgba(255,255,255,${rnd(.01,.04)})`;g.fillRect(rnd(0,w),rnd(0,h),rnd(10,60),rnd(2,6))}
-  g.strokeStyle='rgba(240,240,230,.85)';g.fillStyle='rgba(240,240,230,.9)';g.lineWidth=4;g.font='700 64px "Archivo", Arial';g.textAlign='center';g.fillText('HOME',w*.27,100);g.fillText('AWAY',w*.73,100);
-  g.beginPath();g.moveTo(w/2,130);g.lineTo(w/2,h-40);g.moveTo(40,130);g.lineTo(w-40,130);g.stroke();g.font='600 54px "Archivo", Arial';
-  ['501','441','360','281','180'].forEach((s,i)=>g.fillText(s,w*.27,200+i*110));['501','461','385','305'].forEach((s,i)=>g.fillText(s,w*.73,200+i*110));
-  g.lineWidth=3;for(let i=0;i<4;i++){g.beginPath();g.moveTo(w*.17,180+i*110);g.lineTo(w*.37,180+i*110);g.stroke()}});
- const fr=mesh(new R3.BoxGeometry(7.4,9.2,.4),new R3.MeshStandardMaterial({color:0x2a1a10,roughness:.5}));fr.position.set(17.5,14,-3.1);S.add(fr);
- const bd=new R3.Mesh(new R3.PlaneGeometry(6.6,8.4),new R3.MeshStandardMaterial({map:tx(c,1,1),roughness:.95}));bd.position.set(17.5,14,-2.88);S.add(bd)}
+{const c=cnv(640,800,(g,w,h)=>{g.fillStyle='#202624';g.fillRect(0,0,w,h);
+  // old erased chalk haze
+  g.filter='blur(18px)';for(let i=0;i<14;i++){g.fillStyle=`rgba(230,235,225,${rnd(.03,.07)})`;g.beginPath();g.ellipse(rnd(0,w),rnd(0,h),rnd(40,140),rnd(15,50),rnd(0,3),0,7);g.fill()}g.filter='none';
+  // chalk layer: drawn on its own canvas, then made grainy
+  const L=cnv(w,h,(k)=>{k.fillStyle=k.strokeStyle='#eeeee6';k.lineCap='round';
+    const word=(t,x,y,sz)=>{k.font=`700 ${sz}px "Archivo", Arial`;const ws=[...t].map(ch=>k.measureText(ch).width);let cx=x-ws.reduce((a,b)=>a+b,0)/2;[...t].forEach((ch,i)=>{k.save();k.translate(cx+ws[i]/2,y+rnd(-2,2));k.rotate(rnd(-.06,.06));k.textAlign='center';k.textBaseline='middle';k.fillText(ch,0,0);k.restore();cx+=ws[i]+rnd(-1,2)})};
+    const line=(x0,y0,x1,y1,lw)=>{k.lineWidth=lw;k.beginPath();k.moveTo(x0,y0);const n=6;for(let i=1;i<=n;i++)k.lineTo(x0+(x1-x0)*i/n+rnd(-1.5,1.5),y0+(y1-y0)*i/n+rnd(-1.5,1.5));k.stroke()};
+    const cl=w*.28,cr=w*.72,y0=190,dy=104;
+    word('HOME',cl,92,58);word('AWAY',cr,92,58);line(48,138,w-48,136,5);line(w/2,150,w/2+3,h-50,5);
+    const H=['501','441','360','281','221'],A=['501','461','385','305','245'];
+    H.forEach((t,i)=>{word(t,cl,y0+i*dy,56);if(i<H.length-1)line(cl-62,y0+i*dy+rnd(-3,3),cl+62,y0+i*dy+rnd(-3,3),4)});
+    A.forEach((t,i)=>{word(t,cr,y0+i*dy,56);if(i<A.length-1)line(cr-62,y0+i*dy+rnd(-3,3),cr+62,y0+i*dy+rnd(-3,3),4)})});
+  const k=L.getContext('2d');const d=k.getImageData(0,0,w,h);for(let i=3;i<d.data.length;i+=4){if(d.data[i]){const r=Math.random();d.data[i]=r<.22?0:d.data[i]*(r<.5?.55:.92)}}k.putImageData(d,0,0);
+  g.globalAlpha=.9;g.drawImage(L,0,0);g.filter='blur(1.2px)';g.globalAlpha=.35;g.drawImage(L,0,0);g.filter='none';g.globalAlpha=1;
+  // chalk dust along the bottom ledge
+  for(let i=0;i<500;i++){g.fillStyle=`rgba(240,240,230,${rnd(.04,.16)})`;g.fillRect(rnd(0,w),h-rnd(0,40),rnd(1,3),rnd(1,3))}});
+ const fr=mesh(new R3.BoxGeometry(7.4,9.2,.4),new R3.MeshStandardMaterial({color:0x2a1a10,roughness:.5}));fr.position.set(16.8,14,-3.1);S.add(fr);
+ const bd=new R3.Mesh(new R3.PlaneGeometry(6.6,8.4),new R3.MeshStandardMaterial({map:tx(c,1,1),roughness:.95}));bd.position.set(16.8,14,-2.88);S.add(bd)}
 // big OUTERBULL neon: white tubes with a red halo
 {const c=cnv(2048,360,(g,w,h)=>{g.clearRect(0,0,w,h);g.font='900 230px "Archivo", "Arial Black", Arial';g.textAlign='center';g.textBaseline='middle';const T='OUTERBULL';
   g.shadowColor='#ff1e32';for(const b of [90,50,24]){g.shadowBlur=b;g.strokeStyle='#ff2b3e';g.lineWidth=14;g.strokeText(T,w/2,h/2)}
