@@ -121,6 +121,8 @@ function fillDialog(){
   $('#pdName').textContent=pn(p.id);
   $('#pdPrice').textContent=fmt(p.price+(p.w?(p.w.find(x=>x.g===wt)||{add:0}).add:0));$('#pdWas').textContent=p.was?fmt(p.was):'';$('#pdWas').hidden=!p.was;
   $('#pdDesc').textContent=pdsc(p.id);
+  {const sp=(window.OB.SPEC||{})[p.id];const el=$('#pdSpec');el.hidden=!sp;
+   if(sp){el.querySelector('.spw').innerHTML=`<dl>${sp.rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`+(sp.w?`<div class="spt">Poids et diamètre</div><table><tr>${sp.w.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${Object.entries(sp.w.rows).map(([g,v])=>`<tr class="${+g===wt?'on':''}"><td>${g} g</td><td>${esc(v)}</td></tr>`).join('')}</table>`:'')}}
   $('#pdItems').innerHTML=pcfg?`<li class="cfgh">${esc(t('cfg_t'))}</li>`+pcfg.map((c,i)=>{const q=P(c.id);const L=phs(q,c.o);const u=L.length?phURL(L[0]):thumb(q.model,c.o||(q.opt&&q.opt[0].id));
     const ch=c.ch?`<div class="psw">${c.ch.map(id=>`<button type="button" data-ci="${i}" data-id="${id}" aria-pressed="${id===c.id}">${esc(pn(id))}</button>`).join('')}</div>`:'';
     const sw=q.opt?`<div class="psw">${q.opt.map(o=>`<button type="button" class="dot" data-ci="${i}" data-o="${o.id}" aria-pressed="${o.id===c.o}" title="${esc(t('c_'+o.id))}" aria-label="${esc(t('c_'+o.id))}"><i style="background:${o.hex}"></i></button>`).join('')}<span>${esc(t('c_'+c.o))}</span></div>`:'';

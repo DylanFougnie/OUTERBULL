@@ -197,6 +197,19 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 #pd h2{font-size:clamp(26px,3vw,36px)}
 #pd .x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#151516cc;font-size:18px}
 #pdDesc{color:#d9d3c7;margin-top:12px}
+#pdSpec{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:#1b1b1d;overflow:hidden}
+#pdSpec summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+#pdSpec summary::-webkit-details-marker{display:none}#pdSpec summary:after{content:"+";font-size:20px;color:var(--mute);transition:transform .2s}#pdSpec[open] summary:after{transform:rotate(45deg)}
+#pdSpec .spw{padding:0 16px 14px}
+#pdSpec dl{display:grid;grid-template-columns:minmax(120px,40%) 1fr;margin:0;font-size:14px}
+#pdSpec dt,#pdSpec dd{margin:0;padding:9px 0;border-top:1px solid #ffffff12}
+#pdSpec dt{color:var(--mute)}#pdSpec dd{color:#ece6da;font-weight:600}
+#pdSpec table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;text-align:left}
+#pdSpec table{table-layout:fixed}#pdSpec th{color:var(--mute);font-weight:600;padding:9px 0;border-bottom:1px solid #ffffff1f}#pdSpec th:first-child,#pdSpec td:first-child{width:40%}
+#pdSpec td{padding:9px 0;border-bottom:1px solid #ffffff0d;color:#ece6da;font-weight:600}
+#pdSpec tr.on td{color:#ff5a64}#pdSpec tr.on td:first-child:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin:0 8px 1px -15px}
+#pdSpec .spt{margin-top:14px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+
 #pdItems{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;color:#e3ddd1;font-size:15px}
 #pdItems li:before{content:"✓";color:var(--green);font-weight:900;margin-right:8px}
 #pdItems li.gift:before{content:"+";color:var(--red)}
@@ -417,7 +430,7 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
     <div class="inf">
       <h2 id="pdName"></h2>
       <div class="bigprice"><b id="pdPrice"></b><s id="pdWas"></s><span class="mute" data-i="vat">TVA incluse</span></div>
-      <p id="pdDesc"></p>
+      <p id="pdDesc"></p><details id="pdSpec" open hidden><summary>Fiche technique</summary><div class="spw"></div></details>
       <ul id="pdItems"></ul>
       <div class="opt" id="pdOpt"><div><span id="pdOptL"></span> : <span id="pdOptN"></span></div><div class="sw" id="pdSw"></div></div>
       <div class="opt" id="pdW" hidden><div><span data-i="weight">Poids</span> : <span id="pdWN"></span></div><div class="sw" id="pdWS"></div></div>

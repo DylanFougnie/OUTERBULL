@@ -471,3 +471,19 @@ led:["LED-dartbordverlichting","LED-boog die met een klem bovenop het bord vastz
 };
 return {PRODUCTS,CATS,TXT,FREE,SHIP,RECHARGE,RING};
 })();
+
+/* fiches techniques (aperçu FR) */
+window.OB.SPEC={
+ cyee90:{rows:[
+  ['Matière du fût','Tungstène 90 %'],
+  ['Pointe','Acier, 28 mm'],
+  ['Longueur du fût','51 mm'],
+  ['Longueur fût + pointe','79 mm (identique pour tous les poids)'],
+  ['Filetage','2BA'],
+  ['Tiges et ailettes','Tige à ailettes intégrée, à visser directement'],
+  ['Couleurs d\'ailettes','Noir, blanc, rouge, vert, bleu'],
+  ['Contenu','3 fûts + 3 tiges à ailettes intégrées'],
+  ['Utilisation','Cible en sisal (pointe acier), pas pour cible électronique'],
+  ['Livraison','2 colis (fûts et ailettes viennent de 2 fournisseurs)']],
+  w:{head:['Poids','Ø max du fût'],rows:{21:'6,6 mm',26:'7,1 mm',28:'7,4 mm',30:'7,6 mm'}}}
+};
