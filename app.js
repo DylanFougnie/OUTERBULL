@@ -121,6 +121,7 @@ function fillDialog(){
   $('#pdName').textContent=pn(p.id);
   $('#pdPrice').textContent=fmt(p.price+(p.w?(p.w.find(x=>x.g===wt)||{add:0}).add:0));$('#pdWas').textContent=p.was?fmt(p.was):'';$('#pdWas').hidden=!p.was;
   $('#pdDesc').textContent=pdsc(p.id);
+  {const tp=((window.OB.TIPS||{})[p.id]||{});const el=$('#pdTips');const T=tp[lang]||tp.fr;el.hidden=!T;if(T){const L=(window.OB.SPL||{})[lang]||window.OB.SPL.fr;el.querySelector('summary').textContent=L.tips||'Conseils';el.querySelector('.spw').innerHTML=T.map(([h,li])=>`<div class="spt">${esc(h)}</div><ul>${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}}
   {const sp=(window.OB.SPEC||{})[p.id];const el=$('#pdSpec');el.hidden=!sp;const L=(window.OB.SPL||{})[lang]||window.OB.SPL.fr;const tv=x=>typeof x==='string'?x:(x[lang]||x.fr);
    if(sp){el.querySelector('summary').textContent=L.t;el.querySelector('.spw').innerHTML=`<dl>${sp.rows.map(([k,v])=>`<dt>${esc(L[k]||k)}</dt><dd>${esc(tv(v))}</dd>`).join('')}</dl>`+(sp.w?`<div class="spt">${esc(L.wt)}</div><table><tr>${L.wh.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${Object.entries(sp.w.rows).map(([g,v])=>`<tr class="${+g===wt?'on':''}"><td>${g} g</td><td>${esc(v)}</td></tr>`).join('')}</table>`:'')}}
   $('#pdItems').innerHTML=pcfg?`<li class="cfgh">${esc(t('cfg_t'))}</li>`+pcfg.map((c,i)=>{const q=P(c.id);const L=phs(q,c.o);const u=L.length?phURL(L[0]):thumb(q.model,c.o||(q.opt&&q.opt[0].id));

@@ -329,6 +329,11 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 /* 3D renders sit on the same brick wall as the main scene (photos keep their own background) */
 .card .img:not(.photo),#pd .img:not(.photo),.hero-pack .img{background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(255,165,95,.16),rgba(0,0,0,0) 55%),linear-gradient(rgba(10,7,6,.38),rgba(10,7,6,.62)),var(--brick,#1a1515) center/320px}
 .card .img:not(.photo) img,#pd .img:not(.photo) #pdImg,.hero-pack .img img{filter:drop-shadow(8px 16px 16px rgba(0,0,0,.65))}
+#pdTips{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:#1b1b1d;overflow:hidden}
+#pdTips summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+#pdTips summary::-webkit-details-marker{display:none}#pdTips summary:after{content:"+";font-size:20px;color:var(--mute);transition:transform .2s}#pdTips[open] summary:after{transform:rotate(45deg)}
+#pdTips .spw{padding:0 16px 14px}#pdTips .spt{margin-top:12px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}#pdTips .spt:first-child{margin-top:0}
+#pdTips ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:#ece6da;line-height:1.5}#pdTips li{margin:4px 0}#pdTips li::marker{color:var(--red)}
 </style>
 </head>
 <body class="lock">
@@ -430,7 +435,7 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
     <div class="inf">
       <h2 id="pdName"></h2>
       <div class="bigprice"><b id="pdPrice"></b><s id="pdWas"></s><span class="mute" data-i="vat">TVA incluse</span></div>
-      <p id="pdDesc"></p><details id="pdSpec" open hidden><summary>Fiche technique</summary><div class="spw"></div></details>
+      <p id="pdDesc"></p><details id="pdSpec" open hidden><summary>Fiche technique</summary><div class="spw"></div></details><details id="pdTips" hidden><summary>Conseils du vendeur</summary><div class="spw"></div></details>
       <ul id="pdItems"></ul>
       <div class="opt" id="pdOpt"><div><span id="pdOptL"></span> : <span id="pdOptN"></span></div><div class="sw" id="pdSw"></div></div>
       <div class="opt" id="pdW" hidden><div><span data-i="weight">Poids</span> : <span id="pdWN"></span></div><div class="sw" id="pdWS"></div></div>

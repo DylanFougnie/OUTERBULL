@@ -57,6 +57,7 @@ const PRODUCTS = [
   // éclairage
   {id:'led',   cat:'light', price:69.99, ship:'ali', model:'led', ph:['led-1']},
   {id:'led360',cat:'light', price:89.99, ship:'ali', model:'led', ph:['led360-w','led360-amb']}, // AliExpress 1005011602514420, 49,91 € expédié de France, livraison gratuite prix validé par Dylan
+  {id:'kitcam',cat:'acc', price:249.99, ship:'ali', model:'board', ph:['kitcam-1','kitcam-2','kitcam-3']}, // AliExpress OV9732 Kit-EU (caméras + anneau LED montés, support, CE), ≈131,69 € ; prix validé par Dylan
 ];
 const CATS = ['packs','boards','stands','darts','acc','light'];
 const FREE = 50, SHIP = 4.99, RECHARGE = 'pack_refill';
@@ -131,7 +132,8 @@ orings100:["100 joints toriques","Joints en nylon qui empêchent les tiges de se
 orings_kit:["30 joints toriques + outil de pose","Fini les tiges qui se dévissent en plein match. Le petit joint en caoutchouc se glisse sur le filetage de la tige, entre la tige et le fût : il bloque le vissage et absorbe les vibrations. L'outil en laiton les pose en 2 secondes, sans les abîmer. Le lot contient 30 joints, de quoi équiper 10 sets de fléchettes. Pour tiges 2BA."],
 key:["Porte-clés cible","Porte-clés en métal en forme de cible."],
 led:["Arche LED Essentiel","Arche LED qui se fixe par une pince en haut de la cible. Câble de 3 m, prise européenne."],
-led360:["Éclairage LED 360° Pro","Un anneau de 120 LED qui entoure toute la cible : la lumière arrive de tous les côtés, sans ombre des fléchettes. Luminosité réglable, montage rapide sur les cibles de 45 cm."]}},
+led360:["Éclairage LED 360° Pro","Un anneau de 120 LED qui entoure toute la cible : la lumière arrive de tous les côtés, sans ombre des fléchettes. Luminosité réglable, montage rapide sur les cibles de 45 cm."],
+kitcam:["Kit scoring auto 3 caméras", "3 caméras déjà montées sur un anneau LED, compatible Autodarts : le score s'affiche tout seul sur ton téléphone. Cible et ordinateur non inclus."]}},
 
 en:{ui:{
  intro_hint:"You are the dart. Aim for the bull.",skip:"Skip intro",nav_packs:"Packs",nav_shop:"Shop",nav_premium:"Premium",nav_ship:"Shipping",nav_faq:"FAQ",
@@ -201,7 +203,8 @@ orings100:["100 O-rings","Nylon rings that stop shafts working loose."],
 orings_kit:["30 O-rings + fitting tool","No more shafts working loose mid-match. The small rubber ring slides onto the shaft thread, between shaft and barrel: it locks the thread and absorbs vibration. The brass tool fits them in 2 seconds without damaging them. 30 rings, enough for 10 sets of darts. For 2BA shafts."],
 key:["Dartboard keyring","Metal dartboard keyring."],
 led:["Essential LED arch","LED arch that clamps onto the top of the board. 3 m cable, EU plug."],
-led360:["360° LED Pro light","A ring of 120 LEDs all around the board: light from every side, no dart shadows. Adjustable brightness, quick fitting on 45 cm boards."]}},
+led360:["360° LED Pro light","A ring of 120 LEDs all around the board: light from every side, no dart shadows. Adjustable brightness, quick fitting on 45 cm boards."],
+kitcam:["Auto-scoring kit, 3 cameras", "3 cameras pre-mounted on an LED ring, Autodarts compatible: your score appears on your phone automatically. Board and computer not included."]}},
 
 de:{ui:{
  intro_hint:"Du bist der Pfeil. Ziel auf das Bull.",skip:"Intro überspringen",nav_packs:"Pakete",nav_shop:"Shop",nav_premium:"Premium",nav_ship:"Versand",nav_faq:"Fragen",
@@ -271,7 +274,8 @@ orings100:["100 O-Ringe","Nylonringe, damit sich die Schäfte nicht lösen."],
 orings_kit:["30 O-Ringe + Montagewerkzeug","Nie wieder Schäfte, die sich mitten im Spiel lösen. Der kleine Gummiring sitzt auf dem Schaftgewinde zwischen Schaft und Barrel: Er sichert das Gewinde und dämpft Vibrationen. Mit dem Messingwerkzeug in 2 Sekunden montiert, ohne den Ring zu beschädigen. 30 Ringe, genug für 10 Pfeilsätze. Für 2BA-Schäfte."],
 key:["Dart-Schlüsselanhänger","Metall-Anhänger in Dartscheibenform."],
 led:["LED-Bogen Essential","LED-Bogen, der oben an der Scheibe festgeklemmt wird. 3 m Kabel, EU-Stecker."],
-led360:["360°-LED-Beleuchtung Pro","Ein Ring aus 120 LEDs rund um die Scheibe: Licht von allen Seiten, keine Pfeilschatten. Helligkeit regelbar, schnell montiert an 45-cm-Scheiben."]}},
+led360:["360°-LED-Beleuchtung Pro","Ein Ring aus 120 LEDs rund um die Scheibe: Licht von allen Seiten, keine Pfeilschatten. Helligkeit regelbar, schnell montiert an 45-cm-Scheiben."],
+kitcam:["Auto-Scoring-Kit mit 3 Kameras", "3 Kameras fertig an einem LED-Ring montiert, Autodarts-kompatibel: Der Punktestand erscheint automatisch auf deinem Handy. Scheibe und Computer nicht enthalten."]}},
 
 es:{ui:{
  intro_hint:"Eres el dardo. Apunta al bull.",skip:"Saltar intro",nav_packs:"Packs",nav_shop:"Tienda",nav_premium:"Premium",nav_ship:"Envíos",nav_faq:"Preguntas",
@@ -341,7 +345,8 @@ orings100:["100 juntas tóricas","Juntas de nailon que evitan que las cañas se 
 orings_kit:["30 juntas tóricas + herramienta","Se acabaron las cañas que se aflojan en plena partida. La pequeña junta de goma se coloca en la rosca de la caña, entre la caña y el barril: bloquea la rosca y absorbe las vibraciones. La herramienta de latón la coloca en 2 segundos sin dañarla. 30 juntas, suficientes para 10 juegos de dardos. Para cañas 2BA."],
 key:["Llavero diana","Llavero de metal en forma de diana."],
 led:["Arco LED Essential","Arco LED que se fija con una pinza arriba de la diana. Cable de 3 m, enchufe europeo."],
-led360:["Iluminación LED 360° Pro","Un anillo de 120 LED alrededor de toda la diana: luz desde todos los lados, sin sombras de los dardos. Brillo regulable y montaje rápido en dianas de 45 cm."]}},
+led360:["Iluminación LED 360° Pro","Un anillo de 120 LED alrededor de toda la diana: luz desde todos los lados, sin sombras de los dardos. Brillo regulable y montaje rápido en dianas de 45 cm."],
+kitcam:["Kit de puntuación automática 3 cámaras", "3 cámaras ya montadas en un anillo LED, compatible con Autodarts: la puntuación aparece sola en tu móvil. Diana y ordenador no incluidos."]}},
 
 it:{ui:{
  intro_hint:"Sei la freccetta. Mira al bull.",skip:"Salta intro",nav_packs:"Pack",nav_shop:"Negozio",nav_premium:"Premium",nav_ship:"Spedizione",nav_faq:"Domande",
@@ -411,7 +416,8 @@ orings100:["100 o-ring","Anelli in nylon che impediscono alle aste di svitarsi."
 orings_kit:["30 o-ring + attrezzo di montaggio","Basta aste che si svitano in piena partita. Il piccolo anello in gomma va sul filetto dell'asta, tra asta e fusto: blocca la filettatura e assorbe le vibrazioni. L'attrezzo in ottone lo monta in 2 secondi senza rovinarlo. 30 anelli, abbastanza per 10 set di freccette. Per aste 2BA."],
 key:["Portachiavi bersaglio","Portachiavi in metallo a forma di bersaglio."],
 led:["Arco LED Essential","Arco LED che si fissa con una pinza sopra il bersaglio. Cavo da 3 m, spina europea."],
-led360:["Illuminazione LED 360° Pro","Un anello di 120 LED intorno a tutto il bersaglio: luce da ogni lato, senza ombre delle freccette. Luminosità regolabile, montaggio rapido sui bersagli da 45 cm."]}},
+led360:["Illuminazione LED 360° Pro","Un anello di 120 LED intorno a tutto il bersaglio: luce da ogni lato, senza ombre delle freccette. Luminosità regolabile, montaggio rapido sui bersagli da 45 cm."],
+kitcam:["Kit punteggio automatico 3 telecamere", "3 telecamere già montate su un anello LED, compatibile con Autodarts: il punteggio appare da solo sul telefono. Bersaglio e computer non inclusi."]}},
 
 nl:{ui:{
  intro_hint:"Jij bent de pijl. Mik op de bull.",skip:"Intro overslaan",nav_packs:"Pakketten",nav_shop:"Winkel",nav_premium:"Premium",nav_ship:"Verzending",nav_faq:"Vragen",
@@ -481,7 +487,8 @@ orings100:["100 O-ringen","Nylon ringen die voorkomen dat shafts loskomen."],
 orings_kit:["30 O-ringen + montagetool","Nooit meer shafts die midden in een potje losdraaien. Het rubberen ringetje zit op de schroefdraad van de shaft, tussen shaft en barrel: het zet de draad vast en dempt trillingen. Met het messing tooltje plaats je ze in 2 seconden zonder ze te beschadigen. 30 ringen, genoeg voor 10 sets pijlen. Voor 2BA-shafts."],
 key:["Dartbord-sleutelhanger","Metalen sleutelhanger in dartbordvorm."],
 led:["LED-boog Essential","LED-boog die met een klem bovenop het bord vastzit. Kabel van 3 m, EU-stekker."],
-led360:["360° LED-verlichting Pro","Een ring van 120 leds rondom het hele bord: licht van alle kanten, geen schaduw van je pijlen. Helderheid instelbaar, snel gemonteerd op borden van 45 cm."]}}
+led360:["360° LED-verlichting Pro","Een ring van 120 leds rondom het hele bord: licht van alle kanten, geen schaduw van je pijlen. Helderheid instelbaar, snel gemonteerd op borden van 45 cm."],
+kitcam:["Auto-scoringkit met 3 camera's", "3 camera's al gemonteerd op een ledring, compatibel met Autodarts: je score verschijnt vanzelf op je telefoon. Bord en computer niet inbegrepen."]}}
 };
 return {PRODUCTS,CATS,TXT,FREE,SHIP,RECHARGE,RING};
 })();
@@ -539,3 +546,43 @@ window.OB.SPL={
  pack_stand:{rows:[['box',v('Anneau EVA, trépied avec sac de transport, kit mural offert','EVA ring, stand with carry bag, free wall kit','EVA-Ring, Ständer mit Tasche, Wandkit gratis','Anillo EVA, trípode con bolsa, kit de pared gratis','Anello EVA, treppiede con borsa, kit da muro in regalo','EVA-ring, standaard met draagtas, gratis wandset')],...STAND.filter(r=>['height','folded','fit','warranty'].includes(r[0])),['rcol',RINGC],['ship',MULTI]]},
  pack_light:{rows:[['box',v('Arche LED, anneau EVA','LED arch, EVA ring','LED-Bogen, EVA-Ring','Arco LED, anillo EVA','Arco LED, anello EVA','LED-boog, EVA-ring')],['cable','3 m'],['plug',v('Européenne','European (EU)','Europäisch (EU)','Europeo (UE)','Europea (UE)','Europees (EU)')],['fit',B45],['rcol',RINGC],['ship',TWO]]},
  };}
+
+/* Kit scoring auto : fiche technique + conseils du vendeur (notice validée) */
+{const v=(fr,en,de,es,it,nl)=>({fr,en,de,es,it,nl});
+ Object.assign(window.OB.SPL.fr,{cams:'Caméras',res:'Résolution',fps:'Images par seconde',light:'Éclairage',soft:'Logiciel',req:'À prévoir',cert:'Normes',tips:'Conseils du vendeur'});
+ Object.assign(window.OB.SPL.en,{cams:'Cameras',res:'Resolution',fps:'Frames per second',light:'Lighting',soft:'Software',req:'You will also need',cert:'Standards',tips:"Seller's tips"});
+ Object.assign(window.OB.SPL.de,{cams:'Kameras',res:'Auflösung',fps:'Bilder pro Sekunde',light:'Beleuchtung',soft:'Software',req:'Zusätzlich nötig',cert:'Normen',tips:'Tipps vom Verkäufer'});
+ Object.assign(window.OB.SPL.es,{cams:'Cámaras',res:'Resolución',fps:'Imágenes por segundo',light:'Iluminación',soft:'Software',req:'Necesitarás',cert:'Normas',tips:'Consejos del vendedor'});
+ Object.assign(window.OB.SPL.it,{cams:'Telecamere',res:'Risoluzione',fps:'Fotogrammi al secondo',light:'Illuminazione',soft:'Software',req:'Ti serve anche',cert:'Norme',tips:'Consigli del venditore'});
+ Object.assign(window.OB.SPL.nl,{cams:"Camera's",res:'Resolutie',fps:'Beelden per seconde',light:'Verlichting',soft:'Software',req:'Daarnaast nodig',cert:'Normen',tips:'Tips van de verkoper'});
+ window.OB.SPEC.kitcam={rows:[
+  ['cams',v('3 caméras USB OV9732, déjà montées sur l’anneau','3 OV9732 USB cameras, pre-mounted on the ring','3 USB-Kameras OV9732, fertig am Ring montiert','3 cámaras USB OV9732, ya montadas en el anillo','3 telecamere USB OV9732, già montate sull’anello',"3 USB-camera's OV9732, al op de ring gemonteerd")],
+  ['res','1280 × 720'],['fps','30'],
+  ['light',v('Anneau LED et bande LED intégrés, anti-ombre','Built-in LED ring and LED strip, shadow-free','LED-Ring und LED-Streifen integriert, schattenfrei','Anillo LED y tira LED integrados, sin sombras','Anello LED e striscia LED integrati, senza ombre','Ingebouwde ledring en ledstrip, zonder schaduw')],
+  ['mount',v('Support mural et visserie inclus','Wall bracket and screws included','Wandhalterung und Schrauben enthalten','Soporte de pared y tornillería incluidos','Supporto a muro e viteria inclusi','Muurbeugel en schroeven inbegrepen')],
+  ['soft',v('Compatible Autodarts (compte gratuit)','Autodarts compatible (free account)','Autodarts-kompatibel (kostenloses Konto)','Compatible con Autodarts (cuenta gratuita)','Compatibile con Autodarts (account gratuito)','Compatibel met Autodarts (gratis account)')],
+  ['fit',v('Cibles sisal de 45 cm','45 cm sisal boards','Sisal-Scheiben 45 cm','Dianas de sisal de 45 cm','Bersagli in sisal da 45 cm','Sisal borden van 45 cm')],
+  ['req',v('PC (Windows, Mac, Linux) ou Raspberry Pi 4/5, hub USB alimenté conseillé','PC (Windows, Mac, Linux) or Raspberry Pi 4/5, powered USB hub recommended','PC (Windows, Mac, Linux) oder Raspberry Pi 4/5, aktiver USB-Hub empfohlen','PC (Windows, Mac, Linux) o Raspberry Pi 4/5, hub USB con alimentación recomendado','PC (Windows, Mac, Linux) o Raspberry Pi 4/5, hub USB alimentato consigliato','Pc (Windows, Mac, Linux) of Raspberry Pi 4/5, actieve USB-hub aangeraden')],
+  ['box',v('Cible et ordinateur non inclus','Board and computer not included','Scheibe und Computer nicht enthalten','Diana y ordenador no incluidos','Bersaglio e computer non inclusi','Bord en computer niet inbegrepen')],
+  ['cert','CE, FCC, RoHS']]};
+ window.OB.TIPS={kitcam:{
+ fr:[["Ce qu'il te faut",["Une cible sisal de 45 cm (pointe acier).","Un ordinateur : Raspberry Pi 4 ou 5 (le plus simple), ou un PC Windows, Mac ou Linux.","3 ports USB libres, idéalement avec un hub USB alimenté pour éviter les coupures.","Un compte Autodarts gratuit sur autodarts.com.","Un téléphone, une tablette ou une TV pour afficher le score."]],
+     ["Montage (environ 20 min)",["Accroche la cible à 1,73 m du sol au centre du bull.","Fixe le support mural au-dessus de la cible, puis pose l'anneau bien centré et parallèle : une caméra en haut, deux en bas.","Ne dévisse pas les caméras, elles sont réglées en usine.","Attache les câbles USB hors de portée des fléchettes.","Évite une fenêtre ou un spot puissant juste en face de la cible."]],
+     ["Installation et calibrage",["Installe Autodarts (autodarts.com/downloads) sur ton PC ou ton Raspberry Pi.","Crée ta cible dans l'appli et choisis les 3 caméras.","Allume la LED, puis lance le calibrage automatique de chaque caméra.","Réglages conseillés : 1280 × 720 à 30 images par seconde.","Recalibre si tu bouges la cible ou l'anneau."]]],
+ en:[["What you need",["A 45 cm sisal board (steel tip).","A computer: Raspberry Pi 4 or 5 (easiest), or a Windows, Mac or Linux PC.","3 free USB ports, ideally with a powered USB hub to avoid drop-outs.","A free Autodarts account at autodarts.com.","A phone, tablet or TV to show the score."]],
+     ["Mounting (about 20 min)",["Hang the board with the bull 1.73 m from the floor.","Fix the wall bracket above the board, then fit the ring centred and parallel: one camera at the top, two at the bottom.","Do not unscrew the cameras, they are factory-aligned.","Tie the USB cables out of reach of the darts.","Avoid a window or strong spotlight right in front of the board."]],
+     ["Setup and calibration",["Install Autodarts (autodarts.com/downloads) on your PC or Raspberry Pi.","Create your board in the app and select the 3 cameras.","Switch on the LED, then run auto-calibration for each camera.","Recommended settings: 1280 × 720 at 30 frames per second.","Recalibrate if you move the board or the ring."]]],
+ de:[["Das brauchst du",["Eine Sisal-Scheibe 45 cm (Steeldart).","Einen Computer: Raspberry Pi 4 oder 5 (am einfachsten) oder einen PC mit Windows, Mac oder Linux.","3 freie USB-Anschlüsse, am besten mit aktivem USB-Hub gegen Aussetzer.","Ein kostenloses Autodarts-Konto auf autodarts.com.","Ein Handy, Tablet oder TV für die Punkteanzeige."]],
+     ["Montage (ca. 20 Min.)",["Häng die Scheibe so auf, dass das Bull 1,73 m über dem Boden ist.","Befestige die Wandhalterung über der Scheibe und setz den Ring zentriert und parallel auf: eine Kamera oben, zwei unten.","Schraub die Kameras nicht ab, sie sind ab Werk ausgerichtet.","Befestige die USB-Kabel außerhalb der Reichweite der Darts.","Vermeide ein Fenster oder starken Strahler direkt gegenüber der Scheibe."]],
+     ["Installation und Kalibrierung",["Installiere Autodarts (autodarts.com/downloads) auf deinem PC oder Raspberry Pi.","Leg deine Scheibe in der App an und wähle die 3 Kameras.","Schalte die LED ein und starte die automatische Kalibrierung für jede Kamera.","Empfohlene Einstellungen: 1280 × 720 bei 30 Bildern pro Sekunde.","Kalibriere neu, wenn du Scheibe oder Ring bewegst."]]],
+ es:[["Lo que necesitas",["Una diana de sisal de 45 cm (punta de acero).","Un ordenador: Raspberry Pi 4 o 5 (lo más sencillo), o un PC Windows, Mac o Linux.","3 puertos USB libres, mejor con un hub USB con alimentación para evitar cortes.","Una cuenta gratuita de Autodarts en autodarts.com.","Un móvil, tablet o TV para ver la puntuación."]],
+     ["Montaje (unos 20 min)",["Cuelga la diana con el centro del bull a 1,73 m del suelo.","Fija el soporte de pared encima de la diana y coloca el anillo centrado y paralelo: una cámara arriba, dos abajo.","No desatornilles las cámaras, vienen ajustadas de fábrica.","Sujeta los cables USB lejos de los dardos.","Evita una ventana o un foco potente justo enfrente de la diana."]],
+     ["Instalación y calibración",["Instala Autodarts (autodarts.com/downloads) en tu PC o Raspberry Pi.","Crea tu diana en la app y elige las 3 cámaras.","Enciende la LED y lanza la calibración automática de cada cámara.","Ajustes recomendados: 1280 × 720 a 30 imágenes por segundo.","Vuelve a calibrar si mueves la diana o el anillo."]]],
+ it:[["Cosa ti serve",["Un bersaglio in sisal da 45 cm (punta in acciaio).","Un computer: Raspberry Pi 4 o 5 (la soluzione più semplice), o un PC Windows, Mac o Linux.","3 porte USB libere, meglio con un hub USB alimentato per evitare interruzioni.","Un account Autodarts gratuito su autodarts.com.","Un telefono, tablet o TV per vedere il punteggio."]],
+     ["Montaggio (circa 20 min)",["Appendi il bersaglio con il centro del bull a 1,73 m da terra.","Fissa il supporto a muro sopra il bersaglio, poi monta l'anello centrato e parallelo: una telecamera in alto, due in basso.","Non svitare le telecamere, sono regolate in fabbrica.","Fissa i cavi USB lontano dalle freccette.","Evita una finestra o un faretto potente proprio davanti al bersaglio."]],
+     ["Installazione e calibrazione",["Installa Autodarts (autodarts.com/downloads) sul PC o sul Raspberry Pi.","Crea il tuo bersaglio nell'app e scegli le 3 telecamere.","Accendi il LED e avvia la calibrazione automatica di ogni telecamera.","Impostazioni consigliate: 1280 × 720 a 30 fotogrammi al secondo.","Ricalibra se sposti il bersaglio o l'anello."]]],
+ nl:[["Wat je nodig hebt",["Een sisal dartbord van 45 cm (stalen punt).","Een computer: Raspberry Pi 4 of 5 (het makkelijkst), of een pc met Windows, Mac of Linux.","3 vrije USB-poorten, liefst met een actieve USB-hub tegen uitval.","Een gratis Autodarts-account op autodarts.com.","Een telefoon, tablet of tv om de score te tonen."]],
+     ["Montage (ongeveer 20 min)",["Hang het bord op met de bull op 1,73 m van de vloer.","Bevestig de muurbeugel boven het bord en plaats de ring gecentreerd en parallel: één camera boven, twee onder.","Schroef de camera's niet los, ze zijn in de fabriek afgesteld.","Bind de USB-kabels vast buiten bereik van de pijlen.","Vermijd een raam of felle spot recht tegenover het bord."]],
+     ["Installatie en kalibratie",["Installeer Autodarts (autodarts.com/downloads) op je pc of Raspberry Pi.","Maak je bord aan in de app en kies de 3 camera's.","Zet de led aan en start de automatische kalibratie voor elke camera.","Aanbevolen instellingen: 1280 × 720 bij 30 beelden per seconde.","Kalibreer opnieuw als je het bord of de ring verplaatst."]]]
+ }};
+}
