@@ -55,8 +55,8 @@ const PRODUCTS = [
   {id:'orings_kit',cat:'acc',price:5.99, ship:'ali', model:'oringskit', ph:['oringtool-1','orings-1']},
   {id:'key',   cat:'acc', price:5.99, ship:'ali', model:'key', hidden:true},
   // éclairage
-  {id:'led',   cat:'light', price:69.99, ship:'ali', model:'led', ph:['led-1','led-2']},
-  {id:'led360',cat:'light', price:89.99, ship:'ali', model:'led', ph:['led360-1','led360-2','led360-3']}, // AliExpress 1005011602514420, 49,91 € expédié de France, livraison gratuite prix validé par Dylan
+  {id:'led',   cat:'light', price:69.99, ship:'ali', model:'led', ph:['led-1']},
+  {id:'led360',cat:'light', price:89.99, ship:'ali', model:'led', ph:['led360-w','led360-3']}, // AliExpress 1005011602514420, 49,91 € expédié de France, livraison gratuite prix validé par Dylan
 ];
 const CATS = ['packs','boards','stands','darts','acc','light'];
 const FREE = 50, SHIP = 4.99, RECHARGE = 'pack_refill';
