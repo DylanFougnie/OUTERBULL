@@ -73,7 +73,7 @@ function renderShop(){
 const io='IntersectionObserver' in window&&!reduce?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
 function reveal(){document.querySelectorAll('.rv:not(.seen)').forEach((el,i)=>{if(!io){el.classList.add('seen');return}el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
 /* real-photo gallery (stop-motion prints) */
-const GAL=[['d22-2','d22'],['d20-2','d20'],['set6-3','set6'],['led-2','led'],['d22-3','d22'],['d20-3','d20'],['set6-2','set6']];
+const GAL=[['d22-2','d22'],['d20-2','d20'],['rose21-1','rose21'],['led-2','led'],['d22-3','d22'],['d20-3','d20'],['rose21-3','rose21']];
 const GPOS=[[-6,-4,-3],[5,3,4],[-3,6,-6],[7,-5,2],[-7,2,5],[2,-6,-2],[0,1,1.5]];
 function renderGal(){
   const T=$('#galT');if(!T)return;
