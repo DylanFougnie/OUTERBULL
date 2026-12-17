@@ -278,12 +278,13 @@ $('#baR').addEventListener('input',e=>{$('#after').style.clipPath=`inset(0 0 0 $
 
 /* ---------- scroll + story UI ---------- */
 let lenis=null,storyP=0,mode='intro';
+try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);
 const story=$('#story');
 let onScrollUI=()=>{
   galUI();
   const r=story.getBoundingClientRect();
   storyP=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
-  $('#gl').style.opacity=r.bottom<innerHeight*.35?0:1;
+  $('#gl').style.opacity=(mode!=='story'||r.bottom>=innerHeight*.35)?1:0;
   if(mode!=='story')return;
   $('#sp0').classList.toggle('off',storyP>.06);
   CAPS.forEach(([k,a,b])=>{const el=document.getElementById('cap_'+k);if(el)el.classList.toggle('off',!(storyP>=a&&storyP<b))});
@@ -693,7 +694,7 @@ function startIntro(){
   requestAnimationFrame(wait);
 }
 function runIntro(){
-  hideLoader();
+  scrollTo(0,0);$('#gl').style.opacity=1;hideLoader();
   gsap.ticker.lagSmoothing(250,50);setTimeout(()=>{if(!done)finishIntro()},9000);
   $('#hdr').style.opacity=0;$('#shipbar').style.opacity=0;
   tl=gsap.timeline({onComplete:finishIntro});
