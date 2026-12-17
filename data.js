@@ -14,7 +14,7 @@ const FINISH = [{id:'silver',hex:'#c9cdd2'},{id:'gold',hex:'#d4a640'}];
 // ship: ali = 6–9 j, eu = 4–6 j (Kirstein, réexpédié), mix = plusieurs colis 7–12 j, premium = 10–20 j, perso = 8–15 j
 const PRODUCTS = [
   // packs
-  {id:'pack_all',  cat:'packs', price:199.99, was:227.94, ship:'mix', opt:RING, model:'all', items:['board','stand','ring','mat',['d22','d20']], gift:true, star:true},
+  {id:'pack_all',  cat:'packs', price:199.99, was:227.94, ship:'mix', opt:RING, model:'all', studio:true, items:['board','stand','ring','mat',['d22','d20']], gift:true, star:true},
   {id:'pack_start',cat:'packs', price:84.99,  was:102.97, ship:'mix', opt:RING, model:'start', items:['board','ring'], gift:true},
   {id:'pack_stand',cat:'packs', price:99.99,  was:109.98, ship:'mix', opt:RING, model:'standset', items:['ring','stand'], gift:true},
   {id:'pack_light',cat:'packs', price:89.99,  was:109.98, ship:'ali', opt:RING, model:'lightset', items:['led','ring'], two:true, note:'light_note'},

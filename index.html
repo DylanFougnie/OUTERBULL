@@ -329,6 +329,14 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 /* 3D renders sit on the same brick wall as the main scene (photos keep their own background) */
 .card .img:not(.photo),#pd .img:not(.photo),.hero-pack .img{background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(255,165,95,.16),rgba(0,0,0,0) 55%),linear-gradient(rgba(10,7,6,.38),rgba(10,7,6,.62)),var(--brick,#1a1515) center/320px}
 .card .img:not(.photo) img,#pd .img:not(.photo) #pdImg,.hero-pack .img img{filter:drop-shadow(8px 16px 16px rgba(0,0,0,.65))}
+.card .img.studio:not(.photo),#pd .img.studio:not(.photo),.hero-pack .img.studio{background:radial-gradient(ellipse 75% 55% at 50% 42%,#ffffff,#f1eee8 60%,#e2ddd4)}
+.card .img.studio:not(.photo) img,#pd .img.studio:not(.photo) #pdImg,.hero-pack .img.studio img{filter:drop-shadow(10px 18px 14px rgba(40,30,20,.28))}.card .img.studio img{object-fit:contain}.hero-pack .img.studio{display:block;position:relative}.hero-pack .img.studio img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#pdItems .pth2 img{cursor:zoom-in;transition:transform .2s}#pdItems .pth2 img:hover{transform:scale(1.08)}
+#zoomBox{position:fixed;inset:0;z-index:9999;background:rgba(8,6,6,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;pointer-events:none;transition:opacity .25s;cursor:zoom-out;padding:24px}
+#zoomBox.on{opacity:1;pointer-events:auto}#zoomBox img{max-width:min(92vw,900px);max-height:80vh;border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#zoomBox p{color:#f4efe6;font-weight:700;font-size:16px;margin:0}#zoomBox button{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:#1b1b1d;color:#fff;font-size:24px;cursor:pointer}
+#intro .pov{position:absolute;right:17vw;bottom:-7vh;height:76vh;width:auto;transform:rotate(148deg);transform-origin:50% 50%;opacity:0;pointer-events:none;filter:drop-shadow(-18px 24px 22px rgba(0,0,0,.55));z-index:2}
+@media(max-width:760px){#intro .pov{right:6vw;height:62vh;bottom:-8vh}}
 #pdTips{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:#1b1b1d;overflow:hidden}
 #pdTips summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
 #pdTips summary::-webkit-details-marker{display:none}#pdTips summary:after{content:"+";font-size:20px;color:var(--mute);transition:transform .2s}#pdTips[open] summary:after{transform:rotate(45deg)}
@@ -342,6 +350,7 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 
 <div id="intro" aria-hidden="true">
   <div class="speed"></div><div class="vig"></div>
+  <img class="pov" src="img/intro-dart.webp" alt="">
   <div class="brand">OUTERBULL</div>
   <div class="hint" data-i="intro_hint">Tu es la fléchette. Vise le bull.</div>
   <div class="flash"></div><div class="black"></div>

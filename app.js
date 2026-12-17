@@ -35,7 +35,7 @@ function card(p){
   if(p.premium)tags.push(`<span class="tag gold">★ ${esc(t('premium'))}</span>`);
   else if(p.was)tags.push(`<span class="tag">${esc(t('save').replace('{x}',fmt(p.was-p.price)))}</span>`);
   const dots=p.opt?`<div class="dots">${p.opt.map(o=>`<i style="background:${o.hex}"></i>`).join('')}</div>`:'';
-  return `<article class="card rv"><div class="img${hasPh(p)?' photo':''}${p.ph&&p.ph.length>1?' duo':''}">${imgHTML(p,null,true)}${tags.join('')}</div><div class="body"><h3>${esc(pn(p.id))}</h3><p class="d">${esc(pdsc(p.id))}</p>${dots}<div class="pr"><b>${esc(fmt(p.price))}</b>${p.was?`<s>${esc(fmt(p.was))}</s>`:''}</div></div><button class="open" type="button" data-open="${p.id}" aria-label="${esc(pn(p.id))}"></button></article>`;
+  return `<article class="card rv"><div class="img${hasPh(p)?' photo':''}${p.studio?' studio':''}${p.ph&&p.ph.length>1?' duo':''}">${imgHTML(p,null,true)}${tags.join('')}</div><div class="body"><h3>${esc(pn(p.id))}</h3><p class="d">${esc(pdsc(p.id))}</p>${dots}<div class="pr"><b>${esc(fmt(p.price))}</b>${p.was?`<s>${esc(fmt(p.was))}</s>`:''}</div></div><button class="open" type="button" data-open="${p.id}" aria-label="${esc(pn(p.id))}"></button></article>`;
 }
 function renderAll(){
   document.documentElement.lang=lang;$('#lang').value=lang;
@@ -48,7 +48,7 @@ function renderAll(){
   $('#steps').innerHTML=CAPS.map(()=>'<i><b></b></i>').join('');
   // hero pack
   const A=P('pack_all');
-  $('#heroPack').innerHTML=`<div class="img">${imgHTML(A)}</div><div><span class="tag">★ ${esc(t('star'))}</span><h2 style="margin-top:14px">${esc(pn(A.id))}</h2><p style="margin-top:12px;color:#d9d3c7">${esc(pdsc(A.id))}</p><ul>${A.items.map(i=>`<li>${esc(iname(i))}</li>`).join('')}<li class="gift">${esc(t('gift'))}</li></ul><div class="bigprice"><b>${esc(fmt(A.price))}</b><s>${esc(fmt(A.was))}</s><span class="tag">${esc(t('save').replace('{x}',fmt(A.was-A.price)))}</span></div><p class="ship2"><strong>${esc(t('multi'))}</strong> · ${esc(t('sh_mix'))}</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button class="btn" type="button" data-open="pack_all">${esc(t('see'))}</button></div></div>`;
+  $('#heroPack').innerHTML=`<div class="img${A.studio?' studio':''}">${imgHTML(A)}</div><div><span class="tag">★ ${esc(t('star'))}</span><h2 style="margin-top:14px">${esc(pn(A.id))}</h2><p style="margin-top:12px;color:#d9d3c7">${esc(pdsc(A.id))}</p><ul>${A.items.map(i=>`<li>${esc(iname(i))}</li>`).join('')}<li class="gift">${esc(t('gift'))}</li></ul><div class="bigprice"><b>${esc(fmt(A.price))}</b><s>${esc(fmt(A.was))}</s><span class="tag">${esc(t('save').replace('{x}',fmt(A.was-A.price)))}</span></div><p class="ship2"><strong>${esc(t('multi'))}</strong> · ${esc(t('sh_mix'))}</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button class="btn" type="button" data-open="pack_all">${esc(t('see'))}</button></div></div>`;
   renderGal();
   $('#packGrid').innerHTML=LIVE.filter(p=>p.cat==='packs'&&p.id!=='pack_all').map(card).join('');
   // premium
@@ -129,6 +129,7 @@ function fillDialog(){
     const sw=q.opt?`<div class="psw">${q.opt.map(o=>`<button type="button" class="dot" data-ci="${i}" data-o="${o.id}" aria-pressed="${o.id===c.o}" title="${esc(t('c_'+o.id))}" aria-label="${esc(t('c_'+o.id))}"><i style="background:${o.hex}"></i></button>`).join('')}<span>${esc(t('c_'+c.o))}</span></div>`:'';
     return `<li class="pit"><span class="pth2">${u?`<img src="${u}" alt="">`:''}</span><div><b>${esc(pn(c.id))}</b>${ch}${sw}</div></li>`}).join('')+(p.gift?`<li class="gift">${esc(t('gift'))}</li>`:''):'';
   $('#pdItems').hidden=!p.items;
+  $('#pdItems').querySelectorAll('.pth2 img').forEach(im=>{im.title=t('zoom')||'';im.onclick=e=>{e.stopPropagation();zoomImg(im.src,im.closest('.pit').querySelector('b').textContent)}});
   $('#pdTag').innerHTML=p.premium?`<span class="tag gold">★ ${esc(t('premium'))}</span>`:p.was?`<span class="tag">${esc(t('save').replace('{x}',fmt(p.was-p.price)))}</span>`:'';
   $('#pdOpt').hidden=!p.opt||!!pcfg;
   if(p.opt){
@@ -149,6 +150,9 @@ function fillDialog(){
 /* desktop: image column as tall as the info column (no empty band under the photo), capped to the visible box */
 function fitImg(){const b=$('#pdBox');if(innerWidth<761){b.style.height='';return}const box=pd.querySelector('.box'),inf=pd.querySelector('.inf');b.style.height='';requestAnimationFrame(()=>{const h=Math.min(inf.offsetHeight,box.clientHeight);b.style.height=Math.max(b.offsetWidth,h)+'px'})}
 addEventListener('resize',()=>{if(cur)fitImg()});
+function zoomImg(src,cap){let z=$('#zoomBox');if(!z){z=document.createElement('div');z.id='zoomBox';z.innerHTML='<button type="button" aria-label="×">×</button><img alt=""><p></p>';document.body.appendChild(z);
+  const close=()=>z.classList.remove('on');z.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'&&z.classList.contains('on')){e.stopPropagation();close()}},true)}
+  z.querySelector('img').src=src;z.querySelector('p').textContent=cap||'';z.classList.add('on')}
 function buildGal(){
   const p=cur;G=phs(p,opt).map(n=>({u:phURL(n),ph:1}));
   if(!G.length){const u=pcfg?(thumbBig(p.model,opt,cfgStr())||thumb(p.model,opt)):thumb(p.model,opt,p.text?$('#pdText').value.trim():undefined);if(u)G.push({u,ph:0})}
@@ -158,7 +162,7 @@ function buildGal(){
 }
 function showG(){
   const g=G[gi];const im=$('#pdImg');const box=$('#pdBox');
-  box.classList.toggle('photo',!!(g&&g.ph));
+  box.classList.toggle('photo',!!(g&&g.ph));box.classList.toggle('studio',!!(cur&&cur.studio&&g&&!g.ph));
   $('#pdCap').textContent=g&&!g.ph?t('render'):'';
   if(!g){im.removeAttribute('src');return}
   if(im.getAttribute('src')!==g.u){im.classList.remove('sw');void im.offsetWidth;im.classList.add('sw');im.src=g.u}
@@ -435,7 +439,7 @@ function boardSet(hex,{darts=false,led=false,dp=null}={}){const g=new R3.Group()
   if(led)g.add(mLed());return g}
 
 const BUILD={
- all:(o,x)=>{const c=cfgParse(x)||[];const mid=(c.find(k=>k.id==='mat')||{}).o||'mat1';const dk=c.find(k=>DARTS[k.id]);const g=new R3.Group();const s=boardSet(o,{darts:true,dp:dk?DARTS[dk.id]:DARTS.d22});s.add(mStand());g.add(s);const m=mMat(null,15,2.2,matTexFor(mid));m.position.set(0,-17.3,9);g.add(m);return g},
+ all:(o,x)=>{const c=cfgParse(x)||[];const mid=(c.find(k=>k.id==='mat')||{}).o||'mat1';const dk=c.find(k=>DARTS[k.id]);const g=new R3.Group();const s=boardSet(o,{darts:true,dp:dk?DARTS[dk.id]:DARTS.d22});s.add(mStand());g.add(s);const m=mMat(null,20,4.4,matTexFor(mid));m.rotation.y=-.62;m.position.set(3.2,-17.3,8.4);g.add(m);return g},
  start:o=>{const g=boardSet(o,{darts:true});return g},
  standset:o=>{const g=boardSet(o);g.add(mStand());return g},
  lightset:o=>boardSet(o,{led:true}),
@@ -461,7 +465,7 @@ const BUILD={
  shafts:()=>mShafts(),tips:()=>mTips(M.steel),tipsti:()=>mTips(M.gold),stone:()=>mStone(),orings:()=>mOrings(false),oringskit:()=>mOrings(true),score:()=>mScore(),
  led:()=>boardSet(null,{led:true}),
 };
-const DIRS={mat:[0,.2,1],all:[.55,.5,1],stand:[.6,.15,1],standset:[.6,.15,1]};
+const ZOOM={all:.92};const DIRS={mat:[0,.2,1],all:[.22,.26,1],stand:[.6,.15,1],standset:[.6,.15,1]};
 function envFor(r){const pm=new R3.PMREMGenerator(r);const es=new R3.Scene();es.add(new R3.Mesh(new R3.BoxGeometry(30,30,30),new R3.MeshBasicMaterial({color:0x0b0b0c,side:R3.BackSide})));
   const pane=(w,h,x,y,z,c)=>{const m=new R3.Mesh(new R3.PlaneGeometry(w,h),new R3.MeshBasicMaterial({color:c,side:R3.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
   pane(10,4,-6,8,6,0xffffff);pane(6,6,9,2,-4,0xffd9c0);pane(4,10,-10,0,-2,0x8899aa);const tx=pm.fromScene(es,.03).texture;pm.dispose();return tx}
@@ -480,10 +484,11 @@ function renderThumb(model,o,x,big){
   const obj=b(o,x);TS.add(obj);
   const box=new R3.Box3().setFromObject(obj),sp=box.getBoundingSphere(new R3.Sphere());
   const dir=V(...(DIRS[model]||[.35,.22,1])).normalize();
-  const dist=sp.radius/Math.sin(R3.MathUtils.degToRad(15))*(big?.83:.9);
-  TCam.position.copy(sp.center).addScaledVector(dir,dist);TCam.lookAt(sp.center);TCam.near=dist/50;TCam.far=dist*4;TCam.updateProjectionMatrix();
-  if(big)TR.setSize(1100,1100,false);
-  TR.render(TS,TCam);
+  const dist=sp.radius/Math.sin(R3.MathUtils.degToRad(15))*(big?.83:.9)*(ZOOM[model]||1)*(big&&model==='all'?1.15:1);
+  const tg=sp.center.clone();if(model==='all')tg.y-=sp.radius*(big?.12:.04);TCam.position.copy(tg).addScaledVector(dir,dist);TCam.lookAt(tg);TCam.near=dist/50;TCam.far=dist*4;TCam.updateProjectionMatrix();
+  const asp=(big&&model==='all')?.6:1;TCam.aspect=asp;TCam.updateProjectionMatrix();
+  if(big)TR.setSize(1100,Math.round(1100/asp),false);
+  TR.render(TS,TCam);TCam.aspect=1;TCam.updateProjectionMatrix();
   let u;try{u=TC.toDataURL('image/webp',.88);if(!u.startsWith('data:image/webp'))u=TC.toDataURL('image/png')}catch(e){u=null}
   TS.remove(obj);if(big)TR.setSize(560,560,false);
   cache[k]=u;return u;
@@ -656,7 +661,7 @@ function poseIntro(time){
   const sx=(Math.random()-.5)*IN.shake,sy=(Math.random()-.5)*IN.shake;
   cam.position.set(Math.sin(time*2.2)*.35*w+sx,BY+.25*w+Math.cos(time*1.7)*.2*w+sy,24-23.4*ease);
   cam.lookAt(0,BY,0);cam.rotateZ(k*1.4);
-  ringG.visible=false;led.visible=false;darts.forEach(d=>d.visible=false);pov.visible=k<.9;
+  ringG.visible=false;led.visible=false;darts.forEach(d=>d.visible=false);pov.visible=false;
 }
 let last=0,sp=0,fa=.016,fc=0;
 function loop(ms){
@@ -681,6 +686,7 @@ function startIntro(){
   if(reduce||!window.gsap){finishIntro();return}
   $('#hdr').style.opacity=0;$('#shipbar').style.opacity=0;
   tl=gsap.timeline({onComplete:finishIntro});
+  tl.fromTo(q('.pov'),{opacity:0,y:60},{opacity:1,y:0,duration:.7,ease:'power3.out'},0).to(q('.pov'),{x:'-26vw',y:'-30vh',scale:.18,rotation:'+=8',duration:1.15,ease:'power3.in'},1.5).to(q('.pov'),{opacity:0,duration:.25},2.4);
   tl.to(q('.brand'),{opacity:1,duration:.6,ease:'power2.out'},0).to(q('.hint'),{opacity:1,duration:.5},.3)
     .to([q('.brand'),q('.hint')],{opacity:0,duration:.3},1.4)
     .to(IN,{k:1,duration:1.35,ease:'none'},1.5).to(q('.speed'),{opacity:1,duration:.9,ease:'power2.in'},1.7)
