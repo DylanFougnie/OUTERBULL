@@ -674,7 +674,7 @@ function loop(ms){
 const ov=$('#intro'),q=s=>ov.querySelector(s);
 let done=false,tl=null;
 function finishIntro(){
-  if(done)return;done=true;if(tl)tl.kill();
+  if(done)return;done=true;if(tl)tl.kill();if(window.gsap)gsap.ticker.lagSmoothing(500,33);hideLoader();
   mode='story';pov.visible=false;ringG.visible=true;led.visible=true;cam.fov=40;cam.updateProjectionMatrix();
   document.body.classList.remove('lock');lenis&&lenis.start();$('#skip').remove();onScrollUI();sp=storyP;
   if(window.gsap&&!reduce){gsap.to(ov,{opacity:0,duration:.8,ease:'power2.out',onComplete:()=>ov.remove()});gsap.from('#sp0>*',{y:40,opacity:0,duration:.9,stagger:.08,ease:'power3.out',delay:.1});gsap.from(['#hdr','#shipbar'],{y:-30,opacity:0,duration:.8,delay:.2})}else ov.remove();
@@ -682,8 +682,19 @@ function finishIntro(){
 }
 $('#skip').addEventListener('click',finishIntro);
 function startIntro(){
-  hideLoader();resize();requestAnimationFrame(loop);
-  if(reduce||!window.gsap){finishIntro();return}
+  resize();
+  if(reduce||!window.gsap){hideLoader();requestAnimationFrame(loop);finishIntro();return}
+  // warm up first: compile shaders and wait for smooth frames, so the timeline never runs while the GPU is still busy
+  try{poseIntro(0);R.compile(S,cam)}catch(e){}
+  requestAnimationFrame(loop);
+  let good=0,lastT=performance.now();const t0=lastT;
+  const go=()=>{if(done)return;if(document.hidden){addEventListener('visibilitychange',function v(){if(!document.hidden){removeEventListener('visibilitychange',v);lastT=performance.now();requestAnimationFrame(wait)}});return}runIntro()};
+  const wait=now=>{if(done)return;const dt=now-lastT;lastT=now;good=dt<45?good+1:0;if(good>=4||now-t0>4000)go();else requestAnimationFrame(wait)};
+  requestAnimationFrame(wait);
+}
+function runIntro(){
+  hideLoader();
+  gsap.ticker.lagSmoothing(250,50);setTimeout(()=>{if(!done)finishIntro()},9000);
   $('#hdr').style.opacity=0;$('#shipbar').style.opacity=0;
   tl=gsap.timeline({onComplete:finishIntro});
   tl.fromTo(q('.pov'),{opacity:0,y:60},{opacity:1,y:0,duration:.7,ease:'power3.out'},0).to(q('.pov'),{x:'-26vw',y:'-30vh',scale:.18,rotation:'+=8',duration:1.15,ease:'power3.in'},1.5).to(q('.pov'),{opacity:0,duration:.25},2.4);
