@@ -14,29 +14,29 @@ const FINISH = [{id:'silver',hex:'#c9cdd2'},{id:'gold',hex:'#d4a640'}];
 // ship: ali = 6–9 j, eu = 4–6 j (Kirstein, réexpédié), mix = plusieurs colis 7–12 j, premium = 10–20 j, perso = 8–15 j
 const PRODUCTS = [
   // packs
-  {id:'pack_all',  cat:'packs', price:199.99, was:227.94, ship:'mix', opt:RING, model:'all', studio:true, items:['board','stand','ring','mat',['d22','d20']], gift:true, star:true},
-  {id:'pack_start',cat:'packs', price:84.99,  was:102.97, ship:'mix', opt:RING, model:'start', items:['board','ring'], gift:true},
-  {id:'pack_stand',cat:'packs', price:99.99,  was:109.98, ship:'mix', opt:RING, model:'standset', items:['ring','stand'], gift:true},
-  {id:'pack_light',cat:'packs', price:89.99,  was:109.98, ship:'ali', opt:RING, model:'lightset', items:['led','ring'], two:true, note:'light_note'},
+  {id:'pack_all',  cat:'packs', price:279.99, was:300.94, ship:'mix', opt:RING, model:'all', studio:true, items:['board','stand','ring','mat',['d22','d20']], gift:true, star:true},
+  {id:'pack_start',cat:'packs', price:124.99,  was:137.97, ship:'mix', opt:RING, model:'start', items:['board','ring'], gift:true},
+  {id:'pack_stand',cat:'packs', price:129.99,  was:139.98, ship:'mix', opt:RING, model:'standset', items:['ring','stand'], gift:true},
+  {id:'pack_light',cat:'packs', price:99.99,  was:114.98, ship:'ali', opt:RING, model:'lightset', items:['led','ring'], two:true, note:'light_note'},
   {id:'pack_wall', cat:'packs', price:64.99,  was:79.98,  ship:'ali', opt:RING, model:'wallset', items:['ring','plate'], hidden:true},
   {id:'pack_player',cat:'packs',price:34.99,  was:55.95,  ship:'ali', opt:POCKET, model:'player', items:['d24','flights_int','stone','pocket','orings_kit'], hidden:true},
   {id:'pack_refill',cat:'packs',price:24.99,  was:45.95,  ship:'ali', model:'refill', items:['flights60','shafts','flights_int','stone','orings_kit'], hidden:true},
   // cibles et protection
-  {id:'board', cat:'boards', price:54.99, ship:'eu',  model:'board', ph:['board-1']},
+  {id:'board', cat:'boards', price:89.99, ship:'eu',  model:'board', ph:['board-1']},
   {id:'ring',  cat:'boards', price:39.99, ship:'ali', opt:RING, model:'ring'},
   // supports
-  {id:'stand', cat:'stands', price:69.99, ship:'eu',  model:'stand', ph:['stand-dim','stand-plie','stand-1','stand-2','stand-3']},
+  {id:'stand', cat:'stands', price:99.99, ship:'eu',  model:'stand', ph:['stand-dim','stand-plie','stand-1','stand-2','stand-3']},
   {id:'plate', cat:'stands', price:39.99, ship:'ali', model:'plate', hidden:true},
   {id:'wallkit',cat:'stands',price:7.99,  ship:'ali', model:'wallkit', ph:['wallkit-1','wallkit-2']},
   // fléchettes
-  {id:'cyee90', cat:'darts', price:59.99, ship:'premium', opt:FLIGHT, optL:'flights_c', oph:'cyee-{o}', ph:['cyee-1','cyee-2'], cph:['cyee-black','cyee-1'], w:[{g:21,add:0},{g:26,add:0},{g:28,add:2},{g:30,add:5}], model:'cyee90', premium:true, two:true}, // fûts CyeeLife 1005002870395252 + tiges-ailettes WEDARTER LT06 2BA (fûts argent : 21 g 25,59 · 26 g 25,59 · 28 g 26,99 · 30 g 31,19 ; ailettes 4,99)
-  {id:'pegasus',cat:'darts', price:74.99, ship:'premium', model:'pegasus', ph:['pegasus-1'], premium:true},
+  {id:'cyee90', cat:'darts', price:79.99, ship:'premium', opt:FLIGHT, optL:'flights_c', oph:'cyee-{o}', ph:['cyee-1','cyee-2'], cph:['cyee-black','cyee-1'], w:[{g:21,add:0},{g:26,add:0},{g:28,add:2},{g:30,add:5}], model:'cyee90', premium:true, two:true}, // fûts CyeeLife 1005002870395252 + tiges-ailettes WEDARTER LT06 2BA (fûts argent : 21 g 25,59 · 26 g 25,59 · 28 g 26,99 · 30 g 31,19 ; ailettes 4,99)
+  {id:'pegasus',cat:'darts', price:89.99, ship:'premium', model:'pegasus', ph:['pegasus-1'], premium:true},
   {id:'set6',  cat:'darts', price:49.99, ship:'ali', model:'set6', ph:['set6-1','set6-2','set6-3'], hidden:true},
-  {id:'d20',   cat:'darts', price:24.99, ship:'ali', model:'d20', ph:['d20-1','d20-2','d20-3']}, // Huanqu 20 g pointe acier (1005010597792597)
+  {id:'d20',   cat:'darts', price:27.99, ship:'ali', model:'d20', ph:['d20-1','d20-2','d20-3']}, // Huanqu 20 g pointe acier (1005010597792597)
   {id:'d26',   cat:'darts', price:29.99, ship:'ali', model:'d26', ph:['d26-1']},
   {id:'cyee25',cat:'darts', price:29.99, ship:'ali', model:'d25', hidden:true}, // en attente de décision
   {id:'rose21',cat:'darts', price:29.99, ship:'ali', model:'d20', ph:['rose21-1','rose21-2','rose21-3']}, // AliExpress, coloris F1207-21g, 12,29 € livraison gratuite prix validé par Dylan
-  {id:'d22',   cat:'darts', price:24.99, ship:'ali', model:'d22', ph:['d22-1','d22-2','d22-3']},
+  {id:'d22',   cat:'darts', price:27.99, ship:'ali', model:'d22', ph:['d22-1','d22-2','d22-3']},
   {id:'d24',   cat:'darts', price:19.99, ship:'ali', model:'d24', hidden:true},
   // accessoires
   {id:'mat',   cat:'acc', price:34.99, ship:'ali', opt:MAT, model:'mat', ph:['mat-0'], oph:'{o}', hidden:true},
@@ -56,8 +56,8 @@ const PRODUCTS = [
   {id:'orings_kit',cat:'acc',price:5.99, ship:'ali', model:'oringskit', ph:['orings-1','oringtool-1']},
   {id:'key',   cat:'acc', price:5.99, ship:'ali', model:'key', hidden:true},
   // éclairage
-  {id:'led',   cat:'light', price:69.99, ship:'ali', model:'led', ph:['led-1']},
-  {id:'led360',cat:'light', price:89.99, ship:'ali', model:'led', ph:['led360-w','led360-amb']}, // AliExpress 1005011602514420, 49,91 € expédié de France, livraison gratuite prix validé par Dylan
+  {id:'led',   cat:'light', price:74.99, ship:'ali', model:'led', ph:['led-1']},
+  {id:'led360',cat:'light', price:99.99, ship:'ali', model:'led', ph:['led360-w','led360-amb']}, // AliExpress 1005011602514420, 49,91 € expédié de France, livraison gratuite prix validé par Dylan
   {id:'kitcam',cat:'acc', price:249.99, ship:'ali', model:'board', ph:['kitcam-1','kitcam-2']}, // AliExpress OV9732 Kit-EU (caméras + anneau LED montés, support, CE), ≈131,69 € ; prix validé par Dylan
 ];
 const CATS = ['packs','boards','stands','darts','acc','light'];
@@ -72,7 +72,7 @@ fr:{ui:{
  s2k:"La protection",s2t:"L'anneau EVA arrête les ratés.",s2p:"4 segments qui s'emboîtent sans outil. Ton mur reste intact.",
  s3k:"Le support",s3t:"Un trépied, zéro trou.",s3p:"Réglable de 107 à 160 cm, il se replie dans son sac.",
  s4k:"Le tapis",s4t:"La bonne distance, à chaque lancer.",s4p:"Antidérapant, avec la ligne de tir marquée au sol.",
- s5k:"Les fléchettes",s5t:"Du premier lancer au niveau pro.",s5p:"De 19,99 € pour débuter jusqu'à nos fléchettes Premium en tungstène 90 %.",
+ s5k:"Les fléchettes",s5t:"Du premier lancer au niveau pro.",s5p:"De 27,99 € pour débuter jusqu'à nos fléchettes Premium en tungstène 90 %.",
  s6k:"L'éclairage",s6t:"Une lumière nette sur toute la cible.",s6p:"L'arche LED se clipse en haut de la cible et limite les ombres des fléchettes.",
  s7k:"Le Pack Tout-en-un",s7t:"Tout ça, dans un seul pack.",s7p:"Cible, anneau, trépied, tapis, 3 fléchettes et kit mural offert.",
  packs_t:"Les packs",packs_p:"Tout est pensé pour aller ensemble. Tu paies moins que pièce par pièce.",
@@ -144,7 +144,7 @@ en:{ui:{
  s2k:"Protection",s2t:"The EVA ring stops the misses.",s2p:"4 segments that lock together without tools. Your wall stays clean.",
  s3k:"The stand",s3t:"A stand, zero holes.",s3p:"Adjustable from 107 to 160 cm, it folds into its bag.",
  s4k:"The mat",s4t:"The right distance, every throw.",s4p:"Non-slip, with the throw line marked on the floor.",
- s5k:"The darts",s5t:"From your first throw to pro level.",s5p:"From €19.99 to start up to our Premium 90% tungsten darts.",
+ s5k:"The darts",s5t:"From your first throw to pro level.",s5p:"From €27.99 to start up to our Premium 90% tungsten darts.",
  s6k:"Lighting",s6t:"Clean light across the whole board.",s6p:"The LED arch clips onto the top of the board and cuts dart shadows.",
  s7k:"The All-in-one Pack",s7t:"All of this, in one pack.",s7p:"Board, ring, stand, mat, 3 darts and a free wall kit.",
  packs_t:"Packs",packs_p:"Everything is made to go together. You pay less than piece by piece.",
@@ -216,7 +216,7 @@ de:{ui:{
  s2k:"Der Schutz",s2t:"Der EVA-Ring stoppt Fehlwürfe.",s2p:"4 Segmente, die ohne Werkzeug zusammenstecken. Deine Wand bleibt heil.",
  s3k:"Der Ständer",s3t:"Ein Ständer, null Löcher.",s3p:"Verstellbar von 107 bis 160 cm, zusammengeklappt in der Tasche.",
  s4k:"Die Matte",s4t:"Der richtige Abstand bei jedem Wurf.",s4p:"Rutschfest, mit markierter Abwurflinie.",
- s5k:"Die Pfeile",s5t:"Vom ersten Wurf bis zum Profi.",s5p:"Ab 19,99 € für den Einstieg bis zu unseren Premium-Pfeilen aus 90 % Wolfram.",
+ s5k:"Die Pfeile",s5t:"Vom ersten Wurf bis zum Profi.",s5p:"Ab 27,99 € für den Einstieg bis zu unseren Premium-Pfeilen aus 90 % Wolfram.",
  s6k:"Das Licht",s6t:"Klares Licht auf der ganzen Scheibe.",s6p:"Der LED-Bogen wird oben an der Scheibe festgeklemmt und reduziert Pfeilschatten.",
  s7k:"Das All-in-one-Paket",s7t:"All das in einem Paket.",s7p:"Scheibe, Ring, Ständer, Matte, 3 Pfeile und Wandset gratis.",
  packs_t:"Die Pakete",packs_p:"Alles passt zusammen. Du zahlst weniger als einzeln.",
@@ -288,7 +288,7 @@ es:{ui:{
  s2k:"La protección",s2t:"El anillo EVA para los fallos.",s2p:"4 piezas que encajan sin herramientas. Tu pared queda intacta.",
  s3k:"El soporte",s3t:"Un trípode, cero agujeros.",s3p:"Regulable de 107 a 160 cm, se pliega en su bolsa.",
  s4k:"La alfombra",s4t:"La distancia justa en cada tiro.",s4p:"Antideslizante, con la línea de tiro marcada.",
- s5k:"Los dardos",s5t:"Del primer tiro al nivel pro.",s5p:"Desde 19,99 € para empezar hasta nuestros dardos Premium de tungsteno al 90 %.",
+ s5k:"Los dardos",s5t:"Del primer tiro al nivel pro.",s5p:"Desde 27,99 € para empezar hasta nuestros dardos Premium de tungsteno al 90 %.",
  s6k:"La iluminación",s6t:"Luz limpia en toda la diana.",s6p:"El arco LED se engancha arriba de la diana y reduce las sombras de los dardos.",
  s7k:"El Pack Todo en uno",s7t:"Todo esto, en un solo pack.",s7p:"Diana, anillo, trípode, alfombra, 3 dardos y kit de pared de regalo.",
  packs_t:"Los packs",packs_p:"Todo está pensado para ir junto. Pagas menos que por separado.",
@@ -360,7 +360,7 @@ it:{ui:{
  s2k:"La protezione",s2t:"L'anello EVA ferma i tiri sbagliati.",s2p:"4 segmenti a incastro senza attrezzi. Il muro resta integro.",
  s3k:"Il supporto",s3t:"Un treppiede, zero fori.",s3p:"Regolabile da 107 a 160 cm, si ripiega nella sua borsa.",
  s4k:"Il tappeto",s4t:"La distanza giusta a ogni tiro.",s4p:"Antiscivolo, con la linea di tiro segnata.",
- s5k:"Le freccette",s5t:"Dal primo tiro al livello pro.",s5p:"Da 19,99 € per iniziare fino alle nostre freccette Premium in tungsteno al 90 %.",
+ s5k:"Le freccette",s5t:"Dal primo tiro al livello pro.",s5p:"Da 27,99 € per iniziare fino alle nostre freccette Premium in tungsteno al 90 %.",
  s6k:"La luce",s6t:"Luce pulita su tutto il bersaglio.",s6p:"L'arco LED si aggancia sopra il bersaglio e riduce le ombre delle freccette.",
  s7k:"Il Pack Tutto in uno",s7t:"Tutto questo, in un solo pack.",s7p:"Bersaglio, anello, treppiede, tappeto, 3 freccette e kit da muro in omaggio.",
  packs_t:"I pack",packs_p:"Tutto pensato per stare insieme. Paghi meno che pezzo per pezzo.",
@@ -432,7 +432,7 @@ nl:{ui:{
  s2k:"De bescherming",s2t:"De EVA-ring vangt de missers.",s2p:"4 delen die zonder gereedschap in elkaar klikken. Je muur blijft heel.",
  s3k:"De standaard",s3t:"Een standaard, nul gaten.",s3p:"Verstelbaar van 107 tot 160 cm, ingeklapt in de tas.",
  s4k:"De mat",s4t:"De juiste afstand bij elke worp.",s4p:"Antislip, met de werplijn op de vloer.",
- s5k:"De pijlen",s5t:"Van je eerste worp tot pro-niveau.",s5p:"Vanaf € 19,99 om te beginnen tot onze Premium-pijlen van 90 % wolfraam.",
+ s5k:"De pijlen",s5t:"Van je eerste worp tot pro-niveau.",s5p:"Vanaf € 27,99 om te beginnen tot onze Premium-pijlen van 90 % wolfraam.",
  s6k:"De verlichting",s6t:"Helder licht op het hele bord.",s6p:"De LED-boog klemt bovenop het bord en beperkt de schaduw van de pijlen.",
  s7k:"Het Alles-in-één-pakket",s7t:"Dit allemaal, in één pakket.",s7p:"Bord, ring, standaard, mat, 3 pijlen en gratis muurset.",
  packs_t:"De pakketten",packs_p:"Alles past bij elkaar. Je betaalt minder dan los.",
