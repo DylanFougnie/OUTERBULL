@@ -25,7 +25,7 @@ const PRODUCTS = [
   {id:'pack_refill',cat:'packs',price:24.99,  was:45.95,  ship:'ali', model:'refill', items:['flights60','shafts','flights_int','stone','orings_kit'], hidden:true},
   // cibles et protection
   {id:'board', cat:'boards', price:89.99, ship:'eu',  model:'board', ph:['board-1']},
-  {id:'ring',  cat:'boards', price:39.99, ship:'ali', opt:RING, model:'ring'},
+  {id:'ring',  cat:'boards', price:39.99, ship:'ali', opt:RING, model:'ring', oph:'ring-{o}'},
   // supports
   {id:'stand', cat:'stands', price:99.99, ship:'eu',  model:'stand', ph:['stand-dim','stand-plie','stand-1','stand-2','stand-3']},
   {id:'plate', cat:'stands', price:39.99, ship:'ali', model:'plate', hidden:true},
