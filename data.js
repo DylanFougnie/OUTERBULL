@@ -36,6 +36,7 @@ const PRODUCTS = [
   {id:'d26',   cat:'darts', price:29.99, ship:'ali', model:'d26', ph:['d26-1']},
   {id:'cyee25',cat:'darts', price:29.99, ship:'ali', model:'d25', hidden:true}, // en attente de décision
   {id:'rose21',cat:'darts', price:29.99, ship:'ali', model:'d20', ph:['rose21-1','rose21-2','rose21-3']}, // AliExpress, coloris F1207-21g, 12,29 € livraison gratuite prix validé par Dylan
+  {id:'vi23',  cat:'darts', price:27.99, ship:'ali', model:'d20', ph:['vi23-1','vi23-2','vi23-3']}, // AliExpress 1005012831981084 (JX-Aimcent Store), 11,59 € livraison gratuite, fût en FER (pas tungstène), prix validé par Dylan
   {id:'d22',   cat:'darts', price:27.99, ship:'ali', model:'d22', ph:['d22-1','d22-2','d22-3']},
   {id:'d24',   cat:'darts', price:19.99, ship:'ali', model:'d24', hidden:true},
   // accessoires
@@ -115,6 +116,7 @@ d20:["Fléchettes acier 20 g","Fléchettes légères 20 g à pointe acier, avec 
 d26:["Fléchettes laiton 26 g","3 fléchettes en laiton au fût gravé, avec protège-tiges en nylon."],
 cyee25:["Fléchettes acier-cuivre 25 g","3 fléchettes 25 g acier et cuivre, livrées avec leur étui."],
 rose21:["Fléchettes Édition Rose 21 g","3 fléchettes 21 g à pointe acier : fût en laiton chromé cerclé de rose, tiges violettes et ailettes roses à motif floral. Livrées dans un étui fin."],
+vi23:["Fléchettes Violet 23 g","3 fléchettes 23 g à pointe acier : fût en fer à rainures profondes pour une bonne prise, tiges alu torsadées violettes et ailettes holographiques. Livrées dans un étui rigide avec tiges et ailettes de rechange, joints toriques et outil."],
 d22:["Fléchettes Red 22 g","3 fléchettes 22 g rouges, avec ailettes et tiges de rechange et une boîte."],
 d24:["Fléchettes acier 24 g","3 fléchettes au choix (22 g ou 20 g) noires à tiges antidérapantes, avec tiges de rechange. Idéal pour débuter."],
 mat:["Tapis de lancer","Tapis antidérapant avec ligne de tir, pour jouer à la bonne distance sans abîmer le sol. 5 coloris."],
@@ -187,6 +189,7 @@ d20:["Steel darts 20 g","Light 20 g steel-tip darts, with spare shafts and fligh
 d26:["Brass darts 26 g","3 brass darts with an engraved barrel and nylon shaft guards."],
 cyee25:["Steel-copper darts 25 g","3 × 25 g steel and copper darts, with their case."],
 rose21:["Rose Edition darts 21 g","3 steel-tip darts, 21 g: chrome brass barrel with pink rings, purple shafts and pink floral flights. Comes in a slim case."],
+vi23:["Violet darts 23 g","3 steel-tip darts, 23 g: iron barrel with deep grooves for a sure grip, twisted purple aluminium shafts and holographic flights. Comes in a hard case with spare shafts and flights, O-rings and a tool."],
 d22:["Red darts 22 g","3 red 22 g darts with spare flights, shafts and a box."],
 d24:["Steel darts 24 g","3 black 24 g darts with grip shafts and spare shafts. Great to start."],
 mat:["Throw mat","Non-slip mat with throw line, to play at the right distance without marking the floor. 5 colours."],
@@ -259,6 +262,7 @@ d20:["Stahlpfeile 20 g","Leichte 20-g-Steeldarts mit Ersatzschäften und -Flight
 d26:["Messing-Pfeile 26 g","3 Messingpfeile mit graviertem Barrel und Nylon-Schaftschutz."],
 cyee25:["Stahl-Kupfer-Pfeile 25 g","3 Pfeile 25 g aus Stahl und Kupfer, mit Etui."],
 rose21:["Darts Rose Edition 21 g","3 Steeldarts mit 21 g: verchromter Messing-Barrel mit rosa Ringen, lila Schäfte und rosa Flights mit Blumenmuster. Im schmalen Etui."],
+vi23:["Darts Violett 23 g","3 Steeldarts mit 23 g: Eisen-Barrel mit tiefen Rillen für sicheren Griff, gedrehte lila Alu-Schäfte und holografische Flights. Im Hartschalenetui mit Ersatzschäften und -flights, O-Ringen und Werkzeug."],
 d22:["Rote Pfeile 22 g","3 rote Pfeile 22 g mit Ersatz-Flights, -Schäften und Box."],
 d24:["Stahlpfeile 24 g","3 schwarze Pfeile 24 g mit Griffschäften und Ersatzschäften. Ideal für den Einstieg."],
 mat:["Wurfmatte","Rutschfeste Matte mit Abwurflinie, für den richtigen Abstand und einen geschonten Boden. 5 Farben."],
@@ -331,6 +335,7 @@ d20:["Dardos de acero 20 g","Dardos ligeros de 20 g con punta de acero, con cañ
 d26:["Dardos de latón 26 g","3 dardos de latón con barril grabado y protectores de caña de nailon."],
 cyee25:["Dardos acero-cobre 25 g","3 dardos de 25 g de acero y cobre, con estuche."],
 rose21:["Dardos Edición Rosa 21 g","3 dardos de punta de acero de 21 g: barril de latón cromado con anillos rosas, cañas moradas y plumas rosas con flores. Con estuche fino."],
+vi23:["Dardos Violeta 23 g","3 dardos de punta de acero de 23 g: barril de hierro con ranuras profundas para un buen agarre, cañas de aluminio moradas trenzadas y plumas holográficas. Con estuche rígido, cañas y plumas de recambio, juntas tóricas y herramienta."],
 d22:["Dardos Red 22 g","3 dardos rojos de 22 g con plumas, cañas de repuesto y caja."],
 d24:["Dardos de acero 24 g","3 dardos negros de 24 g con cañas antideslizantes y cañas de repuesto. Ideales para empezar."],
 mat:["Alfombra de tiro","Alfombra antideslizante con línea de tiro, para jugar a la distancia correcta sin dañar el suelo. 5 colores."],
@@ -403,6 +408,7 @@ d20:["Freccette in acciaio 20 g","Freccette leggere da 20 g con punta in acciaio
 d26:["Freccette in ottone 26 g","3 freccette in ottone con fusto inciso e paraste in nylon."],
 cyee25:["Freccette acciaio-rame 25 g","3 freccette da 25 g in acciaio e rame, con astuccio."],
 rose21:["Freccette Edizione Rosa 21 g","3 freccette da 21 g con punta in acciaio: fusto in ottone cromato con anelli rosa, aste viola e alette rosa a fiori. In un astuccio sottile."],
+vi23:["Freccette Viola 23 g","3 freccette da 23 g con punta in acciaio: fusto in ferro con scanalature profonde per una presa sicura, aste in alluminio viola ritorte e alette olografiche. In un astuccio rigido con aste e alette di ricambio, O-ring e attrezzo."],
 d22:["Freccette Red 22 g","3 freccette rosse da 22 g con alette, aste di ricambio e scatola."],
 d24:["Freccette in acciaio 24 g","3 freccette nere da 24 g con aste antiscivolo e aste di ricambio. Ideali per iniziare."],
 mat:["Tappeto di tiro","Tappeto antiscivolo con linea di tiro, per giocare alla distanza giusta senza rovinare il pavimento. 5 colori."],
@@ -475,6 +481,7 @@ d20:["Stalen pijlen 20 g","Lichte steeltip-pijlen van 20 g, met reserveshafts en
 d26:["Messing pijlen 26 g","3 messing pijlen met gegraveerde barrel en nylon shaftbeschermers."],
 cyee25:["Staal-koper pijlen 25 g","3 pijlen van 25 g in staal en koper, met etui."],
 rose21:["Pijlen Rose Edition 21 g","3 steeltip-pijlen van 21 g: verchroomde messing barrel met roze ringen, paarse shafts en roze flights met bloemen. In een slank etui."],
+vi23:["Pijlen Violet 23 g","3 steeltip-pijlen van 23 g: ijzeren barrel met diepe groeven voor goede grip, gedraaide paarse aluminium shafts en holografische flights. In een harde koker met reserve-shafts en -flights, O-ringen en gereedschap."],
 d22:["Rode pijlen 22 g","3 rode pijlen van 22 g met reserve-flights, -shafts en doos."],
 d24:["Stalen pijlen 24 g","3 zwarte pijlen van 24 g met grip-shafts en reserveshafts. Ideaal om te beginnen."],
 mat:["Werpmat","Antislipmat met werplijn, om op de juiste afstand te spelen zonder de vloer te beschadigen. 5 kleuren."],
@@ -547,6 +554,7 @@ window.OB.SPL={
  led360:{rows:[['fix',v('Anneau 360° autour de la cible, tenu par 3 bras','360° ring around the board, held by 3 arms','360°-Ring um die Scheibe, von 3 Armen gehalten','Anillo de 360° alrededor de la diana, sujeto por 3 brazos','Anello a 360° intorno al bersaglio, sostenuto da 3 bracci','360°-ring rond het bord, vastgezet met 3 armen')],['leds','120'],['power','18 W'],['lux','550 lux'],['dim',v('Réglable (variateur)','Adjustable (dimmer)','Regelbar (Dimmer)','Regulable (regulador)','Regolabile (dimmer)','Instelbaar (dimmer)')],
    ['mat',v('Ruban LED en silicone, adhésif 3M','Silicone LED strip, 3M adhesive','LED-Streifen aus Silikon, 3M-Klebeband','Tira LED de silicona, adhesivo 3M','Striscia LED in silicone, adesivo 3M','Siliconen ledstrip, 3M-tape')],['fit',B45],['box',v('Éclairage seul, cible non incluse','Light only, board not included','Nur Beleuchtung, ohne Scheibe','Solo iluminación, diana no incluida','Solo illuminazione, bersaglio non incluso','Alleen verlichting, bord niet inbegrepen')]]},
  rose21:{rows:DARTS(v('Laiton chromé','Chrome-plated brass','Verchromtes Messing','Latón cromado','Ottone cromato','Verchroomd messing'),21,v('3 fléchettes, étui fin','3 darts, slim case','3 Darts, schmales Etui','3 dardos, estuche fino','3 freccette, astuccio sottile','3 pijlen, slank etui'),[['fcol',v('Fût argent et rose, tiges violettes, ailettes roses','Silver and pink barrel, purple shafts, pink flights','Silber-rosa Barrel, lila Schäfte, rosa Flights','Barril plata y rosa, cañas moradas, plumas rosas','Fusto argento e rosa, aste viola, alette rosa','Zilver-roze barrel, paarse shafts, roze flights')]])},
+   vi23:{rows:DARTS(v('Fer','Iron','Eisen','Hierro','Ferro','IJzer'),23,v('3 fléchettes, étui rigide, 3 tiges et 3 ailettes de rechange, joints toriques, outil','3 darts, hard case, 3 spare shafts and 3 spare flights, O-rings, tool','3 Darts, Hartschalenetui, 3 Ersatzschäfte und 3 Ersatzflights, O-Ringe, Werkzeug','3 dardos, estuche rígido, 3 cañas y 3 plumas de recambio, juntas tóricas, herramienta','3 freccette, astuccio rigido, 3 aste e 3 alette di ricambio, O-ring, attrezzo','3 pijlen, harde koker, 3 reserve-shafts en 3 reserve-flights, O-ringen, gereedschap'),[['fcol',v('Fût argent, tiges violettes torsadées, ailettes holographiques violettes','Silver barrel, twisted purple shafts, purple holographic flights','Silberner Barrel, gedrehte lila Schäfte, lila holografische Flights','Barril plateado, cañas moradas trenzadas, plumas holográficas moradas','Fusto argento, aste viola ritorte, alette olografiche viola','Zilveren barrel, gedraaide paarse shafts, paarse holografische flights')]])},
  pack_all:{rows:[['box',v('Cible sisal 45 cm, anneau EVA, trépied, tapis de lancer, 3 fléchettes (22 g ou 20 g), kit mural offert','45 cm sisal board, EVA ring, stand, throw mat, 3 darts (22 g or 20 g), free wall kit','Sisal-Scheibe 45 cm, EVA-Ring, Ständer, Wurfmatte, 3 Darts (22 g oder 20 g), Wandkit gratis','Diana de sisal 45 cm, anillo EVA, trípode, alfombra, 3 dardos (22 g o 20 g), kit de pared gratis','Bersaglio sisal 45 cm, anello EVA, treppiede, tappeto, 3 freccette (22 g o 20 g), kit da muro in regalo','Sisal bord 45 cm, EVA-ring, standaard, werpmat, 3 pijlen (22 g of 20 g), gratis wandset')],
    ...BOARD.filter(r=>r[0]==='dia'),['height',v('Trépied réglable de 107 à 160 cm','Stand adjustable from 107 to 160 cm','Ständer verstellbar von 107 bis 160 cm','Trípode regulable de 107 a 160 cm','Treppiede regolabile da 107 a 160 cm','Standaard verstelbaar van 107 tot 160 cm')],['rcol',RINGC],['use',SISAL],['ship',MULTI]]},
  pack_start:{rows:[['box',v('Cible sisal 45 cm avec 6 fléchettes 18 g et 12 ailettes, anneau EVA, kit mural offert','45 cm sisal board with 6 darts 18 g and 12 flights, EVA ring, free wall kit','Sisal-Scheibe 45 cm mit 6 Darts 18 g und 12 Flights, EVA-Ring, Wandkit gratis','Diana de sisal 45 cm con 6 dardos de 18 g y 12 plumas, anillo EVA, kit de pared gratis','Bersaglio sisal 45 cm con 6 freccette da 18 g e 12 alette, anello EVA, kit da muro in regalo','Sisal bord 45 cm met 6 pijlen 18 g en 12 flights, EVA-ring, gratis wandset')],...BOARD.filter(r=>r[0]==='dia'||r[0]==='height'),['rcol',RINGC],['ship',MULTI]]},
