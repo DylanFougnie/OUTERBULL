@@ -32,8 +32,9 @@ const CAPS=[['s1',.09,.19],['s5',.21,.34],['s2',.36,.47],['s3',.5,.6],['s4',.63,
 let tab='boards';
 function card(p){
   const tags=[];
-  if(p.premium)tags.push(`<span class="tag gold">★ ${esc(t('premium'))}</span>`);
-  else if(p.was)tags.push(`<span class="tag">${esc(t('save').replace('{x}',fmt(p.was-p.price)))}</span>`);
+  if(p.premium&&!(p.deal&&p.was))tags.push(`<span class="tag gold">★ ${esc(t('premium'))}</span>`);
+  if(p.deal&&p.was)tags.push(`<span class="tag">${esc(t('deal'))} ${esc(t('save').replace('{x}',fmt(p.was-p.price)))}</span>`);
+  else if(p.was&&!p.premium)tags.push(`<span class="tag">${esc(t('save').replace('{x}',fmt(p.was-p.price)))}</span>`);
   const dots=p.opt?`<div class="dots">${p.opt.map(o=>`<i style="background:${o.hex}"></i>`).join('')}</div>`:'';
   return `<article class="card rv"><div class="img${hasPh(p)?' photo':''}${p.studio?' studio':''}${p.ph&&p.ph.length>1?' duo':''}">${imgHTML(p,null,true)}${tags.join('')}</div><div class="body"><h3>${esc(pn(p.id))}</h3><p class="d">${esc(pdsc(p.id))}</p>${dots}<div class="pr"><b>${esc(fmt(p.price))}</b>${p.was?`<s>${esc(fmt(p.was))}</s>`:''}</div></div><button class="open" type="button" data-open="${p.id}" aria-label="${esc(pn(p.id))}"></button></article>`;
 }
@@ -130,7 +131,7 @@ function fillDialog(){
     return `<li class="pit"><span class="pth2">${u?`<img src="${u}" alt="">`:''}</span><div><b>${esc(pn(c.id))}</b>${ch}${sw}</div></li>`}).join('')+(p.gift?`<li class="gift">${esc(t('gift'))}</li>`:''):'';
   $('#pdItems').hidden=!p.items;
   $('#pdItems').querySelectorAll('.pth2 img').forEach(im=>{im.title=t('zoom')||'';im.onclick=e=>{e.stopPropagation();zoomImg(im.src,im.closest('.pit').querySelector('b').textContent)}});
-  $('#pdTag').innerHTML=p.premium?`<span class="tag gold">★ ${esc(t('premium'))}</span>`:p.was?`<span class="tag">${esc(t('save').replace('{x}',fmt(p.was-p.price)))}</span>`:'';
+  $('#pdTag').innerHTML=(p.premium&&!(p.deal&&p.was)?`<span class="tag gold">★ ${esc(t('premium'))}</span> `:'')+(p.deal&&p.was?`<span class="tag">${esc(t('deal'))} ${esc(t('save').replace('{x}',fmt(p.was-p.price)))}</span>`:(!p.premium&&p.was?`<span class="tag">${esc(t('save').replace('{x}',fmt(p.was-p.price)))}</span>`:''));
   $('#pdOpt').hidden=!p.opt||!!pcfg;
   if(p.opt){
     const isFin=p.opt[0].id==='silver';
