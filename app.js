@@ -55,7 +55,7 @@ function renderAll(){
   // premium
   const PR=['cytp','pegasus','cyee90'].map(P).filter(x=>x&&!x.hidden);
   const pmPrice=G=>`<b>${esc(fmt(G.price))}</b>${G.was?`<s>${esc(fmt(G.was))}</s>`:''}${G.deal&&G.was?`<span class="tag">${esc(t('deal'))} ${esc(t('save').replace('{x}',fmt(G.was-G.price)))}</span>`:`<span class="tag gold">★ ${esc(t('premium'))}</span>`}`;
-  $('#premBox').innerHTML=`<div class="pm-stage img photo tilt" id="premImg"><div class="pm-halo"></div>${PR.map((G,k)=>`<div class="pm-sl${k?'':' on'}" data-k="${k}">${imgHTML(G)}</div>`).join('')}<div class="pm-sheen"></div><div class="pm-num"><b>0${1}</b> / 0${PR.length}</div></div>
+  $('#premBox').innerHTML=`<div class="pm-stage img photo tilt" id="premImg"><div class="pm-halo"></div>${PR.map((G,k)=>`<div class="pm-sl${k?'':' on'}" data-k="${k}">${G.pmph?`<img class="ph a" src="${phURL(G.pmph)}" alt="${esc(pn(G.id))}" loading="lazy" decoding="async">`:imgHTML(G)}</div>`).join('')}<div class="pm-sheen"></div><div class="pm-num"><b>0${1}</b> / 0${PR.length}</div></div>
   <div class="pm-info"><div class="kick">${esc(t('prem_k'))}</div><p class="pm-tl">${esc(t('prem_t'))}</p>
   ${PR.map((G,k)=>`<div class="pm-tx${k?'':' on'}" data-k="${k}"><h2>${esc(pn(G.id))}</h2><p class="pm-d">${esc(pdsc(G.id))}</p><div class="bigprice">${pmPrice(G)}</div><p class="ship2">${esc(t(G.ship==='premium'?'sh_premium':'sh_ali'))}</p><div class="pm-cta"><button class="btn gold" type="button" data-open="${G.id}">${esc(t('details'))}</button></div></div>`).join('')}
   <div class="pm-tabs">${PR.map((G,k)=>`<button type="button" class="pm-tab${k?'':' on'}" data-k="${k}"><span>${esc(pn(G.id).replace(/\s*\(.*\)$/,''))}</span><i><u></u></i></button>`).join('')}</div></div>`;

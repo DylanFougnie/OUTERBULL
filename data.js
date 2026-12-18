@@ -32,7 +32,7 @@ const PRODUCTS = [
   {id:'wallkit',cat:'stands',price:7.99,  ship:'ali', model:'wallkit', ph:['wallkit-1','wallkit-2']},
   // fléchettes
   {id:'cyee90', cat:'darts', price:79.99, ship:'premium', opt:FLIGHT, optL:'flights_c', oph:'cyee-{o}', ph:['cyee-1','cyee-2'], cph:['cyee-black','cyee-1'], w:[{g:21,add:0},{g:26,add:0},{g:28,add:2},{g:30,add:5}], model:'cyee90', premium:true, two:true}, // fûts CyeeLife 1005002870395252 + tiges-ailettes WEDARTER LT06 2BA (fûts argent : 21 g 25,59 · 26 g 25,59 · 28 g 26,99 · 30 g 31,19 ; ailettes 4,99)
-  {id:'pegasus',cat:'darts', price:89.99, ship:'premium', model:'pegasus', ph:['pegasus-1'], premium:true},
+  {id:'pegasus',cat:'darts', price:89.99, ship:'premium', model:'pegasus', ph:['pegasus-1'], pmph:'pegasus-darts', premium:true},
   {id:'cytp',  cat:'darts', price:99.99, was:109.99, deal:true, ship:'ali', model:'cyee90', ph:['cytp-1','cytp-2','cytp-3'], premium:true}, // CyeeLife « Tungsten Pro » 90 %, AliExpress 1005012661361930 (CyeeLife Store), 23 g, 46,59 € livraison gratuite ; offre du moment -10 € validée par Dylan
   {id:'set6',  cat:'darts', price:49.99, ship:'ali', model:'set6', ph:['set6-1','set6-2','set6-3'], hidden:true},
   {id:'d20',   cat:'darts', price:27.99, ship:'ali', model:'d20', ph:['d20-1','d20-2','d20-3']}, // Huanqu 20 g pointe acier (1005010597792597)
