@@ -19,7 +19,7 @@ const PRODUCTS = [
   {id:'pack_all',  cat:'packs', price:279.99, was:300.94, ship:'mix', opt:RING, model:'all', oph:'pack-all-{o}', studio:true, items:['board','stand','ring','mat',['d22','d20']], gift:true, star:true},
   {id:'pack_start',cat:'packs', price:124.99,  was:137.97, ship:'mix', opt:RING, model:'start', oph:'pk-start-{o}', items:['board','ring'], gift:true},
   {id:'pack_stand',cat:'packs', price:129.99,  was:139.98, ship:'mix', opt:RING, model:'standset', oph:'pk-standset-{o}', items:['ring','stand'], gift:true},
-  {id:'pack_light',cat:'packs', price:99.99,  was:114.98, ship:'ali', opt:RING, model:'lightset', oph:'pk-lightset-{o}', items:['led','ring'], premium:true, two:true, note:'light_note'},
+  {id:'pack_light',cat:'packs', price:99.99,  was:114.98, ship:'ali', opt:RING, model:'lightset', oph:'pk-lightset-{o}', items:['led','ring'], two:true, note:'light_note'},
   {id:'pack_wall', cat:'packs', price:64.99,  was:79.98,  ship:'ali', opt:RING, model:'wallset', items:['ring','plate'], hidden:true},
   {id:'pack_player',cat:'packs',price:34.99,  was:55.95,  ship:'ali', opt:POCKET, model:'player', items:['d24','flights_int','stone','pocket','orings_kit'], hidden:true},
   {id:'pack_refill',cat:'packs',price:24.99,  was:45.95,  ship:'ali', model:'refill', items:['flights60','shafts','flights_int','stone','orings_kit'], hidden:true},
