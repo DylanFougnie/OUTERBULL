@@ -66,7 +66,7 @@ function renderAll(){
 }
 function renderShop(){
   $('#tabs').innerHTML=CATS.map(c=>`<button type="button" role="tab" data-tab="${c}" aria-selected="${c===tab}">${esc(t('cat_'+c))}</button>`).join('');
-  const list=LIVE.filter(p=>p.cat===tab).sort((a,b)=>(b.premium?1:0)-(a.premium?1:0));
+  const list=LIVE.filter(p=>p.cat===tab).sort((a,b)=>a.price-b.price);
   $('#shopGrid').innerHTML=list.map(card).join('');
   reveal();
 }
