@@ -146,7 +146,7 @@ main{position:relative;z-index:2;background:var(--bg)}
 .prem ul{padding-left:20px;color:#e3ddd1;margin:18px 0 0}
 
 /* before/after */
-.ba{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/2;background:#222;user-select:none;touch-action:pan-y}
+.ba{position:relative;max-width:760px;margin-inline:auto;border-radius:22px;overflow:hidden;aspect-ratio:3/2;background:#222;user-select:none;touch-action:pan-y}
 .ba canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ba #after{clip-path:inset(0 0 0 50%)}
 .ba .knob{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}
@@ -342,6 +342,47 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 #pdTips summary::-webkit-details-marker{display:none}#pdTips summary:after{content:"+";font-size:20px;color:var(--mute);transition:transform .2s}#pdTips[open] summary:after{transform:rotate(45deg)}
 #pdTips .spw{padding:0 16px 14px}#pdTips .spt{margin-top:12px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}#pdTips .spt:first-child{margin-top:0}
 #pdTips ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:#ece6da;line-height:1.5}#pdTips li{margin:4px 0}#pdTips li::marker{color:var(--red)}
+
+/* premium showcase (full motion) */
+#premium{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 25% 45%,rgba(212,166,64,.16),transparent 70%),radial-gradient(40% 50% at 85% 20%,rgba(227,38,47,.08),transparent 70%),var(--bg)}
+#premium:before{content:"PREMIUM";position:absolute;right:-2vw;bottom:-4vw;font:900 clamp(90px,17vw,260px)/1 var(--disp);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(212,166,64,.16);pointer-events:none;animation:pmDrift 18s ease-in-out infinite alternate}
+@keyframes pmDrift{to{transform:translateX(-6vw)}}
+.pm-stage{position:relative;isolation:isolate}
+.pm-stage .pm-sl{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(1.08) rotate(-2deg);filter:blur(6px);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.8,.2,1),filter .9s ease}
+.pm-stage .pm-sl.on{opacity:1;transform:none;filter:none;z-index:1}
+.pm-stage .pm-sl.on img{animation:pmKen 6.5s ease-out both}
+@keyframes pmKen{from{transform:scale(1)}to{transform:scale(1.07)}}
+.pm-stage .pm-sl img{width:100%;height:100%;object-fit:contain}
+.pm-halo{position:absolute;inset:-20%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(212,166,64,.35) 80%,transparent 90%);animation:pmSpin 9s linear infinite;z-index:0;mix-blend-mode:multiply;opacity:.5}
+@keyframes pmSpin{to{transform:rotate(1turn)}}
+.pm-sheen{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);transform:translateX(-120%);animation:pmSheen 6s ease-in-out infinite}
+@keyframes pmSheen{0%,55%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+.pm-num{position:absolute;right:18px;bottom:14px;z-index:4;font:600 13px/1 var(--disp);color:#6d6a63;letter-spacing:.08em}.pm-num b{color:#1a1405;font-size:20px}
+.prem .img.pm-stage{box-shadow:0 40px 90px -30px #000,0 0 0 1px #d4a64066,0 0 60px -10px rgba(212,166,64,.35)}
+.pm-info{position:relative;display:grid}
+.pm-tl{margin-top:10px;font-size:18px;color:#e3ddd1}
+.pm-tx{grid-area:3/1;opacity:0;pointer-events:none;transform:translateY(24px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.pm-tx.on{opacity:1;pointer-events:auto;transform:none;transition-delay:.15s}
+.pm-tx h2{margin-top:14px;background:linear-gradient(90deg,#f6e7b8,#d4a640 45%,#fff3cf 55%,#d4a640);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pmGold 5s linear infinite}
+@keyframes pmGold{to{background-position:-220% 0}}
+.pm-d{margin-top:12px;color:#d9d3c7}
+.pm-tx .bigprice s{margin-left:10px}
+.btn.gold{background:linear-gradient(135deg,#f0cf78,#d4a640 55%,#a97c22);color:#1a1405;box-shadow:0 10px 30px -10px rgba(212,166,64,.7)}
+.btn.gold:hover{filter:brightness(1.08)}
+.pm-cta{margin-top:20px}
+.pm-tabs{grid-area:4/1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+.pm-tab{all:unset;cursor:pointer;display:grid;gap:8px;font:600 13px/1.3 var(--disp);color:var(--mute);transition:color .3s}
+.pm-tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-tab.on,.pm-tab:hover{color:var(--ink)}
+.pm-tab i{display:block;height:3px;border-radius:3px;background:#2a2a2c;overflow:hidden}
+.pm-tab u{display:block;height:100%;width:0;background:var(--gold)}
+.pm-tab.on u{animation:pmBar 6s linear forwards}
+#premBox.hold .pm-tab.on u{animation-play-state:paused}
+@keyframes pmBar{to{width:100%}}
+@media(prefers-reduced-motion:reduce){.pm-tab.on u{width:100%}}
+#savRow.sav{color:#5fd38a;font-weight:700}#savRow[hidden]{display:none!important}.ln small.svl{color:#5fd38a;font-weight:600}.ln small s{opacity:.6}
+.lq{display:grid;justify-items:end;gap:2px}.qs{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}.qs button{border:0;background:none;color:var(--ink);width:34px;height:34px;font-size:18px;cursor:pointer}.qs button:hover{background:#ffffff14}.qs span{min-width:22px;text-align:center;font-weight:700;font-size:14px}.ln .lq .rm{min-height:30px;font-size:13px}
+.promo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}.promo[hidden]{display:none}.promo input{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#141415;color:var(--ink);padding:0 14px;font:inherit;text-transform:uppercase}.promo .btn{min-height:44px;padding:0 18px}.promo p{grid-column:1/-1;font-size:13px;margin:0}.promo p.ok{color:#5fd38a}.promo p.bad{color:#ff7a80}#promoRow{color:#5fd38a}#promoRow[hidden]{display:none!important}
 </style>
 </head>
 <body class="lock">
@@ -464,7 +505,8 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
     <div class="top"><h3 data-i="cart_t">Ton panier</h3><button class="x" id="cartX" type="button" aria-label="Fermer">✕</button></div>
     <div id="lines"></div>
     <div id="shipBox" hidden><p id="shipMsg"></p><div class="bar"><i id="shipFill"></i></div></div>
-    <div class="rows"><div><span data-i="sub">Sous-total</span><span id="sub">0,00 €</span></div><div><span data-i="ship_line">Livraison</span><span id="shipV">—</span></div></div>
+    <form id="promoF" class="promo" hidden><input id="promoI" type="text" autocomplete="off" spellcheck="false" maxlength="24" data-ph="promo" placeholder="Code promo" aria-label="Code promo"><button type="submit" class="btn ghost" data-i="promo_go">Appliquer</button><p id="promoM" aria-live="polite"></p></form>
+    <div class="rows"><div><span data-i="sub">Sous-total</span><span id="sub">0,00 €</span></div><div id="promoRow" hidden><span id="promoL">Code promo</span><span id="promoV">—</span></div><div><span data-i="ship_line">Livraison</span><span id="shipV">—</span></div><div id="savRow" class="sav" hidden><span data-i="saved">Tes économies</span><span id="savV">—</span></div></div>
     <div class="tot"><span data-i="cart_total">Total</span><span id="tot">0,00 €</span></div>
     <button class="btn" type="button" id="checkout" data-i="cart_go">Passer commande</button>
     <p id="cnote"></p>
