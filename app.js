@@ -49,9 +49,9 @@ function renderAll(){
   $('#steps').innerHTML=CAPS.map(()=>'<i><b></b></i>').join('');
   // hero pack
   const A=P('pack_all');
-  $('#heroPack').innerHTML=`<div class="img${A.studio?' studio':''}${hasPh(A)?' photo':''}">${imgHTML(A)}</div><div><span class="tag">★ ${esc(t('star'))}</span><h2 style="margin-top:14px">${esc(pn(A.id))}</h2><p style="margin-top:12px;color:#d9d3c7">${esc(pdsc(A.id))}</p><ul>${A.items.map(i=>`<li>${esc(iname(i))}</li>`).join('')}<li class="gift">${esc(t('gift'))}</li></ul><div class="bigprice"><b>${esc(fmt(A.price))}</b><s>${esc(fmt(A.was))}</s><span class="tag">${esc(t('save').replace('{x}',fmt(A.was-A.price)))}</span></div><p class="ship2"><strong>${esc(t('multi'))}</strong> · ${esc(t('sh_mix'))}</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button class="btn" type="button" data-open="pack_all">${esc(t('see'))}</button></div></div>`;
+  $('#heroPack').innerHTML=`<div class="img${A.studio?' studio':''}${hasPh(A)?' photo':''}">${imgHTML(A)}</div><div><span class="tag">★ ${esc(t('star'))}</span><h2 style="margin-top:14px">${esc(pn(A.id))}</h2><p style="margin-top:12px;color:#d9d3c7">${esc(pdsc(A.id))}</p><ul>${A.items.map(i=>`<li>${esc(iname(i))}</li>`).join('')}</ul><div class="bigprice"><b>${esc(fmt(A.price))}</b><s>${esc(fmt(A.was))}</s><span class="tag">${esc(t('save').replace('{x}',fmt(A.was-A.price)))}</span></div><p class="ship2"><strong>${esc(t('multi'))}</strong> · ${esc(t('sh_mix'))}</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button class="btn" type="button" data-open="pack_all">${esc(t('see'))}</button></div></div>`;
   renderGal();
-  $('#packGrid').innerHTML=LIVE.filter(p=>p.cat==='packs'&&p.id!=='pack_all').map(card).join('');
+  $('#packGrid').innerHTML=LIVE.filter(p=>p.cat==='packs'&&p.id!=='pack_all').sort((a,b)=>b.price-a.price).map(card).join('');
   // premium
   const PR=['cytp','pegasus','cyee90'].map(P).filter(x=>x&&!x.hidden);
   const pmPrice=G=>`<b>${esc(fmt(G.price))}</b>${G.was?`<s>${esc(fmt(G.was))}</s>`:''}${G.deal&&G.was?`<span class="tag">${esc(t('deal'))} ${esc(t('save').replace('{x}',fmt(G.was-G.price)))}</span>`:`<span class="tag gold">★ ${esc(t('premium'))}</span>`}`;
@@ -71,7 +71,7 @@ function renderAll(){
 }
 function renderShop(){
   $('#tabs').innerHTML=CATS.map(c=>`<button type="button" role="tab" data-tab="${c}" aria-selected="${c===tab}">${esc(t('cat_'+c))}</button>`).join('');
-  const list=LIVE.filter(p=>p.cat===tab).sort((a,b)=>a.price-b.price);
+  const list=LIVE.filter(p=>p.cat===tab).sort((a,b)=>b.price-a.price);
   $('#shopGrid').innerHTML=list.map(card).join('');
   reveal();
 }
@@ -132,7 +132,7 @@ function fillDialog(){
   const p=cur;
   $('#pdName').textContent=pn(p.id);
   $('#pdPrice').textContent=fmt(p.price+(p.w?(p.w.find(x=>x.g===wt)||{add:0}).add:0));$('#pdWas').textContent=p.was?fmt(p.was):'';$('#pdWas').hidden=!p.was;
-  $('#pdDesc').textContent=pdsc(p.id);
+  $('#pdDesc').textContent=pdsc(p.id);$('#pdDesc').classList.toggle('pk',p.cat==='packs');
   {const tp=((window.OB.TIPS||{})[p.id]||{});const el=$('#pdTips');const T=tp[lang]||tp.fr;el.hidden=!T;if(T){const L=(window.OB.SPL||{})[lang]||window.OB.SPL.fr;el.querySelector('summary').textContent=L.tips||'Conseils';el.querySelector('.spw').innerHTML=T.map(([h,li])=>`<div class="spt">${esc(h)}</div><ul>${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}}
   {const sp=(window.OB.SPEC||{})[p.id];const el=$('#pdSpec');el.hidden=!sp;const L=(window.OB.SPL||{})[lang]||window.OB.SPL.fr;const tv=x=>typeof x==='string'?x:(x[lang]||x.fr);
    if(sp){el.querySelector('summary').textContent=L.t;el.querySelector('.spw').innerHTML=`<dl>${sp.rows.map(([k,v])=>`<dt>${esc(L[k]||k)}</dt><dd>${esc(tv(v))}</dd>`).join('')}</dl>`+(sp.w?`<div class="spt">${esc(L.wt)}</div><table><tr>${L.wh.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${Object.entries(sp.w.rows).map(([g,v])=>`<tr class="${+g===wt?'on':''}"><td>${g} g</td><td>${esc(v)}</td></tr>`).join('')}</table>`:'')}}
