@@ -25,6 +25,7 @@ const PRODUCTS = [
   {id:'pack_refill',cat:'packs',price:24.99,  was:45.95,  ship:'ali', model:'refill', items:['flights60','shafts','flights_int','stone','orings_kit'], hidden:true},
   // cibles et protection
   {id:'board', cat:'boards', price:89.99, ship:'eu',  model:'board', ph:['board-1']},
+  {id:'cabinet', cat:'boards', price:149.99, ship:'eu', model:'board', ph:['cab-1','cab-2','cab-amb','cab-3']}, // Stagecaptain DBC-1775 BK BullsEye, Kirstein, 71,10 € promo jusqu'au 31/12 puis 79,90 € + 5,99 € port
   {id:'ring',  cat:'boards', price:39.99, ship:'ali', opt:RING, model:'ring', oph:'ring-{o}'},
   // supports
   {id:'stand', cat:'stands', price:99.99, ship:'eu',  model:'stand', ph:['stand-dim','stand-plie','stand-1','stand-2','stand-3']},
@@ -111,6 +112,7 @@ pack_wall:["Pack Mural","L'anneau EVA et le plateau de fixation murale réglable
 pack_player:["Pack Joueur","3 fléchettes au choix (22 g ou 20 g), 6 ailettes à tige intégrée, un affûteur, un étui de poche à mousqueton et un kit de joints toriques."],
 pack_refill:["Pack Recharge","Tous les consommables : 60 ailettes, 6 tiges alu, 6 ailettes à tige intégrée, un affûteur et un kit de joints toriques."],
 board:["Cible sisal Pro 45 cm","Cible en sisal au format de compétition, livrée avec 6 fléchettes 18 g, 12 ailettes et sa fixation murale."],
+cabinet:["Armoire à fléchettes Pub (Stagecaptain)", "L'armoire noire style pub avec sa cible sisal 45 cm : les portes s'ouvrent sur deux tableaux de score, et tout le matériel est inclus. 6 fléchettes 18 g, 12 ailettes, 2 feutres et le kit de fixation murale."],
 ring:["Anneau de protection EVA","Il entoure ta cible et arrête les tirs ratés. 4 segments sans outil, pour cibles de 45 cm."],
 stand:["Trépied pro","Trépied en acier réglable de 107 à 160 cm, plié 106 cm, avec sac de transport et adaptateur. Garanti 3 ans."],
 plate:["Plateau de fixation murale","Cadre en acier réglable avec dos caoutchouté, pour accrocher ta cible bien droite."],
@@ -188,6 +190,7 @@ pack_wall:["Wall Pack","The EVA ring and the adjustable wall-mount plate, for a 
 pack_player:["Player Pack","3 darts of your choice (22 g or 20 g), 6 one-piece flights, a sharpener, a clip-on pocket case and an O-ring kit."],
 pack_refill:["Refill Pack","All the consumables: 60 flights, 6 alu shafts, 6 one-piece flights, a sharpener and an O-ring kit."],
 board:["Pro sisal board 45 cm","Competition-size sisal board, supplied with 6 × 18 g darts, 12 flights and its wall bracket."],
+cabinet:["Pub dartboard cabinet (Stagecaptain)", "The black pub-style cabinet with its 45 cm sisal board: the doors open onto two scoreboards and everything is included. 6 × 18 g darts, 12 flights, 2 markers and the wall-mounting kit."],
 ring:["EVA protection ring","It surrounds your board and stops missed throws. 4 segments, no tools, for 45 cm boards."],
 stand:["Pro stand","Steel stand adjustable from 107 to 160 cm, 106 cm folded, with carry bag and adapter. 3-year warranty."],
 plate:["Wall-mount plate","Adjustable steel frame with rubber backing, to hang your board perfectly level."],
@@ -265,6 +268,7 @@ pack_wall:["Wand-Paket","Der EVA-Ring und die verstellbare Wandhalterung, für e
 pack_player:["Spieler-Paket","3 Pfeile nach Wahl (22 g oder 20 g), 6 Flights mit integriertem Schaft, ein Schärfer, eine Taschenbox mit Karabiner und ein O-Ring-Set."],
 pack_refill:["Nachfüll-Paket","Alle Verbrauchsteile: 60 Flights, 6 Alu-Schäfte, 6 Flights mit integriertem Schaft, ein Schärfer und ein O-Ring-Set."],
 board:["Profi-Sisalscheibe 45 cm","Sisalscheibe im Turnierformat, mit 6 Pfeilen 18 g, 12 Flights und Wandhalterung."],
+cabinet:["Dartschrank Pub (Stagecaptain)", "Der schwarze Dartschrank im Pub-Stil mit 45-cm-Sisalscheibe: Die Türen öffnen sich zu zwei Punktetafeln, alles ist dabei. 6 Pfeile 18 g, 12 Flights, 2 Stifte und Wandmontage-Set."],
 ring:["EVA-Schutzring","Er umschließt deine Scheibe und stoppt Fehlwürfe. 4 Segmente ohne Werkzeug, für 45-cm-Scheiben."],
 stand:["Profi-Ständer","Stahlständer, verstellbar von 107 bis 160 cm, zusammengeklappt 106 cm, mit Tasche und Adapter. 3 Jahre Garantie."],
 plate:["Wandhalterung","Verstellbarer Stahlrahmen mit Gummirücken, damit die Scheibe gerade hängt."],
@@ -342,6 +346,7 @@ pack_wall:["Pack Pared","El anillo EVA y la placa de montaje regulable, para una
 pack_player:["Pack Jugador","3 dardos a elegir (22 g o 20 g), 6 plumas con caña integrada, un afilador, un estuche de bolsillo con mosquetón y un kit de juntas tóricas."],
 pack_refill:["Pack Recarga","Todos los consumibles: 60 plumas, 6 cañas de aluminio, 6 plumas con caña integrada, un afilador y un kit de juntas tóricas."],
 board:["Diana de sisal Pro 45 cm","Diana de sisal de competición, con 6 dardos de 18 g, 12 plumas y su soporte de pared."],
+cabinet:["Armario de dardos Pub (Stagecaptain)", "El armario negro estilo pub con su diana de sisal de 45 cm: las puertas se abren a dos marcadores y todo viene incluido. 6 dardos de 18 g, 12 plumas, 2 rotuladores y kit de montaje en pared."],
 ring:["Anillo de protección EVA","Rodea tu diana y detiene los tiros fallados. 4 piezas sin herramientas, para dianas de 45 cm."],
 stand:["Trípode pro","Trípode de acero regulable de 107 a 160 cm, 106 cm plegado, con bolsa y adaptador. 3 años de garantía."],
 plate:["Placa de montaje en pared","Marco de acero regulable con dorso de goma, para colgar la diana bien recta."],
@@ -419,6 +424,7 @@ pack_wall:["Pack Muro","L'anello EVA e la piastra murale regolabile, per un'inst
 pack_player:["Pack Giocatore","3 freccette a scelta (22 g o 20 g), 6 alette con asta integrata, un affilatore, un astuccio tascabile con moschettone e un kit di o-ring."],
 pack_refill:["Pack Ricarica","Tutti i ricambi: 60 alette, 6 aste in alluminio, 6 alette con asta integrata, un affilatore e un kit di o-ring."],
 board:["Bersaglio in sisal Pro 45 cm","Bersaglio in sisal da gara, con 6 freccette da 18 g, 12 alette e il supporto da muro."],
+cabinet:["Armadietto per freccette Pub (Stagecaptain)", "L'armadietto nero stile pub con bersaglio in sisal da 45 cm: le ante si aprono su due lavagne segnapunti e c'è tutto. 6 freccette da 18 g, 12 alette, 2 pennarelli e kit di fissaggio a muro."],
 ring:["Anello di protezione EVA","Circonda il bersaglio e ferma i tiri sbagliati. 4 segmenti senza attrezzi, per bersagli da 45 cm."],
 stand:["Treppiede pro","Treppiede in acciaio regolabile da 107 a 160 cm, 106 cm piegato, con borsa e adattatore. Garanzia 3 anni."],
 plate:["Piastra di fissaggio a muro","Telaio in acciaio regolabile con retro gommato, per appendere il bersaglio dritto."],
@@ -496,6 +502,7 @@ pack_wall:["Muurpakket","De EVA-ring en de verstelbare muurplaat, voor een nette
 pack_player:["Spelerspakket","3 pijlen naar keuze (22 g of 20 g), 6 flights met geïntegreerde shaft, een slijper, een zakkoker met karabiner en een O-ringset."],
 pack_refill:["Navulpakket","Alle verbruiksartikelen: 60 flights, 6 alu shafts, 6 flights met geïntegreerde shaft, een slijper en een O-ringset."],
 board:["Pro sisalbord 45 cm","Sisalbord in wedstrijdformaat, met 6 pijlen van 18 g, 12 flights en muurbevestiging."],
+cabinet:["Dartkast Pub (Stagecaptain)", "De zwarte dartkast in pubstijl met sisalbord van 45 cm: de deuren openen naar twee scoreborden en alles zit erbij. 6 pijlen van 18 g, 12 flights, 2 stiften en muurbevestigingsset."],
 ring:["EVA-beschermring","Omsluit je bord en vangt misworpen op. 4 delen zonder gereedschap, voor borden van 45 cm."],
 stand:["Pro-standaard","Stalen standaard, verstelbaar van 107 tot 160 cm, ingeklapt 106 cm, met draagtas en adapter. 3 jaar garantie."],
 plate:["Muurplaat","Verstelbaar stalen frame met rubberen achterkant, zodat je bord recht hangt."],
@@ -564,6 +571,7 @@ window.OB.SPL={
    ['box',v('Trépied, adaptateur, sac de transport','Stand, adapter, carry bag','Ständer, Adapter, Tragetasche','Trípode, adaptador, bolsa de transporte','Treppiede, adattatore, borsa','Standaard, adapter, draagtas')],['warranty',v('3 ans','3 years','3 Jahre','3 años','3 anni','3 jaar')]];
  const DARTS=(mat,g,box,extra=[])=>[['mat',mat],['weight',g+' g'],['tip',STEEL],...extra,['box',box],['use',SISAL]];
  window.OB.SPEC={
+ cabinet:{rows:[['size',v('Armoire 50 × 63 × 9 cm','Cabinet 50 × 63 × 9 cm','Schrank 50 × 63 × 9 cm','Armario 50 × 63 × 9 cm','Armadietto 50 × 63 × 9 cm','Kast 50 × 63 × 9 cm')],['finish',v('Noir, coins en laiton vieilli','Black, aged brass corners','Schwarz, Ecken in Altmessing','Negro, esquinas de latón envejecido','Nero, angoli in ottone anticato','Zwart, hoeken in oud messing')],['mat',v('Cible sisal 45 cm','45 cm sisal board','Sisalscheibe 45 cm','Diana de sisal 45 cm','Bersaglio in sisal 45 cm','Sisalbord 45 cm')],['box',v('Armoire avec 2 tableaux de score, cible, 6 fléchettes 18 g, 12 ailettes, 2 feutres, kit mural','Cabinet with 2 scoreboards, board, 6 × 18 g darts, 12 flights, 2 markers, wall kit','Schrank mit 2 Punktetafeln, Scheibe, 6 Pfeile 18 g, 12 Flights, 2 Stifte, Wandset','Armario con 2 marcadores, diana, 6 dardos de 18 g, 12 plumas, 2 rotuladores, kit de pared','Armadietto con 2 lavagne, bersaglio, 6 freccette da 18 g, 12 alette, 2 pennarelli, kit a muro','Kast met 2 scoreborden, bord, 6 pijlen 18 g, 12 flights, 2 stiften, muurset')],BOARD[4]]},
  cyee90:{rows:[['mat',v('Tungstène 90 %','90% tungsten','90 % Wolfram','Tungsteno 90 %','Tungsteno 90 %','90 % wolfraam')],['tip',v('Acier, 28 mm','Steel, 28 mm','Stahl, 28 mm','Acero, 28 mm','Acciaio, 28 mm','Staal, 28 mm')],['blen','51 mm'],
    ['tlen',v('79 mm (identique pour tous les poids)','79 mm (same for every weight)','79 mm (bei allen Gewichten gleich)','79 mm (igual en todos los pesos)','79 mm (uguale per tutti i pesi)','79 mm (gelijk voor elk gewicht)')],['thread','2BA'],
    ['flights',v('Tige à ailettes intégrée, à visser directement','One-piece shaft and flight, screws straight in','Schaft und Flight aus einem Stück, direkt einschraubbar','Caña y pluma de una pieza, se enrosca directamente','Asta e aletta in un pezzo, si avvita direttamente','Shaft en flight uit één stuk, direct in te draaien')],['fcol',FLC],
