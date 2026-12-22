@@ -18,8 +18,8 @@ const FINISH = [{id:'silver',hex:'#c9cdd2'},{id:'gold',hex:'#d4a640'}];
 // ship: ali = 6–9 j, eu = 4–6 j (Kirstein, réexpédié), mix = plusieurs colis 7–12 j, premium = 10–20 j, perso = 8–15 j
 const PRODUCTS = [
   // packs
-  {id:'pack_all',  cat:'packs', price:279.99, was:300.94, ship:'mix', opt:RING, model:'all', oph:'pack-all-{o}', studio:true, items:['board','stand','ring','mat',['d22','d20']], star:true},
-  {id:'pack_start',cat:'packs', price:124.99,  was:137.97, ship:'mix', opt:RING, model:'start', oph:'pk-start-{o}', items:['board','ring']},
+  {id:'pack_all',  cat:'packs', price:289.99, was:302.95, ship:'mix', opt:RING, model:'all', oph:'pack-all-{o}', studio:true, items:['board','stand','ring','mat',['d22','d20']], star:true},
+  {id:'pack_start',cat:'packs', price:124.99,  was:129.98, ship:'mix', opt:RING, model:'start', oph:'pk-start-{o}', items:['board','ring']},
   {id:'pack_stand',cat:'packs', price:129.99,  was:139.98, ship:'mix', opt:RING, model:'standset', oph:'pk-standset-{o}', items:['ring','stand']},
   {id:'pack_light',cat:'packs', price:99.99,  was:114.98, ship:'ali', opt:RING, model:'lightset', oph:'pk-lightset-{o}', items:['led','ring'], two:true, note:'light_note'},
   {id:'pack_wall', cat:'packs', price:64.99,  was:79.98,  ship:'ali', opt:RING, model:'wallset', items:['ring','plate'], hidden:true},
@@ -50,7 +50,7 @@ const PRODUCTS = [
   {id:'d22',   cat:'darts', price:27.99, ship:'ali', model:'d22', ph:['d22-1','d22-2','d22-3']},
   {id:'d24',   cat:'darts', price:19.99, ship:'ali', model:'d24', hidden:true},
   // accessoires
-  {id:'mat',   cat:'acc', price:34.99, ship:'ali', opt:MAT, model:'mat', ph:['mat-0'], oph:'{o}', hidden:true},
+  {id:'mat',   cat:'acc', price:44.99, ship:'ali', opt:MAT, model:'mat', ph:['mat-0'], oph:'{o}'}, // vendu seul à 44,99 € (Dylan 22/12)
   {id:'keyperso',cat:'acc',price:12.99, ship:'perso', opt:FINISH, text:true, model:'keyperso', ph:[], oph:'keyperso-{o}'},
   {id:'hardcase',cat:'acc',price:22.99, ship:'ali', model:'hardcase', hidden:true}, // AliExpress 1005011587396058, 11,39 € ; retiré du site le 22/12 (Dylan « retire »)
   {id:'score', cat:'acc', price:16.99, ship:'ali', model:'score', hidden:true},

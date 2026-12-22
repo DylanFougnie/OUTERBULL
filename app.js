@@ -64,6 +64,7 @@ function renderAll(){
   // shipping
   if($('#shipFree'))$('#shipFree').textContent=t('ship_free').replace('{y}',fmt0(FREE)).replace('{s}',fmt(SHIP));
   if($('#shipRows'))$('#shipRows').innerHTML=Object.entries(SHIPDAYS).map(([k,[a,b]])=>`<div class="shiprow"><div><b>${esc(t('shl_'+k))}</b><small>${esc(t('sh_'+k))}</small></div><div class="bar"><i style="left:${a/20*100}%;width:${(b-a)/20*100}%"></i></div></div>`).join('');
+  if($('#guide')){const G=TXT[lang].guide||TXT.fr.guide||[];$('#guide').innerHTML=G.map(([c,qs])=>`<div><h3>${esc(c)}</h3>${qs.map(r=>`<details><summary>${esc(r[0])}</summary><p>${esc(r[1])}</p></details>`).join('')}</div>`).join('');if($('#ctR').textContent)$('#ctR').textContent=t('ct_demo')}
   $('#qa').innerHTML=TXT[lang].faq.map((r,i)=>`<details${i===0?' open':''}><summary>${esc(r[0])}</summary><p>${esc(r[1])}</p></details>`).join('');
   renderCart();
   if(cur)fillDialog();
@@ -207,6 +208,7 @@ $('#pdAdd').addEventListener('click',()=>{
   if(p.text){txt=$('#pdText').value.trim();if(!txt){$('#pdText').classList.add('err');$('#pdText').focus();toast(t('text_req'));return}}
   addCart(p.id,pcfg?cfgStr():(p.w?opt+'~'+wt:opt),txt,qty);closeP();setTimeout(()=>openCart(true),300);
 });
+if($('#ctF'))$('#ctF').addEventListener('submit',e=>{e.preventDefault();$('#ctR').textContent=t('ct_demo')});
 $('#pdUpB').addEventListener('click',()=>{addCart(RECHARGE,null,'',1)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(cur)closeP();openCart(false)}});
 

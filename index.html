@@ -169,6 +169,19 @@ main{position:relative;z-index:2;background:var(--bg)}
 .perks span{display:flex;align-items:center;gap:8px}
 .perks span:before{content:"";width:18px;height:18px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
 
+/* conseils + contact */
+.gd-head{max-width:760px;margin-bottom:34px}.gd-head p{color:#d9d3c7}
+.gd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}
+@media(max-width:860px){.gd{grid-template-columns:minmax(0,1fr)}}
+.gd h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:18px 0 0}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
+.ct dl{display:grid;gap:14px;margin:26px 0 0}.ct dt{color:var(--mute);font-size:14px}.ct dd{margin:2px 0 0;font-weight:700}
+.ctf{display:grid;gap:12px}.ctf .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.ctf .r2{grid-template-columns:1fr}}
+.ctf label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.ctf input,.ctf select,.ctf textarea{min-height:46px;border-radius:12px;border:1px solid var(--line);background:#141415;color:var(--ink);padding:10px 14px;font:inherit}
+.ctf textarea{min-height:140px;resize:vertical}.ctf .btn{justify-self:start}
+.ctf p{margin:0;font-size:14px;color:#f0c36b}.ctf p:empty{display:none}
 /* faq */
 .fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
 @media(max-width:860px){.fq{grid-template-columns:minmax(0,1fr)}}
@@ -408,7 +421,9 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
     <a href="#shop" data-i="nav_shop">Boutique</a>
     <a href="#premium" data-i="nav_premium">Premium</a>
     
+    <a href="#conseils" data-i="nav_guide">Conseils</a>
     <a href="#faq" data-i="nav_faq">Questions</a>
+    <a href="#contact" data-i="nav_contact">Contact</a>
   </nav>
   <select id="lang" aria-label="Langue">
     <option value="fr">FR</option><option value="en">EN</option><option value="de">DE</option><option value="es">ES</option><option value="it">IT</option><option value="nl">NL</option>
@@ -468,8 +483,26 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
   </section>
 
 
+  <section class="band" id="conseils">
+    <div class="wrap"><div class="gd-head"><div class="kick" data-i="guide_k">Guide</div><h2 data-i="guide_t">Bien choisir son matériel.</h2><p data-i="guide_p"></p></div><div class="gd" id="guide"></div></div>
+  </section>
+
   <section class="band" id="faq">
     <div class="wrap fq"><h2 data-i="faq_t">Questions fréquentes</h2><div id="qa"></div></div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap ct">
+      <div><div class="kick" data-i="ct_k">Contact</div><h2 data-i="ct_t">Une question ? Écris-nous.</h2><p class="mute" data-i="ct_p"></p>
+        <dl><div><dt data-i="ct_mail_l">E-mail</dt><dd data-i="ct_mail"></dd></div><div><dt data-i="ct_zone_l"></dt><dd data-i="ct_zone"></dd></div></dl></div>
+      <form class="ctf" id="ctF" novalidate>
+        <div class="r2"><label><span data-i="ct_name">Ton prénom</span><input id="ctN" autocomplete="given-name" maxlength="60"></label><label><span data-i="ct_from">Ton e-mail</span><input id="ctE" type="email" autocomplete="email" maxlength="120"></label></div>
+        <label><span data-i="ct_subj">Sujet</span><select id="ctS"><option data-i="ct_s1"></option><option data-i="ct_s2"></option><option data-i="ct_s3"></option><option data-i="ct_s4"></option></select></label>
+        <label><span data-i="ct_msg">Ton message</span><textarea id="ctM" maxlength="2000"></textarea></label>
+        <button class="btn" type="submit" data-i="ct_send">Envoyer</button>
+        <p id="ctR" aria-live="polite"></p>
+      </form>
+    </div>
   </section>
 
   <section class="band cta">
@@ -520,6 +553,7 @@ footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="data.js"></script>
+<script src="guide.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
