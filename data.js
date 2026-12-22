@@ -24,7 +24,7 @@ const PRODUCTS = [
   {id:'pack_light',cat:'packs', price:99.99,  was:114.98, ship:'ali', opt:RING, model:'lightset', oph:'pk-lightset-{o}', items:['led','ring'], two:true, note:'light_note'},
   {id:'pack_wall', cat:'packs', price:64.99,  was:79.98,  ship:'ali', opt:RING, model:'wallset', items:['ring','plate'], hidden:true},
   {id:'pack_player',cat:'packs',price:34.99,  was:55.95,  ship:'ali', opt:POCKET, model:'player', items:['d24','flights_int','stone','pocket','orings_kit'], hidden:true},
-  {id:'pack_refill',cat:'packs', price:34.99, was:41.96, ship:'ali', ph:['pack-recharge'], model:'flights', items:['sh18','flrose','orings_kit','pocket']}, // Pack Recharge (Dylan « fais un pack recharge sans les enlever du site ») : sh18 + flrose + orings_kit + pocket noir ; 34,99 € provisoire
+  {id:'pack_refill',cat:'packs', price:34.99, was:41.96, ship:'ali', ph:['pack-recharge'], model:'flights', items:['sh18','flrose','orings_kit','pocket'], hidden:true}, // Pack Recharge (Dylan « fais un pack recharge sans les enlever du site ») : sh18 + flrose + orings_kit + pocket noir ; 34,99 € provisoire
   // cibles et protection
   {id:'board', cat:'boards', price:89.99, ship:'eu',  model:'board', ph:['board-1']},
   {id:'cabinet', cat:'boards', price:149.99, ship:'eu', model:'board', ph:['cab-1','cab-2','cab-amb','cab-3']}, // Stagecaptain DBC-1775 BK BullsEye, Kirstein, 71,10 € promo jusqu'au 31/12 puis 79,90 € + 5,99 € port
@@ -32,7 +32,7 @@ const PRODUCTS = [
   // supports
   {id:'stand', cat:'stands', price:99.99, ship:'eu',  model:'stand', ph:['stand-dim','stand-plie','stand-1','stand-2','stand-3']},
   {id:'plate', cat:'stands', price:39.99, ship:'ali', model:'plate', hidden:true},
-  {id:'wallkit',cat:'stands',price:7.99,  ship:'ali', model:'wallkit', ph:['wallkit-1','wallkit-2']},
+  {id:'wallkit',cat:'stands',price:7.99,  ship:'ali', model:'wallkit', ph:['wallkit-1','wallkit-2'], hidden:true},
   // fléchettes
   {id:'cyee90', cat:'darts', price:79.99, ship:'premium', opt:FLIGHT, optL:'flights_c', oph:'cyee-{o}', ph:['cyee-1','cyee-2'], cph:['cyee-black','cyee-1'], w:[{g:21,add:0},{g:26,add:0},{g:28,add:2},{g:30,add:5}], model:'cyee90', premium:true, two:true}, // fûts CyeeLife 1005002870395252 + tiges-ailettes WEDARTER LT06 2BA (fûts argent : 21 g 25,59 · 26 g 25,59 · 28 g 26,99 · 30 g 31,19 ; ailettes 4,99)
   {id:'setnoir', cat:'darts', price:97.99, ship:'premium', ph:['setnoir-1','cyee-1','cyee-2'], w:[{g:21,add:0},{g:26,add:0},{g:28,add:2},{g:30,add:5}], model:'cyee90', premium:true, two:true, hidden:true}, // série Spring : fûts CyeeLife 90 % argent (mêmes que cyee90, 1005002870395252) + tiges AK7 noires 32912658658 + ailettes AK4 noires 32911940162 ; 97,99 € ; retiré le 22/12 (Dylan : trop de gestion)
@@ -63,14 +63,14 @@ const PRODUCTS = [
   {id:'ak5jz',cat:'acc',price:22.99, ship:'ali', opt:JZ, optL:'color', oph:'jz-{o}', model:'flights'}, // CUESOUL AK5 Jazz-Metal, tige 28 mm, lot de 3, AliExpress 33014746303 (boutique officielle), 11,79 € livraison gratuite, 5 ventes
   {id:'ak7',cat:'acc',price:19.99, ship:'ali', model:'flights', ph:['ak7-1']}, // CUESOUL TERO AK7 à ressort, 37 mm noir, lot de 4, AliExpress 32912658658, 9,79 € livraison gratuite ; noir seul (Dylan), prix 19,99 € proposé
   {id:'ak4',cat:'acc',price:22.99, ship:'ali', opt:AK4, optL:'color', oph:'ak4-{o}', ph:['ak4-box'], model:'flights'}, // CUESOUL TERO AK4 unies, AliExpress 32911940162, 10,49 € ; prix 22,99 € conseillé (Dylan « ajoute les ailettes »). Pour tiges AK7
-  {id:'sh18',cat:'acc',price:12.99, ship:'ali', opt:SH18, optL:'color', ph:['sh18-green'], model:'flights'}, // Huanqu 18 tiges 2BA (6×35, 6×42, 6×48 mm), 9 coloris, AliExpress 1005012522616026, 4,29 € (Choice) ; prix 12,99 € (Dylan)
+  {id:'sh18',cat:'acc',price:12.99, ship:'ali', opt:SH18, optL:'color', ph:['sh18-green'], model:'flights', hidden:true}, // Huanqu 18 tiges 2BA (6×35, 6×42, 6×48 mm), 9 coloris, AliExpress 1005012522616026, 4,29 € (Choice) ; prix 12,99 € (Dylan)
   {id:'flrose',cat:'acc',price:9.99, ship:'ali', model:'flights', ph:['flrose-1','flrose-2','flrose-3']}, // CyeeLife 15 pièces Standard rose, AliExpress 1005008275636064, 3,69 € (livraison gratuite dès 10 €)
   {id:'shafts',cat:'acc', price:9.99, ship:'ali', model:'shafts', hidden:true},
   {id:'tips',  cat:'acc', price:9.99, ship:'ali', model:'tips', ph:['tips-1'], hidden:true},
   {id:'tips_ti',cat:'acc',price:24.99, ship:'ali', model:'tipsti', hidden:true},
   {id:'stone', cat:'acc', price:6.99, ship:'ali', model:'stone', hidden:true},
   {id:'orings100',cat:'acc',price:6.99, ship:'ali', model:'orings', ph:['orings-1'], hidden:true},
-  {id:'orings_kit',cat:'acc',price:5.99, ship:'ali', model:'oringskit', ph:['orings-1','oringtool-1']},
+  {id:'orings_kit',cat:'acc',price:5.99, ship:'ali', model:'oringskit', ph:['orings-1','oringtool-1'], hidden:true},
   {id:'key',   cat:'acc', price:5.99, ship:'ali', model:'key', hidden:true},
   // éclairage
   {id:'led',   cat:'light', price:74.99, ship:'ali', model:'led', ph:['led-1']},
