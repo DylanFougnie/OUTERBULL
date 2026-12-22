@@ -51,6 +51,7 @@ const PRODUCTS = [
   {id:'score', cat:'acc', price:16.99, ship:'ali', model:'score', hidden:true},
   {id:'box',   cat:'acc', price:14.99, ship:'ali', model:'box', hidden:true},
   {id:'pocket',cat:'acc', price:12.99, ship:'ali', opt:POCKET, model:'pocket', ph:[], oph:'pocket-{o}'},
+  {id:'etui3',cat:'acc',price:17.99, ship:'ali', model:'box', ph:['etui3-1','etui3-2','etui3-3']}, // AliExpress 1005011858493995, 6,99 €, livraison gratuite dès 10 € d'achat ; prix 17,99 € validé par Dylan
   {id:'flights60',cat:'acc',price:12.99, ship:'ali', model:'flights60', hidden:true},
   {id:'flights_int',cat:'acc',price:13.99, ship:'ali', opt:FLIGHT, optL:'flights_c', oph:'fl-{o}', model:'flights'}, // WEDARTER LT06 2BA, lot de 3 (4,99 €)
   {id:'ak5',cat:'acc',price:22.99, ship:'ali', opt:AK5, optL:'color', oph:'ak5-{o}', model:'flights'}, // CUESOUL AK5 Standard L 33 mm, lot de 3, AliExpress 1005002593410864 (boutique officielle CUESOUL), 10,79 € livraison gratuite
@@ -135,6 +136,7 @@ hardcase:["Étui rigide 6 fléchettes","Étui rigide pour ranger et transporter 
 score:["Compteur de score","Compteur manuel pour suivre les points sans papier ni appli."],
 box:["Boîte à fléchettes","Boîte simple pour ranger un jeu de fléchettes."],
 pocket:["Étui de poche à mousqueton","Boîte ABS pour 3 fléchettes, qui s'accroche à ton sac ou à ta ceinture. 4 couleurs."],
+etui3:["Étui EVA noir pour 3 fléchettes", "Étui rigide en EVA, fermé par un zip : 3 fléchettes montées tiennent dans leurs encoches sous une sangle, et un filet dans le couvercle garde ailettes, tiges et pointes. Compact, il se glisse dans un sac ou une poche de veste. Fléchettes non fournies."],
 flights60:["Lot de 60 ailettes","60 ailettes standard aux motifs variés."],
 flights_int:["Ailettes à tige intégrée ×3","Les mêmes que sur nos fléchettes série Pro. Ailette et tige d'un seul bloc, en nylon translucide : plus résistantes aux chocs, elles ne se détachent pas. Filetage 2BA, elles se vissent sur toutes les fléchettes standard. 5 couleurs au choix."],
 ak5:["Ailettes AK5 à tige intégrée ×3", "Les AK5 : ailette et tige moulées d'un seul bloc, elles ne se détachent pas et encaissent les chocs. Forme Standard, tige L de 33 mm, filetage 2BA pour toutes les fléchettes standard. 8 motifs au choix : dragons, têtes de mort ou pin-up."],
@@ -213,6 +215,7 @@ hardcase:["Hard case for 6 darts","Hard case to store and carry 6 darts and thei
 score:["Score counter","Manual counter to keep score without paper or an app."],
 box:["Dart box","Simple box to store a set of darts."],
 pocket:["Clip-on pocket case","ABS case for 3 darts that clips onto your bag or belt. 4 colours."],
+etui3:["Black EVA case for 3 darts", "Hard EVA case with a zip: 3 assembled darts sit in their slots under a strap, and a mesh pocket in the lid holds flights, shafts and tips. Compact enough for a bag or jacket pocket. Darts not included."],
 flights60:["60 flights","60 standard flights in assorted designs."],
 flights_int:["One-piece flights ×3","The same as on our Pro series darts. Flight and shaft in one piece of translucent nylon: tougher on impact and they never come apart. 2BA thread, fits all standard darts. 5 colours to choose from."],
 ak5:["AK5 one-piece flights ×3", "The AK5: flight and shaft moulded in one piece, so they never come apart and soak up impacts. Standard shape, L shaft of 33 mm, 2BA thread for all standard darts. 8 designs to choose from: dragons, skulls or pin-ups."],
@@ -291,6 +294,7 @@ hardcase:["Hartschalenetui für 6 Pfeile","Hartschalenetui für 6 Pfeile und Zub
 score:["Punktezähler","Manueller Zähler, ohne Papier oder App."],
 box:["Pfeilbox","Einfache Box für einen Satz Pfeile."],
 pocket:["Taschenbox mit Karabiner","ABS-Box für 3 Pfeile, zum Einhaken an Tasche oder Gürtel. 4 Farben."],
+etui3:["Schwarzes EVA-Etui für 3 Darts", "Festes EVA-Etui mit Reißverschluss: 3 fertige Pfeile liegen in ihren Mulden unter einem Band, ein Netzfach im Deckel hält Flights, Schäfte und Spitzen. Kompakt für Tasche oder Jacke. Pfeile nicht enthalten."],
 flights60:["60 Flights","60 Standard-Flights in verschiedenen Designs."],
 flights_int:["Flights mit integriertem Schaft ×3","Dieselben wie an unseren Pfeilen der Pro-Serie. Flight und Schaft aus einem Stück, transluzentes Nylon: robuster bei Treffern, nichts löst sich. 2BA-Gewinde, passt auf alle Standardpfeile. 5 Farben zur Wahl."],
 ak5:["AK5 Flights mit integriertem Schaft ×3", "Die AK5: Flight und Schaft aus einem Guss, sie lösen sich nicht und stecken Treffer weg. Standard-Form, L-Schaft mit 33 mm, 2BA-Gewinde für alle Standardpfeile. 8 Motive zur Wahl: Drachen, Totenköpfe oder Pin-ups."],
@@ -369,6 +373,7 @@ hardcase:["Estuche rígido para 6 dardos","Estuche rígido para guardar y llevar
 score:["Marcador de puntos","Marcador manual, sin papel ni app."],
 box:["Caja para dardos","Caja sencilla para un juego de dardos."],
 pocket:["Estuche de bolsillo con mosquetón","Caja ABS para 3 dardos que se engancha a la bolsa o al cinturón. 4 colores."],
+etui3:["Estuche EVA negro para 3 dardos", "Estuche rígido de EVA con cremallera: 3 dardos montados encajan bajo una cinta y una red en la tapa guarda plumas, cañas y puntas. Compacto, cabe en una bolsa o en el bolsillo. Dardos no incluidos."],
 flights60:["Lote de 60 plumas","60 plumas estándar con diseños variados."],
 flights_int:["Plumas con caña integrada ×3","Las mismas que en nuestros dardos serie Pro. Pluma y caña de una sola pieza en nailon translúcido: más resistentes y no se separan. Rosca 2BA, valen para todos los dardos estándar. 5 colores a elegir."],
 ak5:["Plumas AK5 con caña integrada ×3", "Las AK5: pluma y caña moldeadas en una sola pieza, no se separan y aguantan los golpes. Forma Standard, caña L de 33 mm, rosca 2BA para todos los dardos estándar. 8 diseños a elegir: dragones, calaveras o pin-ups."],
@@ -447,6 +452,7 @@ hardcase:["Astuccio rigido per 6 freccette","Astuccio rigido per riporre e trasp
 score:["Segnapunti","Segnapunti manuale, senza carta né app."],
 box:["Scatola per freccette","Scatola semplice per un set di freccette."],
 pocket:["Astuccio tascabile con moschettone","Scatola in ABS per 3 freccette che si aggancia alla borsa o alla cintura. 4 colori."],
+etui3:["Astuccio EVA nero per 3 freccette", "Astuccio rigido in EVA con zip: 3 freccette montate stanno negli alloggiamenti sotto un elastico, e una rete nel coperchio tiene alette, aste e punte. Compatto, entra in borsa o in tasca. Freccette non incluse."],
 flights60:["60 alette","60 alette standard con motivi assortiti."],
 flights_int:["Alette con asta integrata ×3","Le stesse delle nostre freccette serie Pro. Aletta e asta in un unico pezzo di nylon traslucido: più resistenti e non si staccano. Filetto 2BA, vanno su tutte le freccette standard. 5 colori a scelta."],
 ak5:["Alette AK5 con asta integrata ×3", "Le AK5: aletta e asta stampate in un unico pezzo, non si staccano e reggono gli urti. Forma Standard, asta L da 33 mm, filetto 2BA per tutte le freccette standard. 8 grafiche a scelta: draghi, teschi o pin-up."],
@@ -525,6 +531,7 @@ hardcase:["Harde koker voor 6 pijlen","Harde koker om 6 pijlen en accessoires op
 score:["Scoreteller","Handmatige teller, zonder papier of app."],
 box:["Pijlendoos","Eenvoudige doos voor een set pijlen."],
 pocket:["Zakkoker met karabiner","ABS-doosje voor 3 pijlen dat aan je tas of riem haakt. 4 kleuren."],
+etui3:["Zwarte EVA-koker voor 3 pijlen", "Stevige EVA-koker met rits: 3 complete pijlen liggen in hun uitsparingen onder een band, en een netvak in het deksel houdt flights, shafts en punten. Compact voor tas of jaszak. Pijlen niet inbegrepen."],
 flights60:["60 flights","60 standaard flights in diverse motieven."],
 flights_int:["Flights met geïntegreerde shaft ×3","Dezelfde als op onze pijlen uit de Pro-serie. Flight en shaft uit één stuk doorschijnend nylon: steviger bij inslagen en ze laten niet los. 2BA-schroefdraad, past op alle standaard pijlen. 5 kleuren naar keuze."],
 ak5:["AK5 flights met geïntegreerde shaft ×3", "De AK5: flight en shaft uit één stuk gegoten, ze laten niet los en vangen inslagen op. Standard-vorm, L-shaft van 33 mm, 2BA-schroefdraad voor alle standaard pijlen. 8 motieven naar keuze: draken, doodskoppen of pin-ups."],
@@ -571,6 +578,7 @@ window.OB.SPL={
    ['box',v('Trépied, adaptateur, sac de transport','Stand, adapter, carry bag','Ständer, Adapter, Tragetasche','Trípode, adaptador, bolsa de transporte','Treppiede, adattatore, borsa','Standaard, adapter, draagtas')],['warranty',v('3 ans','3 years','3 Jahre','3 años','3 anni','3 jaar')]];
  const DARTS=(mat,g,box,extra=[])=>[['mat',mat],['weight',g+' g'],['tip',STEEL],...extra,['box',box],['use',SISAL]];
  window.OB.SPEC={
+ etui3:{rows:[['mat',v('EVA rigide, fermeture zip','Hard EVA, zip closure','Festes EVA, Reißverschluss','EVA rígido, cremallera','EVA rigido, zip','Stevig EVA, rits')],['fit',v('3 fléchettes montées','3 assembled darts','3 fertige Pfeile','3 dardos montados','3 freccette montate','3 complete pijlen')],['box',v('Filet de rangement dans le couvercle pour ailettes, tiges et pointes','Mesh pocket in the lid for flights, shafts and tips','Netzfach im Deckel für Flights, Schäfte und Spitzen','Red en la tapa para plumas, cañas y puntas','Rete nel coperchio per alette, aste e punte','Netvak in het deksel voor flights, shafts en punten')],['fcol',v('Noir','Black','Schwarz','Negro','Nero','Zwart')]]},
  cabinet:{rows:[['size',v('Armoire 50 × 63 × 9 cm','Cabinet 50 × 63 × 9 cm','Schrank 50 × 63 × 9 cm','Armario 50 × 63 × 9 cm','Armadietto 50 × 63 × 9 cm','Kast 50 × 63 × 9 cm')],['finish',v('Noir, coins en laiton vieilli','Black, aged brass corners','Schwarz, Ecken in Altmessing','Negro, esquinas de latón envejecido','Nero, angoli in ottone anticato','Zwart, hoeken in oud messing')],['mat',v('Cible sisal 45 cm','45 cm sisal board','Sisalscheibe 45 cm','Diana de sisal 45 cm','Bersaglio in sisal 45 cm','Sisalbord 45 cm')],['box',v('Armoire avec 2 tableaux de score, cible, 6 fléchettes 18 g, 12 ailettes, 2 feutres, kit mural','Cabinet with 2 scoreboards, board, 6 × 18 g darts, 12 flights, 2 markers, wall kit','Schrank mit 2 Punktetafeln, Scheibe, 6 Pfeile 18 g, 12 Flights, 2 Stifte, Wandset','Armario con 2 marcadores, diana, 6 dardos de 18 g, 12 plumas, 2 rotuladores, kit de pared','Armadietto con 2 lavagne, bersaglio, 6 freccette da 18 g, 12 alette, 2 pennarelli, kit a muro','Kast met 2 scoreborden, bord, 6 pijlen 18 g, 12 flights, 2 stiften, muurset')],BOARD[4]]},
  cyee90:{rows:[['mat',v('Tungstène 90 %','90% tungsten','90 % Wolfram','Tungsteno 90 %','Tungsteno 90 %','90 % wolfraam')],['tip',v('Acier, 28 mm','Steel, 28 mm','Stahl, 28 mm','Acero, 28 mm','Acciaio, 28 mm','Staal, 28 mm')],['blen','51 mm'],
    ['tlen',v('79 mm (identique pour tous les poids)','79 mm (same for every weight)','79 mm (bei allen Gewichten gleich)','79 mm (igual en todos los pesos)','79 mm (uguale per tutti i pesi)','79 mm (gelijk voor elk gewicht)')],['thread','2BA'],
