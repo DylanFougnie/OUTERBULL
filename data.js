@@ -49,7 +49,7 @@ const PRODUCTS = [
   // accessoires
   {id:'mat',   cat:'acc', price:34.99, ship:'ali', opt:MAT, model:'mat', ph:['mat-0'], oph:'{o}', hidden:true},
   {id:'keyperso',cat:'acc',price:12.99, ship:'perso', opt:FINISH, text:true, model:'keyperso', ph:[], oph:'keyperso-{o}'},
-  {id:'hardcase',cat:'acc',price:22.99, ship:'ali', model:'hardcase'}, // AliExpress 1005011587396058, 11,39 € ; affiché à 22,99 € (Dylan « met l'etui »)
+  {id:'hardcase',cat:'acc',price:22.99, ship:'ali', model:'hardcase', hidden:true}, // AliExpress 1005011587396058, 11,39 € ; retiré du site le 22/12 (Dylan « retire »)
   {id:'score', cat:'acc', price:16.99, ship:'ali', model:'score', hidden:true},
   {id:'box',   cat:'acc', price:14.99, ship:'ali', model:'box', hidden:true},
   {id:'pocket',cat:'acc', price:12.99, ship:'ali', opt:POCKET, model:'pocket', ph:[], oph:'pocket-{o}'},
