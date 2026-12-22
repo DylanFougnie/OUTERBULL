@@ -35,6 +35,7 @@ const PRODUCTS = [
   {id:'wallkit',cat:'stands',price:7.99,  ship:'ali', model:'wallkit', ph:['wallkit-1','wallkit-2']},
   // fléchettes
   {id:'cyee90', cat:'darts', price:79.99, ship:'premium', opt:FLIGHT, optL:'flights_c', oph:'cyee-{o}', ph:['cyee-1','cyee-2'], cph:['cyee-black','cyee-1'], w:[{g:21,add:0},{g:26,add:0},{g:28,add:2},{g:30,add:5}], model:'cyee90', premium:true, two:true}, // fûts CyeeLife 1005002870395252 + tiges-ailettes WEDARTER LT06 2BA (fûts argent : 21 g 25,59 · 26 g 25,59 · 28 g 26,99 · 30 g 31,19 ; ailettes 4,99)
+  {id:'setnoir', cat:'darts', price:97.99, ship:'premium', ph:['setnoir-1','setnoir-2'], w:[{g:21,add:0},{g:26,add:0},{g:28,add:0},{g:30,add:0}], model:'cyee90', premium:true, two:true, hidden:true}, // set tout noir : fûts CyeeLife 90 % noirs 1005002870395252 + tiges AK7 noires 32912658658 + ailettes AK4 noires 32911940162 ; 97,99 € (Dylan) ; poids et suppléments à confirmer (capture fûts noirs attendue)
   {id:'pegasus',cat:'darts', price:89.99, ship:'premium', model:'pegasus', ph:['pegasus-1'], pmph:'pegasus-darts', premium:true},
   {id:'cytp',  cat:'darts', price:99.99, was:109.99, deal:true, ship:'ali', model:'cyee90', ph:['cytp-1','cytp-2','cytp-3'], premium:true}, // CyeeLife « Tungsten Pro » 90 %, AliExpress 1005012661361930 (CyeeLife Store), 23 g, 46,59 € livraison gratuite ; offre du moment -10 € validée par Dylan
   {id:'set6',  cat:'darts', price:49.99, ship:'ali', model:'set6', ph:['set6-1','set6-2','set6-3'], hidden:true},
@@ -125,6 +126,7 @@ stand:["Trépied pro","Trépied en acier réglable de 107 à 160 cm, plié 106 c
 plate:["Plateau de fixation murale","Cadre en acier réglable avec dos caoutchouté, pour accrocher ta cible bien droite."],
 wallkit:["Kit de fixation murale","Vis centrale et support en U pour accrocher une cible au mur."],
 cyee90:["Fléchettes tungstène 90 %, série Pro","Fût fin en tungstène 90 % : plus de poids dans moins de volume, pour grouper tes fléchettes plus serré. Pointe acier. Set complet prêt à jouer : 3 fûts avec tiges à ailettes intégrées qui se vissent directement, couleur des ailettes au choix."],
+setnoir:["Fléchettes tungstène 90 %, série Black Spring", "Tout en noir : fûts fins en tungstène 90 %, tiges à ressort qui se rétractent à l'impact et ailettes moulées d'une pièce. Pointe acier, filetage 2BA. Seul choix à faire : ton poids."],
 pegasus:["Fléchettes tungstène 90 %, série Black, 21 g","Notre fléchette haut de gamme. Le fût fin en tungstène 90 % groupe mieux dans le triple 20. Finition noire, tiges, ailettes et étui inclus. Pointe acier."],
 cytp:["Fléchettes Tungsten Pro 90 %, 23 g (CyeeLife)","3 fléchettes 23 g en tungstène 90 % à pointe acier : fût noir fin au grip profond, tiges alu grises et argent. Coffret de 16 pièces avec 9 ailettes (3 jeux), 3 tiges et un affûteur, dans sa boîte cadeau CyeeLife."],
 set6:["Coffret 6 fléchettes 23 g","6 fléchettes pointe acier dans leur coffret, avec une pierre à affûter."],
@@ -208,6 +210,7 @@ stand:["Pro stand","Steel stand adjustable from 107 to 160 cm, 106 cm folded, wi
 plate:["Wall-mount plate","Adjustable steel frame with rubber backing, to hang your board perfectly level."],
 wallkit:["Wall-mount kit","Centre screw and U bracket to hang a board on the wall."],
 cyee90:["90% tungsten darts, Pro series","Slim 90% tungsten barrel: more weight in less volume, so your darts group tighter. Steel tip. Complete ready-to-play set: 3 barrels with one-piece shafts and flights that screw straight in, flight colour of your choice."],
+setnoir:["90% tungsten darts, Black Spring series", "All black: slim 90% tungsten barrels, spring-loaded shafts that retract on impact and one-piece moulded flights. Steel tip, 2BA thread. The only choice to make: your weight."],
 pegasus:["90% tungsten darts, Black series, 21 g","Our top dart. The slim 90% tungsten barrel groups tighter in the treble 20. Black finish, shafts, flights and case included. Steel tip."],
 cytp:["Tungsten Pro 90% darts, 23 g (CyeeLife)","3 steel-tip darts, 23 g, 90% tungsten: slim black barrel with deep grip, grey and silver aluminium shafts. 16-piece set with 9 flights (3 sets), 3 shafts and a sharpener, in the CyeeLife gift box."],
 set6:["Box of 6 darts, 23 g","6 steel-tip darts in a case, with a sharpening stone."],
@@ -291,6 +294,7 @@ stand:["Profi-Ständer","Stahlständer, verstellbar von 107 bis 160 cm, zusammen
 plate:["Wandhalterung","Verstellbarer Stahlrahmen mit Gummirücken, damit die Scheibe gerade hängt."],
 wallkit:["Wandmontage-Set","Mittelschraube und U-Halter für die Wandmontage einer Scheibe."],
 cyee90:["Steeldarts 90 % Wolfram, Pro-Serie","Schlanker Barrel aus 90 % Wolfram: mehr Gewicht auf weniger Volumen, damit deine Pfeile enger gruppieren. Stahlspitze. Komplettes Set, sofort spielbereit: 3 Barrels mit einteiligen Schaft-Flights zum direkten Einschrauben, Flight-Farbe nach Wahl."],
+setnoir:["Darts 90 % Wolfram, Serie Black Spring", "Komplett schwarz: schlanke Barrels aus 90 % Wolfram, Federschäfte, die beim Treffer einfahren, und in einem Stück geformte Flights. Steelspitze, 2BA-Gewinde. Du wählst nur dein Gewicht."],
 pegasus:["Steeldarts 90 % Wolfram, Black-Serie, 21 g","Unser Top-Pfeil. Der schlanke Barrel aus 90 % Wolfram gruppiert enger im Triple 20. Schwarz, mit Schäften, Flights und Etui. Stahlspitze."],
 cytp:["Tungsten Pro Darts 90 %, 23 g (CyeeLife)","3 Steeldarts mit 23 g aus 90 % Wolfram: schlanker schwarzer Barrel mit tiefem Grip, graue und silberne Alu-Schäfte. 16-teiliges Set mit 9 Flights (3 Sätze), 3 Schäften und Schärfer, in der CyeeLife-Geschenkbox."],
 set6:["Box mit 6 Pfeilen, 23 g","6 Steeldarts in einer Box, mit Schleifstein."],
@@ -374,6 +378,7 @@ stand:["Trípode pro","Trípode de acero regulable de 107 a 160 cm, 106 cm plega
 plate:["Placa de montaje en pared","Marco de acero regulable con dorso de goma, para colgar la diana bien recta."],
 wallkit:["Kit de montaje en pared","Tornillo central y soporte en U para colgar una diana."],
 cyee90:["Dardos tungsteno 90 %, serie Pro","Barril fino de tungsteno al 90 %: más peso en menos volumen para agrupar mejor tus dardos. Punta de acero. Set completo listo para jugar: 3 barriles con cañas y plumas de una pieza que se enroscan directamente, color de las plumas a elegir."],
+setnoir:["Dardos de tungsteno 90 %, serie Black Spring", "Todo en negro: barriles finos de tungsteno 90 %, cañas con muelle que se retraen al impactar y plumas moldeadas en una pieza. Punta de acero, rosca 2BA. Solo eliges tu peso."],
 pegasus:["Dardos tungsteno 90 %, serie Black, 21 g","Nuestro dardo de gama alta. El barril fino de tungsteno al 90 % agrupa mejor en el triple 20. Negro, con cañas, plumas y estuche. Punta de acero."],
 cytp:["Dardos Tungsten Pro 90 %, 23 g (CyeeLife)","3 dardos de punta de acero de 23 g en tungsteno al 90 %: barril negro fino con agarre profundo, cañas de aluminio gris y plata. Set de 16 piezas con 9 plumas (3 juegos), 3 cañas y un afilador, en la caja regalo CyeeLife."],
 set6:["Estuche de 6 dardos, 23 g","6 dardos de punta de acero en su estuche, con piedra de afilar."],
@@ -457,6 +462,7 @@ stand:["Treppiede pro","Treppiede in acciaio regolabile da 107 a 160 cm, 106 cm 
 plate:["Piastra di fissaggio a muro","Telaio in acciaio regolabile con retro gommato, per appendere il bersaglio dritto."],
 wallkit:["Kit di fissaggio a muro","Vite centrale e staffa a U per appendere un bersaglio."],
 cyee90:["Freccette tungsteno 90 %, serie Pro","Fusto sottile in tungsteno al 90 %: più peso in meno volume, per raggruppare meglio le freccette. Punta in acciaio. Set completo pronto per giocare: 3 fusti con aste e alette in un unico pezzo da avvitare direttamente, colore delle alette a scelta."],
+setnoir:["Freccette in tungsteno 90 %, serie Black Spring", "Tutto nero: fusti sottili in tungsteno 90 %, aste a molla che rientrano all'impatto e alette stampate in un solo pezzo. Punta in acciaio, filettatura 2BA. Scegli solo il peso."],
 pegasus:["Freccette tungsteno 90 %, serie Black, 21 g","La nostra freccetta top. Il fusto sottile in tungsteno al 90 % raggruppa meglio nel triplo 20. Nera, con aste, alette e astuccio. Punta in acciaio."],
 cytp:["Freccette Tungsten Pro 90 %, 23 g (CyeeLife)","3 freccette da 23 g in tungsteno al 90 % con punta in acciaio: fusto nero sottile con grip profondo, aste in alluminio grigio e argento. Set da 16 pezzi con 9 alette (3 set), 3 aste e un affilapunte, nella confezione regalo CyeeLife."],
 set6:["Cofanetto 6 freccette 23 g","6 freccette punta in acciaio nel loro cofanetto, con pietra per affilare."],
@@ -540,6 +546,7 @@ stand:["Pro-standaard","Stalen standaard, verstelbaar van 107 tot 160 cm, ingekl
 plate:["Muurplaat","Verstelbaar stalen frame met rubberen achterkant, zodat je bord recht hangt."],
 wallkit:["Muurbevestigingsset","Middenschroef en U-beugel om een bord op te hangen."],
 cyee90:["Pijlen 90 % wolfraam, Pro-serie","Slanke barrel van 90 % wolfraam: meer gewicht in minder volume, zodat je pijlen strakker groeperen. Stalen punt. Compleet set, klaar om te spelen: 3 barrels met eendelige shaft-flights die je direct indraait, flightkleur naar keuze."],
+setnoir:["Darts 90 % wolfraam, Black Spring-serie", "Helemaal zwart: slanke barrels van 90 % wolfraam, shafts met veer die bij inslag inschuiven en flights uit één stuk. Steeltip, 2BA-schroefdraad. Je kiest alleen je gewicht."],
 pegasus:["Pijlen 90 % wolfraam, Black-serie, 21 g","Onze toppijl. De slanke barrel van 90 % wolfraam groepeert strakker in de triple 20. Zwart, met shafts, flights en etui. Stalen punt."],
 cytp:["Tungsten Pro pijlen 90 %, 23 g (CyeeLife)","3 steeltip-pijlen van 23 g in 90 % wolfraam: slanke zwarte barrel met diepe grip, grijze en zilveren aluminium shafts. Set van 16 delen met 9 flights (3 sets), 3 shafts en een slijper, in de CyeeLife-cadeaudoos."],
 set6:["Doos met 6 pijlen, 23 g","6 steeltip-pijlen in een doos, met slijpsteen."],
