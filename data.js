@@ -24,7 +24,7 @@ const PRODUCTS = [
   {id:'pack_light',cat:'packs', price:99.99,  was:114.98, ship:'ali', opt:RING, model:'lightset', oph:'pk-lightset-{o}', items:['led','ring'], two:true, note:'light_note'},
   {id:'pack_wall', cat:'packs', price:64.99,  was:79.98,  ship:'ali', opt:RING, model:'wallset', items:['ring','plate'], hidden:true},
   {id:'pack_player',cat:'packs',price:34.99,  was:55.95,  ship:'ali', opt:POCKET, model:'player', items:['d24','flights_int','stone','pocket','orings_kit'], hidden:true},
-  {id:'pack_refill',cat:'packs',price:24.99,  was:45.95,  ship:'ali', model:'refill', items:['flights60','shafts','flights_int','stone','orings_kit'], hidden:true},
+  {id:'pack_refill',cat:'packs', price:34.99, was:41.96, ship:'ali', ph:['pack-recharge'], model:'flights', items:['sh18','flrose','orings_kit','pocket']}, // Pack Recharge (Dylan « fais un pack recharge sans les enlever du site ») : sh18 + flrose + orings_kit + pocket noir ; 34,99 € provisoire
   // cibles et protection
   {id:'board', cat:'boards', price:89.99, ship:'eu',  model:'board', ph:['board-1']},
   {id:'cabinet', cat:'boards', price:149.99, ship:'eu', model:'board', ph:['cab-1','cab-2','cab-amb','cab-3']}, // Stagecaptain DBC-1775 BK BullsEye, Kirstein, 71,10 € promo jusqu'au 31/12 puis 79,90 € + 5,99 € port
@@ -36,7 +36,7 @@ const PRODUCTS = [
   // fléchettes
   {id:'cyee90', cat:'darts', price:79.99, ship:'premium', opt:FLIGHT, optL:'flights_c', oph:'cyee-{o}', ph:['cyee-1','cyee-2'], cph:['cyee-black','cyee-1'], w:[{g:21,add:0},{g:26,add:0},{g:28,add:2},{g:30,add:5}], model:'cyee90', premium:true, two:true}, // fûts CyeeLife 1005002870395252 + tiges-ailettes WEDARTER LT06 2BA (fûts argent : 21 g 25,59 · 26 g 25,59 · 28 g 26,99 · 30 g 31,19 ; ailettes 4,99)
   {id:'setnoir', cat:'darts', price:97.99, ship:'premium', ph:['setnoir-1','cyee-1','cyee-2'], w:[{g:21,add:0},{g:26,add:0},{g:28,add:2},{g:30,add:5}], model:'cyee90', premium:true, two:true, hidden:true}, // série Spring : fûts CyeeLife 90 % argent (mêmes que cyee90, 1005002870395252) + tiges AK7 noires 32912658658 + ailettes AK4 noires 32911940162 ; 97,99 € ; retiré le 22/12 (Dylan : trop de gestion)
-  {id:'cybar', cat:'darts', price:59.99, ship:'ali', ph:['cyee-1','cyee-2'], w:[{g:21,add:0},{g:26,add:0},{g:28,add:2},{g:30,add:5}], model:'cyee90'}, // fûts seuls CyeeLife 90 % argent ×3 (ceux de cyee90), AliExpress 1005002870395252 : 21 g 25,59 · 26 g 25,59 · 28 g 26,99 · 30 g 31,19 ; prix 59,99 € provisoire
+  {id:'cybar', cat:'darts', price:63.99, ship:'ali', ph:['cyee-1','cyee-2'], w:[{g:21,add:0},{g:26,add:0},{g:28,add:2},{g:30,add:5}], model:'cyee90'}, // fûts seuls CyeeLife 90 % argent ×3 (ceux de cyee90), AliExpress 1005002870395252 : 21 g 25,59 · 26 g 25,59 · 28 g 26,99 · 30 g 31,19 ; prix 63,99 € (Dylan)
   {id:'pegasus',cat:'darts', price:89.99, ship:'premium', model:'pegasus', ph:['pegasus-1'], pmph:'pegasus-darts', premium:true},
   {id:'cytp',  cat:'darts', price:99.99, was:109.99, deal:true, ship:'ali', model:'cyee90', ph:['cytp-1','cytp-2','cytp-3'], premium:true}, // CyeeLife « Tungsten Pro » 90 %, AliExpress 1005012661361930 (CyeeLife Store), 23 g, 46,59 € livraison gratuite ; offre du moment -10 € validée par Dylan
   {id:'set6',  cat:'darts', price:49.99, ship:'ali', model:'set6', ph:['set6-1','set6-2','set6-3'], hidden:true},
@@ -119,7 +119,7 @@ pack_stand:["Pack Pro Stand","L'anneau EVA et le trépied pro : ta cible tient d
 pack_light:["Pack Lumière Pro","L'arche LED et l'anneau EVA, pour une cible bien éclairée et un mur protégé."],
 pack_wall:["Pack Mural","L'anneau EVA et le plateau de fixation murale réglable, pour une installation propre."],
 pack_player:["Pack Joueur","3 fléchettes au choix (22 g ou 20 g), 6 ailettes à tige intégrée, un affûteur, un étui de poche à mousqueton et un kit de joints toriques."],
-pack_refill:["Pack Recharge","Tous les consommables : 60 ailettes, 6 tiges alu, 6 ailettes à tige intégrée, un affûteur et un kit de joints toriques."],
+pack_refill:["Pack Recharge", "Tout pour remettre tes fléchettes en état : 18 tiges 2BA en 3 longueurs, 15 ailettes Rose forme standard, 30 joints toriques avec leur outil de pose, et un étui de poche à mousqueton. Couleurs des tiges et de l'étui au choix."],
 board:["Cible sisal Pro 45 cm","Cible en sisal au format de compétition, livrée avec 6 fléchettes 18 g, 12 ailettes et sa fixation murale."],
 cabinet:["Armoire à fléchettes Pub (Stagecaptain)", "L'armoire noire style pub avec sa cible sisal 45 cm : les portes s'ouvrent sur deux tableaux de score, et tout le matériel est inclus. 6 fléchettes 18 g, 12 ailettes, 2 feutres et le kit de fixation murale."],
 ring:["Anneau de protection EVA","Il entoure ta cible et arrête les tirs ratés. 4 segments sans outil, pour cibles de 45 cm."],
@@ -204,7 +204,7 @@ pack_stand:["Pro Stand Pack","The EVA ring and the pro stand: your board stands 
 pack_light:["Pro Light Pack","The LED arch and the EVA ring, for a well-lit board and a protected wall."],
 pack_wall:["Wall Pack","The EVA ring and the adjustable wall-mount plate, for a clean setup."],
 pack_player:["Player Pack","3 darts of your choice (22 g or 20 g), 6 one-piece flights, a sharpener, a clip-on pocket case and an O-ring kit."],
-pack_refill:["Refill Pack","All the consumables: 60 flights, 6 alu shafts, 6 one-piece flights, a sharpener and an O-ring kit."],
+pack_refill:["Refill Pack", "Everything to get your darts back in shape: 18 2BA shafts in 3 lengths, 15 standard-shape Rose flights, 30 O-rings with fitting tool, and a clip-on pocket case. Choose the colour of the shafts and the case."],
 board:["Pro sisal board 45 cm","Competition-size sisal board, supplied with 6 × 18 g darts, 12 flights and its wall bracket."],
 cabinet:["Pub dartboard cabinet (Stagecaptain)", "The black pub-style cabinet with its 45 cm sisal board: the doors open onto two scoreboards and everything is included. 6 × 18 g darts, 12 flights, 2 markers and the wall-mounting kit."],
 ring:["EVA protection ring","It surrounds your board and stops missed throws. 4 segments, no tools, for 45 cm boards."],
@@ -289,7 +289,7 @@ pack_stand:["Pro-Stand-Paket","Der EVA-Ring und der Profi-Ständer: deine Scheib
 pack_light:["Pro-Licht-Paket","Der LED-Bogen und der EVA-Ring, für gutes Licht und eine geschützte Wand."],
 pack_wall:["Wand-Paket","Der EVA-Ring und die verstellbare Wandhalterung, für eine saubere Montage."],
 pack_player:["Spieler-Paket","3 Pfeile nach Wahl (22 g oder 20 g), 6 Flights mit integriertem Schaft, ein Schärfer, eine Taschenbox mit Karabiner und ein O-Ring-Set."],
-pack_refill:["Nachfüll-Paket","Alle Verbrauchsteile: 60 Flights, 6 Alu-Schäfte, 6 Flights mit integriertem Schaft, ein Schärfer und ein O-Ring-Set."],
+pack_refill:["Nachfüll-Paket", "Alles, um deine Pfeile wieder fit zu machen: 18 2BA-Schäfte in 3 Längen, 15 Rose-Flights in Standardform, 30 O-Ringe mit Montagewerkzeug und eine Taschenbox mit Karabiner. Farbe der Schäfte und der Box nach Wahl."],
 board:["Profi-Sisalscheibe 45 cm","Sisalscheibe im Turnierformat, mit 6 Pfeilen 18 g, 12 Flights und Wandhalterung."],
 cabinet:["Dartschrank Pub (Stagecaptain)", "Der schwarze Dartschrank im Pub-Stil mit 45-cm-Sisalscheibe: Die Türen öffnen sich zu zwei Punktetafeln, alles ist dabei. 6 Pfeile 18 g, 12 Flights, 2 Stifte und Wandmontage-Set."],
 ring:["EVA-Schutzring","Er umschließt deine Scheibe und stoppt Fehlwürfe. 4 Segmente ohne Werkzeug, für 45-cm-Scheiben."],
@@ -374,7 +374,7 @@ pack_stand:["Pack Pro Stand","El anillo EVA y el trípode pro: tu diana se sosti
 pack_light:["Pack Luz Pro","El arco LED y el anillo EVA, para una diana bien iluminada y una pared protegida."],
 pack_wall:["Pack Pared","El anillo EVA y la placa de montaje regulable, para una instalación limpia."],
 pack_player:["Pack Jugador","3 dardos a elegir (22 g o 20 g), 6 plumas con caña integrada, un afilador, un estuche de bolsillo con mosquetón y un kit de juntas tóricas."],
-pack_refill:["Pack Recarga","Todos los consumibles: 60 plumas, 6 cañas de aluminio, 6 plumas con caña integrada, un afilador y un kit de juntas tóricas."],
+pack_refill:["Pack Recambio", "Todo para poner tus dardos a punto: 18 cañas 2BA en 3 largos, 15 plumas Rose de forma estándar, 30 juntas tóricas con su herramienta y un estuche de bolsillo con mosquetón. Color de las cañas y del estuche a elegir."],
 board:["Diana de sisal Pro 45 cm","Diana de sisal de competición, con 6 dardos de 18 g, 12 plumas y su soporte de pared."],
 cabinet:["Armario de dardos Pub (Stagecaptain)", "El armario negro estilo pub con su diana de sisal de 45 cm: las puertas se abren a dos marcadores y todo viene incluido. 6 dardos de 18 g, 12 plumas, 2 rotuladores y kit de montaje en pared."],
 ring:["Anillo de protección EVA","Rodea tu diana y detiene los tiros fallados. 4 piezas sin herramientas, para dianas de 45 cm."],
@@ -459,7 +459,7 @@ pack_stand:["Pack Pro Stand","L'anello EVA e il treppiede pro: il bersaglio sta 
 pack_light:["Pack Luce Pro","L'arco LED e l'anello EVA, per un bersaglio ben illuminato e un muro protetto."],
 pack_wall:["Pack Muro","L'anello EVA e la piastra murale regolabile, per un'installazione pulita."],
 pack_player:["Pack Giocatore","3 freccette a scelta (22 g o 20 g), 6 alette con asta integrata, un affilatore, un astuccio tascabile con moschettone e un kit di o-ring."],
-pack_refill:["Pack Ricarica","Tutti i ricambi: 60 alette, 6 aste in alluminio, 6 alette con asta integrata, un affilatore e un kit di o-ring."],
+pack_refill:["Pack Ricambi", "Tutto per rimettere in sesto le tue freccette: 18 aste 2BA in 3 lunghezze, 15 alette Rose forma standard, 30 o-ring con attrezzo di montaggio e un astuccio tascabile con moschettone. Colore delle aste e dell'astuccio a scelta."],
 board:["Bersaglio in sisal Pro 45 cm","Bersaglio in sisal da gara, con 6 freccette da 18 g, 12 alette e il supporto da muro."],
 cabinet:["Armadietto per freccette Pub (Stagecaptain)", "L'armadietto nero stile pub con bersaglio in sisal da 45 cm: le ante si aprono su due lavagne segnapunti e c'è tutto. 6 freccette da 18 g, 12 alette, 2 pennarelli e kit di fissaggio a muro."],
 ring:["Anello di protezione EVA","Circonda il bersaglio e ferma i tiri sbagliati. 4 segmenti senza attrezzi, per bersagli da 45 cm."],
@@ -544,7 +544,7 @@ pack_stand:["Pro Stand-pakket","De EVA-ring en de pro-standaard: je bord staat z
 pack_light:["Pro Licht-pakket","De LED-boog en de EVA-ring, voor een goed verlicht bord en een beschermde muur."],
 pack_wall:["Muurpakket","De EVA-ring en de verstelbare muurplaat, voor een nette montage."],
 pack_player:["Spelerspakket","3 pijlen naar keuze (22 g of 20 g), 6 flights met geïntegreerde shaft, een slijper, een zakkoker met karabiner en een O-ringset."],
-pack_refill:["Navulpakket","Alle verbruiksartikelen: 60 flights, 6 alu shafts, 6 flights met geïntegreerde shaft, een slijper en een O-ringset."],
+pack_refill:["Navulpakket", "Alles om je pijlen weer op orde te brengen: 18 2BA-shafts in 3 lengtes, 15 Rose-flights in standaardvorm, 30 O-ringen met montagetool en een zakkoker met karabiner. Kleur van de shafts en de koker naar keuze."],
 board:["Pro sisalbord 45 cm","Sisalbord in wedstrijdformaat, met 6 pijlen van 18 g, 12 flights en muurbevestiging."],
 cabinet:["Dartkast Pub (Stagecaptain)", "De zwarte dartkast in pubstijl met sisalbord van 45 cm: de deuren openen naar twee scoreborden en alles zit erbij. 6 pijlen van 18 g, 12 flights, 2 stiften en muurbevestigingsset."],
 ring:["EVA-beschermring","Omsluit je bord en vangt misworpen op. 4 delen zonder gereedschap, voor borden van 45 cm."],
